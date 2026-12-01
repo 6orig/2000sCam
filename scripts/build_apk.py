@@ -67,6 +67,8 @@ def zipalign_apk(src_apk: str, dst_apk: str, align: int = 4) -> None:
             else:
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.extra = b""
+                zout.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+                continue
             zout.writestr(info, data)
 
     # Verify alignment of every stored entry
@@ -85,8 +87,10 @@ def zipalign_apk(src_apk: str, dst_apk: str, align: int = 4) -> None:
 def main() -> None:
     tools = ensure_toolchain()
 
-    # 1. Generate icons
+    # 1. Generate icons & ensure bundled offline Neural AI weights exist
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts/generate_icons.py")], check=True)
+    if not os.path.exists(os.path.join(ROOT, "web/ai/neural_models.js")):
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts/bundle_ai.py")], check=True)
 
     # 2. Sync web/ into android/assets/www/
     www_dst = os.path.join(ROOT, "android/assets/www")
@@ -213,6 +217,9 @@ def main() -> None:
             "assets/www/index.html",
             "assets/www/styles.css",
             "assets/www/app.js",
+            "assets/www/ai/tf.min.js",
+            "assets/www/ai/neural_models.js",
+            "assets/www/ai/flagship_enhancer.js",
             "res/mipmap-xxxhdpi-v4/ic_launcher.png",
         }
         missing = required - names

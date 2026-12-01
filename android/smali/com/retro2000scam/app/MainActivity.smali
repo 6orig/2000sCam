@@ -3,6 +3,7 @@
 
 .field private webView:Landroid/webkit/WebView;
 .field private pendingPermReq:Landroid/webkit/PermissionRequest;
+.field private imuTracker:Lcom/retro2000scam/app/ImuSensorTracker;
 
 .method public constructor <init>()V
     .locals 0
@@ -63,8 +64,12 @@
     const/4 v3, 0x0
     invoke-virtual {v2, v3}, Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture(Z)V
 
+    new-instance v3, Lcom/retro2000scam/app/ImuSensorTracker;
+    invoke-direct {v3, p0}, Lcom/retro2000scam/app/ImuSensorTracker;-><init>(Landroid/content/Context;)V
+    iput-object v3, p0, Lcom/retro2000scam/app/MainActivity;->imuTracker:Lcom/retro2000scam/app/ImuSensorTracker;
+
     new-instance v2, Lcom/retro2000scam/app/AndroidBridge;
-    invoke-direct {v2, p0}, Lcom/retro2000scam/app/AndroidBridge;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, p0, v3}, Lcom/retro2000scam/app/AndroidBridge;-><init>(Landroid/content/Context;Lcom/retro2000scam/app/ImuSensorTracker;)V
     const-string v3, "AndroidBridge"
     invoke-virtual {v1, v2, v3}, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -146,6 +151,11 @@
     .locals 1
 
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
+    iget-object v0, p0, Lcom/retro2000scam/app/MainActivity;->imuTracker:Lcom/retro2000scam/app/ImuSensorTracker;
+    if-eqz v0, :resume_wv
+    invoke-virtual {v0}, Lcom/retro2000scam/app/ImuSensorTracker;->start()V
+
+    :resume_wv
     iget-object v0, p0, Lcom/retro2000scam/app/MainActivity;->webView:Landroid/webkit/WebView;
     if-eqz v0, :done
     invoke-virtual {v0}, Landroid/webkit/WebView;->onResume()V
@@ -157,6 +167,11 @@
 .method protected onPause()V
     .locals 1
 
+    iget-object v0, p0, Lcom/retro2000scam/app/MainActivity;->imuTracker:Lcom/retro2000scam/app/ImuSensorTracker;
+    if-eqz v0, :pause_wv
+    invoke-virtual {v0}, Lcom/retro2000scam/app/ImuSensorTracker;->stop()V
+
+    :pause_wv
     iget-object v0, p0, Lcom/retro2000scam/app/MainActivity;->webView:Landroid/webkit/WebView;
     if-eqz v0, :after_wv
     invoke-virtual {v0}, Landroid/webkit/WebView;->onPause()V

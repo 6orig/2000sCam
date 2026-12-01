@@ -10,8 +10,8 @@ sdkInfo:
 packageInfo:
   forcedPackageId: 127
 versionInfo:
-  versionCode: 100
-  versionName: 1.0.0
+  versionCode: 200
+  versionName: 2.0.0
 sharedLibrary: false
 sparseResources: false
 doNotCompress:

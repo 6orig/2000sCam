@@ -2,13 +2,89 @@
 .super Ljava/lang/Object;
 
 .field private final ctx:Landroid/content/Context;
+.field private final imu:Lcom/retro2000scam/app/ImuSensorTracker;
 
-.method public constructor <init>(Landroid/content/Context;)V
+.method public constructor <init>(Landroid/content/Context;Lcom/retro2000scam/app/ImuSensorTracker;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
     iput-object p1, p0, Lcom/retro2000scam/app/AndroidBridge;->ctx:Landroid/content/Context;
+    iput-object p2, p0, Lcom/retro2000scam/app/AndroidBridge;->imu:Lcom/retro2000scam/app/ImuSensorTracker;
     return-void
+.end method
+
+.method public hasImu()Z
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/retro2000scam/app/AndroidBridge;->imu:Lcom/retro2000scam/app/ImuSensorTracker;
+    if-eqz v0, :no_imu
+    iget-boolean v0, v0, Lcom/retro2000scam/app/ImuSensorTracker;->hasData:Z
+    return v0
+    :no_imu
+    const/4 v0, 0x0
+    return v0
+.end method
+
+.method public getGravX()F
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/retro2000scam/app/AndroidBridge;->imu:Lcom/retro2000scam/app/ImuSensorTracker;
+    iget v0, v0, Lcom/retro2000scam/app/ImuSensorTracker;->gx:F
+    return v0
+.end method
+
+.method public getGravY()F
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/retro2000scam/app/AndroidBridge;->imu:Lcom/retro2000scam/app/ImuSensorTracker;
+    iget v0, v0, Lcom/retro2000scam/app/ImuSensorTracker;->gy:F
+    return v0
+.end method
+
+.method public getGravZ()F
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/retro2000scam/app/AndroidBridge;->imu:Lcom/retro2000scam/app/ImuSensorTracker;
+    iget v0, v0, Lcom/retro2000scam/app/ImuSensorTracker;->gz:F
+    return v0
+.end method
+
+.method public getGyroX()F
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/retro2000scam/app/AndroidBridge;->imu:Lcom/retro2000scam/app/ImuSensorTracker;
+    iget v0, v0, Lcom/retro2000scam/app/ImuSensorTracker;->wx:F
+    return v0
+.end method
+
+.method public getGyroY()F
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/retro2000scam/app/AndroidBridge;->imu:Lcom/retro2000scam/app/ImuSensorTracker;
+    iget v0, v0, Lcom/retro2000scam/app/ImuSensorTracker;->wy:F
+    return v0
+.end method
+
+.method public getGyroZ()F
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iget-object v0, p0, Lcom/retro2000scam/app/AndroidBridge;->imu:Lcom/retro2000scam/app/ImuSensorTracker;
+    iget v0, v0, Lcom/retro2000scam/app/ImuSensorTracker;->wz:F
+    return v0
 .end method
 
 .method public vibrate(I)V

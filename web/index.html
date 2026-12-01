@@ -76,6 +76,12 @@
       <symbol id="ic-compare" viewBox="0 0 24 24">
         <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
       </symbol>
+      <symbol id="ic-horizon" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2zm0 2a8 8 0 0 1 7.93 7H4.07A8 8 0 0 1 12 4zm0 16a8 8 0 0 1-7.93-7h15.86A8 8 0 0 1 12 20zm-3-9.5l3-2.5 3 2.5H9z"/>
+      </symbol>
+      <symbol id="ic-zoom-lock" viewBox="0 0 24 24">
+        <path d="M12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm8.94 3A8.99 8.99 0 0 0 13 3.06V1h-2v2.06A8.99 8.99 0 0 0 3.06 11H1v2h2.06A8.99 8.99 0 0 0 11 20.94V23h2v-2.06A8.99 8.99 0 0 0 20.94 13H23v-2h-2.06zM12 18a6 6 0 1 1 6-6 6 6 0 0 1-6 6z"/>
+      </symbol>
     </defs>
   </svg>
 
@@ -134,6 +140,11 @@
             <span id="flash-badge-txt" class="mini-label mono">PARTY</span>
           </button>
 
+          <button id="btn-horizon-lock" class="m3-icon-btn" title="360° Horizon Lock — Keep image level without rotation when tilting phone">
+            <svg class="ms-icon"><use href="#ic-horizon"/></svg>
+            <span id="horizon-badge-txt" class="mini-label mono">LVL</span>
+          </button>
+
           <button id="btn-peaking" class="m3-icon-btn" title="Toggle Focus Peaking">
             <svg class="ms-icon"><use href="#ic-focus"/></svg>
           </button>
@@ -156,12 +167,17 @@
         </div>
       </div>
 
-      <!-- Second Compact Telemetry Subrow: Active Preset Chip + Live RGB Histogram -->
+      <!-- Second Compact Telemetry Subrow: Active Preset Chip + Neural AI Engine Status + Live RGB Histogram -->
       <div class="top-subrow">
         <button id="btn-preset-pill" class="m3-tonal-chip" title="Select Camera Preset">
           <span class="m3-seed-dot"></span>
           <span id="active-preset-name">Cyber-Shot '03</span>
           <span class="sd-tag mono" id="sd-counter">SD 048</span>
+        </button>
+
+        <button id="btn-ai-mode-chip" class="m3-ai-status-chip active" title="Toggle Real Neural AI Enhancer (30x-100x Auto vs All Zoom)">
+          <svg class="ms-icon tiny"><use href="#ic-sparkles"/></svg>
+          <span id="ai-engine-chip-txt" class="mono">REAL AI GAN</span>
         </button>
 
         <div id="histogram-card" class="m3-histogram-chip" title="Tap to switch RGB / Luma Histogram">
@@ -202,10 +218,29 @@
           <span id="af-status-tag" class="af-tag mono">AF</span>
         </div>
 
-        <!-- Floating AI >30x Super-Resolution Active Chip -->
+        <!-- Floating AI >30x Flagship Optical + Neural GAN Badge -->
         <div id="ai-zoom-badge" class="ai-zoom-badge hidden">
           <svg class="ms-icon small"><use href="#ic-sparkles"/></svg>
-          <span id="ai-zoom-text" class="mono">AI SUPER RES • 30.0x</span>
+          <span id="ai-zoom-text" class="mono">OPTICAL AI GAN • 30.0x</span>
+        </div>
+
+        <!-- Optical OIS Telephoto Zoom Lock Badge (>=15x) -->
+        <div id="optical-lock-badge" class="optical-lock-badge hidden">
+          <svg class="ms-icon tiny"><use href="#ic-zoom-lock"/></svg>
+          <span id="optical-lock-text" class="mono">OIS LOCK</span>
+        </div>
+
+        <!-- 360° Horizon Lock Artificial Horizon HUD -->
+        <div id="horizon-lock-hud" class="horizon-lock-hud hidden">
+          <div class="horizon-pill mono">
+            <svg class="ms-icon tiny"><use href="#ic-horizon"/></svg>
+            <span id="horizon-angle-readout">HORIZON LOCKED • 0°</span>
+          </div>
+          <div class="horizon-level-guides" aria-hidden="true">
+            <span class="h-wing left"></span>
+            <span id="horizon-phone-needle" class="h-phone-ring"></span>
+            <span class="h-wing right"></span>
+          </div>
         </div>
 
         <!-- Video Recording Live Timer Pill -->
@@ -220,10 +255,13 @@
           <div id="pip-crop-box" class="pip-crop-box"></div>
         </div>
 
-        <!-- AI Processing Overlay Pill on Capture (>30x) -->
+        <!-- Real Neural GAN AI Processing Overlay Pill on Capture -->
         <div id="ai-processing-pill" class="ai-processing-pill hidden">
-          <svg class="ms-icon spin"><use href="#ic-sparkles"/></svg>
-          <span>AI Super-Res Reconstructing Photo…</span>
+          <div class="ai-proc-row">
+            <svg class="ms-icon spin"><use href="#ic-sparkles"/></svg>
+            <span id="ai-proc-stage">RRDN-GAN Neural Super-Res…</span>
+          </div>
+          <div class="ai-proc-bar"><div id="ai-proc-fill" class="ai-proc-fill"></div></div>
         </div>
 
         <!-- 2000s Digicam Retro OSD Readouts -->
@@ -245,8 +283,15 @@
       </div>
     </main>
 
-    <!-- CONTROLS STACK: VIDEO SLOW ZOOM + HOLD-TO-SLIDE 0.5x–100x ZOOM + PRO DIALS -->
+    <!-- CONTROLS STACK: DESKTOP HORIZON SIM + VIDEO SLOW ZOOM + HOLD-TO-SLIDE 0.5x–100x ZOOM + PRO DIALS -->
     <section class="controls-stack">
+
+      <!-- Shown ONLY on desktop PCs with no hardware IMU when Horizon Lock is enabled so rotation can be tested live -->
+      <div id="desktop-roll-sim" class="desktop-roll-sim hidden">
+        <span class="mono">SIMULATE PHONE ROTATION</span>
+        <input type="range" id="ctrl-sim-roll" min="-180" max="180" value="0" />
+        <button id="btn-sim-roll-zero" class="spd-chip mono">0°</button>
+      </div>
 
       <!-- Motorized Camcorder Slow-Zoom Bar (Shown in VIDEO mode or when Slow-Zoom active) -->
       <div id="slow-zoom-bar" class="slow-zoom-bar hidden">
@@ -451,18 +496,32 @@
           </div>
         </div>
 
-        <!-- TAB 3: SENSOR, GRAIN & >30x AI SUPER RES -->
+        <!-- TAB 3: SENSOR, GRAIN & REAL NEURAL AI SUPER-RES -->
         <div class="fx-panel" id="panel-sensor">
           <div class="toggle-row ai-feature-row">
             <div>
-              <strong>&gt;30x AI Super-Resolution Engine</strong>
-              <small>Auto-reconstructs crisp edges, de-blocks &amp; enhances clarity from 30x–100x</small>
+              <strong>Real Flagship Neural AI Enhancer (RRDN-GAN)</strong>
+              <small>6-Frame Optical Burst + 477-Layer DIV2K Generative Adversarial Super-Resolution on WebGL GPU</small>
             </div>
             <input type="checkbox" id="ctrl-aiSuperRes" class="m3-switch" checked />
           </div>
+          <div class="chip-group-block">
+            <label class="control-label">Neural Network Model (100% On-Device GPU)</label>
+            <div class="chip-row" id="chips-ai-model">
+              <button class="m3-chip active" data-val="gans_x4">Ultra GAN (477-Layer Flagship)</button>
+              <button class="m3-chip" data-val="rdn_x4">Turbo CNN (24-Layer Fast)</button>
+            </div>
+          </div>
+          <div class="chip-group-block">
+            <label class="control-label">Optical AI Activation Range</label>
+            <div class="chip-row" id="chips-ai-scope">
+              <button class="m3-chip active" data-val="tele30">20x–100x Telephoto</button>
+              <button class="m3-chip" data-val="all">All Zoom (&ge;2x)</button>
+            </div>
+          </div>
           <div class="slider-control">
-            <div class="slider-head"><span>AI Super-Res Detail Strength (&gt;30x)</span><output id="out-aiStrength" class="mono">85%</output></div>
-            <input type="range" id="ctrl-aiStrength" min="20" max="100" value="85" />
+            <div class="slider-head"><span>Neural GAN Texture &amp; Optical Clarity</span><output id="out-aiStrength" class="mono">92%</output></div>
+            <input type="range" id="ctrl-aiStrength" min="25" max="100" value="92" />
           </div>
 
           <div class="chip-group-block">
@@ -650,9 +709,14 @@
             <svg class="ms-icon"><use href="#ic-prev"/></svg>
           </button>
 
-          <button id="btn-compare-ai" class="m3-tonal-btn hidden" title="Hold to compare Raw Crop vs AI Super-Res">
+          <button id="btn-compare-ai" class="m3-tonal-btn hidden" title="Hold to compare Raw Digital Crop vs Real Neural GAN">
             <svg class="ms-icon small"><use href="#ic-compare"/></svg>
             <span>Hold: Raw</span>
+          </button>
+
+          <button id="btn-enhance-gallery" class="m3-tonal-btn hidden" title="Run 477-Layer Real AI GAN Enhancer on this photo">
+            <svg class="ms-icon small"><use href="#ic-sparkles"/></svg>
+            <span>AI Enhance</span>
           </button>
 
           <button id="btn-save-device" class="m3-filled-btn">
@@ -676,6 +740,9 @@
     <div id="app-toast" class="app-toast mono hidden" role="status" aria-live="polite"></div>
   </div>
 
+  <script src="ai/tf.min.js"></script>
+  <script src="ai/neural_models.js"></script>
+  <script src="ai/flagship_enhancer.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
