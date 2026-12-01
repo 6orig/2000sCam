@@ -15,20 +15,21 @@
   }
 
   /* =========================================================================
-     1. STATE, FACTORY PRESETS & PRO DIAL DEFINITIONS
+     1. FACTORY PRESETS, DIAL DEFINITIONS & APP STATE
      ========================================================================= */
   const FACTORY_PRESETS = [
     {
       id: 'cybershot03',
       name: "Cyber-Shot '03",
-      desc: '4.0MP CCD • Vivid Digital • Xenon Party Flash',
+      desc: '1:1 4.0MP CCD • Vivid Digital • Party Xenon',
       settings: {
-        mode: 'P', ev: 0.0, iso: 200, shutter: '1/40', wb: 'awb', zoom: 1,
+        mode: 'P', ev: 0.0, iso: 200, shutter: '1/40', wb: 'awb',
         flashMode: 'party', flashPower: 72, flashFalloff: 62, flashHarshness: 54, redEye: false,
-        sensorType: 'ccd4', lumaGrain: 32, chromaNoise: 28, ccdSmear: 22, jpegQuality: 78,
+        aiSuperRes: true, aiStrength: 85,
+        sensorType: 'ccd4', lumaGrain: 30, chromaNoise: 26, ccdSmear: 20, jpegQuality: 80,
         colorProfile: 'vivid', profileStrength: 82,
-        lensSoftness: 24, cornerSmear: 34, chromaticAberration: 38, haloBloom: 34, vignette: 28,
-        shutterLag: 180, motionBlur: 18,
+        lensSoftness: 22, cornerSmear: 32, chromaticAberration: 36, haloBloom: 32, vignette: 26,
+        shutterLag: 150, motionBlur: 16,
         stampEnabled: true, stampFont: 'led', stampFormat: 'classic', stampColor: 'amber', stampPos: 'br', stampGlow: 68
       }
     },
@@ -37,13 +38,14 @@
       name: "House Party '04",
       desc: 'Harsh Xenon • Dark Falloff • Slow-Sync & Red-Eye',
       settings: {
-        mode: 'PARTY', ev: 0.3, iso: 400, shutter: '1/15', wb: 'tungsten', zoom: 1,
-        flashMode: 'slow', flashPower: 92, flashFalloff: 82, flashHarshness: 76, redEye: true,
-        sensorType: 'ccd4', lumaGrain: 48, chromaNoise: 44, ccdSmear: 18, jpegQuality: 70,
+        mode: 'PARTY', ev: 0.3, iso: 400, shutter: '1/15', wb: 'tungsten',
+        flashMode: 'slow', flashPower: 92, flashFalloff: 82, flashHarshness: 74, redEye: true,
+        aiSuperRes: true, aiStrength: 85,
+        sensorType: 'ccd4', lumaGrain: 46, chromaNoise: 42, ccdSmear: 18, jpegQuality: 72,
         colorProfile: 'tungsten', profileStrength: 85,
-        lensSoftness: 30, cornerSmear: 42, chromaticAberration: 46, haloBloom: 52, vignette: 42,
-        shutterLag: 240, motionBlur: 48,
-        stampEnabled: true, stampFont: 'led', stampFormat: 'datetime', stampColor: 'amber', stampPos: 'br', stampGlow: 80
+        lensSoftness: 28, cornerSmear: 40, chromaticAberration: 44, haloBloom: 50, vignette: 40,
+        shutterLag: 210, motionBlur: 46,
+        stampEnabled: true, stampFont: 'led', stampFormat: 'datetime', stampColor: 'amber', stampPos: 'br', stampGlow: 78
       }
     },
     {
@@ -51,12 +53,13 @@
       name: "IXUS Night '05",
       desc: '7.1MP CCD • Cool Cyan Shadows • Purple Fringe',
       settings: {
-        mode: 'M', ev: -0.3, iso: 800, shutter: '1/20', wb: 'fluorescent', zoom: 1,
+        mode: 'M', ev: -0.3, iso: 800, shutter: '1/20', wb: 'fluorescent',
         flashMode: 'fill', flashPower: 45, flashFalloff: 40, flashHarshness: 38, redEye: false,
-        sensorType: 'ccd7', lumaGrain: 52, chromaNoise: 48, ccdSmear: 46, jpegQuality: 84,
+        aiSuperRes: true, aiStrength: 88,
+        sensorType: 'ccd7', lumaGrain: 48, chromaNoise: 44, ccdSmear: 44, jpegQuality: 85,
         colorProfile: 'cyan', profileStrength: 88,
-        lensSoftness: 18, cornerSmear: 30, chromaticAberration: 54, haloBloom: 58, vignette: 32,
-        shutterLag: 140, motionBlur: 28,
+        lensSoftness: 16, cornerSmear: 28, chromaticAberration: 52, haloBloom: 56, vignette: 30,
+        shutterLag: 120, motionBlur: 26,
         stampEnabled: true, stampFont: 'led', stampFormat: 'dots', stampColor: 'yellow', stampPos: 'br', stampGlow: 60
       }
     },
@@ -65,25 +68,27 @@
       name: "Flip-Phone VGA '02",
       desc: '0.3MP CMOS • Crunchy JPEG • Heavy Lo-Fi Grain',
       settings: {
-        mode: 'LO-FI', ev: 0.0, iso: 800, shutter: '1/25', wb: 'awb', zoom: 1,
+        mode: 'LO-FI', ev: 0.0, iso: 800, shutter: '1/25', wb: 'awb',
         flashMode: 'off', flashPower: 0, flashFalloff: 0, flashHarshness: 45, redEye: false,
-        sensorType: 'vga', lumaGrain: 68, chromaNoise: 72, ccdSmear: 0, jpegQuality: 38,
+        aiSuperRes: true, aiStrength: 80,
+        sensorType: 'vga', lumaGrain: 66, chromaNoise: 70, ccdSmear: 0, jpegQuality: 40,
         colorProfile: 'lofi', profileStrength: 92,
-        lensSoftness: 62, cornerSmear: 65, chromaticAberration: 64, haloBloom: 48, vignette: 56,
-        shutterLag: 340, motionBlur: 34,
+        lensSoftness: 58, cornerSmear: 62, chromaticAberration: 60, haloBloom: 46, vignette: 54,
+        shutterLag: 280, motionBlur: 32,
         stampEnabled: true, stampFont: 'dot', stampFormat: 'classic', stampColor: 'yellow', stampPos: 'bl', stampGlow: 45
       }
     },
     {
       id: 'proclean',
-      name: 'Clean Pro Glass',
-      desc: 'Pure Optical Reference • Pro Histogram & Peaking',
+      name: 'Clean M3 Pro',
+      desc: 'Zero Retro Filter • Pure 1:1 Pro & AI Super-Res',
       settings: {
-        mode: 'M', ev: 0.0, iso: 100, shutter: '1/125', wb: 'daylight', zoom: 1,
-        flashMode: 'off', flashPower: 0, flashFalloff: 0, flashHarshness: 10, redEye: false,
-        sensorType: 'ccd7', lumaGrain: 4, chromaNoise: 0, ccdSmear: 0, jpegQuality: 95,
-        colorProfile: 'vivid', profileStrength: 22,
-        lensSoftness: 0, cornerSmear: 5, chromaticAberration: 4, haloBloom: 8, vignette: 8,
+        mode: 'M', ev: 0.0, iso: 100, shutter: '1/125', wb: 'daylight',
+        flashMode: 'off', flashPower: 0, flashFalloff: 0, flashHarshness: 8, redEye: false,
+        aiSuperRes: true, aiStrength: 92,
+        sensorType: 'ccd7', lumaGrain: 2, chromaNoise: 0, ccdSmear: 0, jpegQuality: 95,
+        colorProfile: 'vivid', profileStrength: 18,
+        lensSoftness: 0, cornerSmear: 4, chromaticAberration: 2, haloBloom: 5, vignette: 6,
         shutterLag: 0, motionBlur: 0,
         stampEnabled: false, stampFont: 'led', stampFormat: 'live', stampColor: 'amber', stampPos: 'br', stampGlow: 40
       }
@@ -92,42 +97,42 @@
 
   const DIAL_CONFIGS = {
     mode: {
-      title: 'CAMERA SHOOTING MODE',
+      title: 'SHOOTING MODE',
       options: [
         { val: 'P', label: 'P • Program' },
         { val: 'M', label: 'M • Pro Manual' },
-        { val: 'PARTY', label: 'SCN • Night Party' },
+        { val: 'PARTY', label: 'SCN • Party Flash' },
         { val: 'CCD', label: 'CCD • 2003 Auto' },
         { val: 'LO-FI', label: 'VGA • Early CMOS' }
       ]
     },
     ev: {
-      title: 'EXPOSURE COMPENSATION (EV)',
+      title: 'EXPOSURE COMPENSATION',
       options: [-2.0, -1.7, -1.3, -1.0, -0.7, -0.3, 0.0, 0.3, 0.7, 1.0, 1.3, 1.7, 2.0].map(v => ({
         val: v,
         label: (v >= 0 ? '+' : '') + v.toFixed(1)
       }))
     },
     iso: {
-      title: 'CCD / CMOS ISO SENSITIVITY',
+      title: 'ISO SENSITIVITY',
       options: [50, 100, 200, 400, 800, 1600].map(v => ({ val: v, label: 'ISO ' + v }))
     },
     shutter: {
-      title: 'SHUTTER SPEED (SEC)',
+      title: 'SHUTTER SPEED',
       options: ['1/2000', '1/1000', '1/500', '1/250', '1/125', '1/60', '1/40', '1/30', '1/20', '1/15', '1/8', '1/4'].map(v => ({
         val: v,
         label: v + 's'
       }))
     },
     wb: {
-      title: 'WHITE BALANCE ENGINE',
+      title: 'WHITE BALANCE',
       options: [
         { val: 'awb', label: 'AWB' },
-        { val: 'daylight', label: '☀ 5500K' },
-        { val: 'tungsten', label: '💡 3200K' },
-        { val: 'fluorescent', label: '蛍光 4000K' },
-        { val: 'flash', label: '⚡ 6200K' },
-        { val: 'cloudy', label: '☁ 6500K' }
+        { val: 'daylight', label: '5500K Day' },
+        { val: 'tungsten', label: '3200K Bulb' },
+        { val: 'fluorescent', label: '4000K Tube' },
+        { val: 'flash', label: '6200K Xenon' },
+        { val: 'cloudy', label: '6500K Shade' }
       ]
     }
   };
@@ -139,61 +144,77 @@
     { id: 3, name: 'MALL PHOTOBOOTH' }
   ];
 
+  const ZOOM_MIN = 0.5;
+  const ZOOM_MAX = 100.0;
+  const LOG_RATIO = Math.log(ZOOM_MAX / ZOOM_MIN); // ln(200)
+
   const state = {
-    coverOpen: false,
+    coverOpen: true, // Instant smooth launch directly into 1:1 viewfinder
+    captureMode: 'photo', // 'photo' | 'video'
+    isRecording: false,
+    recStartMs: 0,
+    mediaRecorder: null,
+    recChunks: [],
+
+    // Continuous 0.5x – 100x Zoom & Motorized Slow Zoom
+    targetZoom: 1.0,
+    displayZoom: 1.0,
+    hwZoomApplied: 1.0,
+    isScrubbingZoom: false,
+    slowZoomDir: 0, // -1 (out), 0, +1 (in)
+    slowZoomVel: 0, // smoothed servo velocity
+    slowZoomSpeed: 0.75,
+
     soundOn: true,
     peaking: false,
     zebra: false,
     osdVisible: true,
     tftGrid: true,
-    histMode: 'rgb', // 'rgb' | 'luma'
+    histMode: 'rgb',
     m3Seed: 'auto',
-    currentHue: 205,
-    targetHue: 205,
+    currentHue: 215,
+    targetHue: 215,
 
-    // Camera vs Simulated Scene
+    // Camera Input
     useLiveCamera: false,
     facingMode: 'environment',
     cameraStream: null,
+    hwZoomMin: 1.0,
+    hwZoomMax: 1.0,
     demoSceneIdx: 0,
 
-    // Focus & AF Hunt
+    // Focus & Capture
     focusX: 0.5,
-    focusY: 0.46,
+    focusY: 0.5,
     afBlur: 0.0,
     isCapturing: false,
-    flashBurstActive: 0.0,
-
-    // Active Dial Scrubber
     openDial: null,
+
     activePresetId: 'cybershot03',
     activePresetName: "Cyber-Shot '03",
 
-    // Photo Gallery
-    photos: [],
+    // Gallery (stores both 1:1 photos & 1:1 slow-zoom videos)
+    mediaItems: [],
     galleryIndex: 0,
+    comparingRaw: false,
     nextFileNum: 412,
 
-    // Deep Customization Params (initialized from Cyber-Shot '03)
     params: { ...FACTORY_PRESETS[0].settings }
   };
 
-  // Load persisted custom presets & photos metadata if available
   let userPresets = [];
   try {
-    const savedPresets = localStorage.getItem('cam2000_user_presets_v1');
-    if (savedPresets) userPresets = JSON.parse(savedPresets);
-    const savedPhotos = localStorage.getItem('cam2000_photos_v1');
-    if (savedPhotos) {
-      state.photos = JSON.parse(savedPhotos);
-      if (state.photos.length > 0) {
-        state.nextFileNum = 412 + state.photos.length;
-      }
+    const sp = localStorage.getItem('cam2000_m3_presets_v2');
+    if (sp) userPresets = JSON.parse(sp);
+    const sm = localStorage.getItem('cam2000_m3_photos_v2');
+    if (sm) {
+      state.mediaItems = JSON.parse(sm);
+      state.nextFileNum = 412 + state.mediaItems.length;
     }
   } catch (_) {}
 
   /* =========================================================================
-     2. HAPTICS & WEB AUDIO DIGICAM SOUND SYNTHESIZER
+     2. HAPTICS & SOUND SYNTHESIZER
      ========================================================================= */
   let audioCtx = null;
   function ensureAudio() {
@@ -208,7 +229,7 @@
     return audioCtx;
   }
 
-  function haptic(ms = 8) {
+  function haptic(ms = 6) {
     try {
       if (window.AndroidBridge && typeof window.AndroidBridge.vibrate === 'function') {
         window.AndroidBridge.vibrate(ms);
@@ -218,116 +239,87 @@
     } catch (_) {}
   }
 
-  function playTick() {
-    haptic(5);
+  function playTick(freq = 1850) {
+    haptic(4);
     const ctx = ensureAudio();
     if (!ctx) return;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(1950, now);
-    osc.frequency.exponentialRampToValueAtTime(420, now + 0.014);
-    gain.gain.setValueAtTime(0.06, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(420, now + 0.012);
+    gain.gain.setValueAtTime(0.045, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.013);
     osc.connect(gain).connect(ctx.destination);
     osc.start(now);
-    osc.stop(now + 0.016);
-  }
-
-  function playStartupChime() {
-    haptic(22);
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    // Metallic slide click + 2003 Cyber-Shot 3-note crystalline chime + flash whine
-    const notes = [1046.5, 1318.5, 1975.5];
-    notes.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + 0.05 + i * 0.065);
-      gain.gain.setValueAtTime(0.09, now + 0.05 + i * 0.065);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34 + i * 0.065);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now + 0.05 + i * 0.065);
-      osc.stop(now + 0.36 + i * 0.065);
-    });
-    // Subtle high-frequency xenon capacitor charge whine
-    const whine = ctx.createOscillator();
-    const wGain = ctx.createGain();
-    whine.type = 'sine';
-    whine.frequency.setValueAtTime(4800, now + 0.15);
-    whine.frequency.exponentialRampToValueAtTime(8400, now + 0.65);
-    wGain.gain.setValueAtTime(0.012, now + 0.15);
-    wGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.68);
-    whine.connect(wGain).connect(ctx.destination);
-    whine.start(now + 0.15);
-    whine.stop(now + 0.7);
+    osc.stop(now + 0.014);
   }
 
   function playAfBeep() {
-    haptic(10);
+    haptic(8);
     const ctx = ensureAudio();
     if (!ctx) return;
     const now = ctx.currentTime;
-    [0, 0.065].forEach(offset => {
+    [0, 0.06].forEach(off => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(3120, now + offset);
-      gain.gain.setValueAtTime(0.045, now + offset);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.042);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(2950, now + off);
+      gain.gain.setValueAtTime(0.045, now + off);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + off + 0.04);
       osc.connect(gain).connect(ctx.destination);
-      osc.start(now + offset);
-      osc.stop(now + offset + 0.045);
+      osc.start(now + off);
+      osc.stop(now + off + 0.042);
     });
   }
 
-  function playShutterAndFlash(withFlash) {
-    haptic(30);
+  function playRecBeep(isStart) {
+    haptic(18);
     const ctx = ensureAudio();
     if (!ctx) return;
     const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(isStart ? 880 : 660, now);
+    osc.frequency.setValueAtTime(isStart ? 1320 : 440, now + 0.07);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.17);
+  }
 
-    // White noise burst for mechanical leaf shutter + xenon tube pop
-    const bufSize = Math.floor(ctx.sampleRate * 0.09);
+  function playShutter(withFlash) {
+    haptic(24);
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const bufSize = Math.floor(ctx.sampleRate * 0.08);
     const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
     const data = buf.getChannelData(0);
     for (let i = 0; i < bufSize; i++) {
-      const env = Math.exp(-i / (ctx.sampleRate * (withFlash ? 0.018 : 0.01)));
-      data[i] = (Math.random() * 2 - 1) * env;
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * (withFlash ? 0.017 : 0.009)));
     }
     const noise = ctx.createBufferSource();
     noise.buffer = buf;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = withFlash ? 2400 : 1600;
-    const nGain = ctx.createGain();
-    nGain.gain.value = withFlash ? 0.35 : 0.22;
-    noise.connect(filter).connect(nGain).connect(ctx.destination);
+    const gain = ctx.createGain();
+    gain.gain.value = withFlash ? 0.28 : 0.18;
+    noise.connect(gain).connect(ctx.destination);
     noise.start(now);
-
-    // Second leaf-close click
-    const osc = ctx.createOscillator();
-    const oGain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(920, now + 0.035);
-    osc.frequency.exponentialRampToValueAtTime(180, now + 0.065);
-    oGain.gain.setValueAtTime(0.14, now + 0.035);
-    oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-    osc.connect(oGain).connect(ctx.destination);
-    osc.start(now + 0.035);
-    osc.stop(now + 0.072);
   }
 
   /* =========================================================================
-     3. SYNTHETIC 2000s ANIMATED LIVE DEMO SCENE GENERATOR (60 FPS)
+     3. 1:1 WIDE-OVERSCAN (0.5x–100x) SYNTHETIC SCENE ENGINE
+        Base 1.0x shows the central [25%..75%] square; zooming out to 0.5x
+        reveals the full [0%..100%] ultra-wide 1:1 canvas! And fine details at
+        the center let 30x–100x AI Super-Res shine!
      ========================================================================= */
   const srcCanvas = document.createElement('canvas');
-  srcCanvas.width = 960;
-  srcCanvas.height = 720;
-  const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+  srcCanvas.width = 1280;
+  srcCanvas.height = 1280;
+  const srcCtx = srcCanvas.getContext('2d');
 
   function renderDemoScene(timeSec) {
     const w = srcCanvas.width;
@@ -336,356 +328,259 @@
     const idx = state.demoSceneIdx;
 
     if (idx === 0) {
-      // SCENE 0: 2004 NIGHT HOUSE PARTY (Warm string lights, dark moody room, foreground friend portrait w/ pupils for red-eye!)
+      // SCENE 0: '04 HOUSE PARTY (Wide room for 0.5x + sharp micro-details on jacket/badge/eyes for >30x AI zoom!)
       const bg = g.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#191124');
-      bg.addColorStop(0.55, '#2b1628');
-      bg.addColorStop(1, '#100b14');
+      bg.addColorStop(0, '#160f22');
+      bg.addColorStop(0.55, '#2b162c');
+      bg.addColorStop(1, '#0d0912');
       g.fillStyle = bg;
       g.fillRect(0, 0, w, h);
 
-      // Background disco / neon bokeh orbs moving with music
-      const bokehColors = ['#ff4d94', '#38bdf8', '#fbbf24', '#a855f7', '#fb7185', '#34d399'];
-      for (let i = 0; i < 18; i++) {
-        const bx = ((i * 137 + Math.sin(timeSec * 1.1 + i) * 55) % (w + 120)) - 60;
-        const by = 80 + ((i * 79) % 340) + Math.cos(timeSec * 1.4 + i * 0.7) * 24;
-        const br = 22 + (i % 4) * 16;
-        const rad = g.createRadialGradient(bx, by, 2, bx, by, br);
-        rad.addColorStop(0, '#ffffff');
-        rad.addColorStop(0.28, bokehColors[i % bokehColors.length]);
-        rad.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = rad;
-        g.beginPath();
-        g.arc(bx, by, br, 0, Math.PI * 2);
-        g.fill();
-      }
-
-      // Warm tungsten fairy string lights across ceiling
-      g.strokeStyle = 'rgba(255,200,140,0.22)';
-      g.lineWidth = 2;
-      g.beginPath();
-      for (let x = 0; x <= w; x += 24) {
-        const y = 78 + Math.sin(x * 0.012 + 0.5) * 32;
-        if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
-      }
-      g.stroke();
-      for (let x = 40; x < w; x += 76) {
-        const y = 78 + Math.sin(x * 0.012 + 0.5) * 32;
-        const glow = g.createRadialGradient(x, y, 1, x, y, 26);
-        glow.addColorStop(0, '#fffdf2');
-        glow.addColorStop(0.3, '#ffb347');
-        glow.addColorStop(1, 'rgba(255,140,20,0)');
-        g.fillStyle = glow;
-        g.beginPath();
-        g.arc(x, y, 26, 0, Math.PI * 2);
-        g.fill();
-      }
-
-      // Background dancing silhouettes
-      g.fillStyle = '#140d1c';
-      for (let s = 0; s < 3; s++) {
-        const sx = 170 + s * 300 + Math.sin(timeSec * 2.2 + s) * 18;
-        const sy = 430 + Math.abs(Math.sin(timeSec * 4.4 + s)) * 12;
-        g.beginPath();
-        g.arc(sx, sy - 95, 34, 0, Math.PI * 2);
-        g.roundRect(sx - 48, sy - 58, 96, 210, 38);
-        g.fill();
-      }
-
-      // Foreground Y2K Subject Portrait (reacts strongly to Xenon Flash & Red-Eye!)
-      const swayX = Math.sin(timeSec * 1.6) * 14;
-      const swayY = Math.cos(timeSec * 3.2) * 6;
-      const cx = w * 0.5 + swayX;
-      const cy = h * 0.52 + swayY;
-
-      // Y2K Metallic Silver Track Jacket Shoulders
-      const jacketGrad = g.createLinearGradient(cx - 190, cy + 95, cx + 190, h);
-      jacketGrad.addColorStop(0, '#5c6b8a');
-      jacketGrad.addColorStop(0.45, '#b8c7e0');
-      jacketGrad.addColorStop(1, '#2c3548');
-      g.fillStyle = jacketGrad;
-      g.beginPath();
-      g.moveTo(cx - 210, h);
-      g.quadraticCurveTo(cx - 175, cy + 95, cx, cy + 102);
-      g.quadraticCurveTo(cx + 175, cy + 95, cx + 210, h);
-      g.closePath();
-      g.fill();
-
-      // Neck & Face with natural specular skin highlights (forehead/nose/cheeks)
-      g.fillStyle = '#c99376';
-      g.fillRect(cx - 34, cy + 55, 68, 65);
-
-      const skinGrad = g.createRadialGradient(cx - 14, cy - 28, 12, cx, cy, 118);
-      skinGrad.addColorStop(0, '#f5cbb1');
-      skinGrad.addColorStop(0.55, '#dfa282');
-      skinGrad.addColorStop(1, '#9e664c');
-      g.fillStyle = skinGrad;
-      g.beginPath();
-      g.ellipse(cx, cy - 8, 92, 114, 0, 0, Math.PI * 2);
-      g.fill();
-
-      // Forehead & Nose Bridge Specular Sheen (blows out realistically under harsh flash!)
-      const sheen = g.createRadialGradient(cx, cy - 48, 2, cx, cy - 48, 46);
-      sheen.addColorStop(0, 'rgba(255,246,238,0.68)');
-      sheen.addColorStop(1, 'rgba(255,246,238,0)');
-      g.fillStyle = sheen;
-      g.beginPath();
-      g.ellipse(cx, cy - 48, 46, 26, 0, 0, Math.PI * 2);
-      g.fill();
-
-      // Spiky Y2K Dark Hair + Tinted Rim
-      g.fillStyle = '#18141f';
-      g.beginPath();
-      g.arc(cx, cy - 34, 98, Math.PI * 0.92, Math.PI * 2.08);
-      g.lineTo(cx + 88, cy - 95);
-      g.lineTo(cx + 42, cy - 75);
-      g.lineTo(cx, cy - 102);
-      g.lineTo(cx - 46, cy - 74);
-      g.lineTo(cx - 92, cy - 92);
-      g.closePath();
-      g.fill();
-
-      // Eyes (Sclera, Iris, Dark Pupils at known portrait zone for Red-Eye shader!)
-      [-34, 34].forEach(ox => {
-        const ex = cx + ox;
-        const ey = cy - 14;
-        g.fillStyle = '#f3f5f8';
-        g.beginPath();
-        g.ellipse(ex, ey, 18, 10, 0, 0, Math.PI * 2);
-        g.fill();
-
-        g.fillStyle = '#473325';
-        g.beginPath();
-        g.arc(ex, ey, 8.5, 0, Math.PI * 2);
-        g.fill();
-
-        g.fillStyle = '#070709';
-        g.beginPath();
-        g.arc(ex, ey, 5.2, 0, Math.PI * 2);
-        g.fill();
-
-        // Xenon Catchlight
-        g.fillStyle = '#ffffff';
-        g.beginPath();
-        g.arc(ex - 2.5, ey - 2.5, 2.1, 0, Math.PI * 2);
-        g.fill();
+      // Ultra-wide room walls, speakers & posters visible when zoomed out to 0.5x!
+      g.fillStyle = '#1f1529';
+      g.fillRect(60, 260, 180, 420);
+      g.fillRect(w - 240, 260, 180, 420);
+      // Stereo speaker cones on left/right walls (visible at 0.5x ultra-wide!)
+      [150, w - 150].forEach(sx => {
+        g.strokeStyle = '#64748b';
+        g.lineWidth = 4;
+        g.beginPath(); g.arc(sx, 380, 48, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.arc(sx, 530, 64, 0, Math.PI * 2); g.stroke();
       });
 
-      // Glossy 2000s Lips & Peace Sign Red Solo Cup Accent
-      g.fillStyle = '#d16b74';
-      g.beginPath();
-      g.ellipse(cx, cy + 46, 24, 9, 0, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = 'rgba(255,255,255,0.65)';
-      g.fillRect(cx - 10, cy + 45, 20, 2.5);
+      // Bokeh lights across wide space
+      const cols = ['#ff4d94', '#38bdf8', '#fbbf24', '#a855f7', '#34d399'];
+      for (let i = 0; i < 24; i++) {
+        const bx = ((i * 157 + Math.sin(timeSec * 0.9 + i) * 45) % (w - 80)) + 40;
+        const by = 110 + ((i * 89) % 580) + Math.cos(timeSec * 1.2 + i) * 20;
+        const br = 20 + (i % 4) * 14;
+        const rad = g.createRadialGradient(bx, by, 2, bx, by, br);
+        rad.addColorStop(0, '#ffffff');
+        rad.addColorStop(0.3, cols[i % cols.length]);
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = rad;
+        g.beginPath(); g.arc(bx, by, br, 0, Math.PI * 2); g.fill();
+      }
 
-      // Iconic Red Party Cup in foreground corner
-      const cupX = cx + 148 + Math.sin(timeSec * 2.3) * 8;
-      const cupY = h - 148;
-      const cupG = g.createLinearGradient(cupX - 45, cupY, cupX + 45, cupY);
-      cupG.addColorStop(0, '#991b1b');
-      cupG.addColorStop(0.35, '#ef4444');
-      cupG.addColorStop(1, '#7f1d1d');
-      g.fillStyle = cupG;
+      // Central 1.0x Subject (at center 640, 640)
+      const cx = w * 0.5 + Math.sin(timeSec * 1.4) * 10;
+      const cy = h * 0.52 + Math.cos(timeSec * 2.8) * 5;
+
+      // Silver Y2K Track Jacket + Crisp Micro-Logo Patch (great >30x target!)
+      const jG = g.createLinearGradient(cx - 170, cy + 85, cx + 170, cy + 320);
+      jG.addColorStop(0, '#5b6c8c');
+      jG.addColorStop(0.5, '#cbd5e1');
+      jG.addColorStop(1, '#293245');
+      g.fillStyle = jG;
       g.beginPath();
-      g.moveTo(cupX - 46, cupY);
-      g.lineTo(cupX + 46, cupY);
-      g.lineTo(cupX + 34, h);
-      g.lineTo(cupX - 34, h);
+      g.roundRect(cx - 175, cy + 88, 350, 290, 95);
+      g.fill();
+
+      // Fine high-res woven chest badge for 30x–100x zoom test
+      g.fillStyle = '#0f172a';
+      g.fillRect(cx + 42, cy + 145, 76, 32);
+      g.strokeStyle = '#38bdf8';
+      g.lineWidth = 1.5;
+      g.strokeRect(cx + 44, cy + 147, 72, 28);
+      g.fillStyle = '#f8fafc';
+      g.font = 'bold 9px monospace';
+      g.fillText('CYBER•2004', cx + 49, cy + 160);
+      g.fillStyle = '#fbbf24';
+      g.font = '7px monospace';
+      g.fillText('CLUB VIP #048', cx + 49, cy + 171);
+
+      // Neck & Face
+      g.fillStyle = '#c89275';
+      g.fillRect(cx - 30, cy + 50, 60, 56);
+      const skin = g.createRadialGradient(cx - 12, cy - 25, 10, cx, cy, 105);
+      skin.addColorStop(0, '#f6ceb5');
+      skin.addColorStop(0.58, '#dfa282');
+      skin.addColorStop(1, '#9b6349');
+      g.fillStyle = skin;
+      g.beginPath();
+      g.ellipse(cx, cy - 6, 84, 104, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Hair
+      g.fillStyle = '#16131d';
+      g.beginPath();
+      g.arc(cx, cy - 32, 88, Math.PI * 0.92, Math.PI * 2.08);
+      g.lineTo(cx + 80, cy - 88);
+      g.lineTo(cx + 38, cy - 70);
+      g.lineTo(cx, cy - 96);
+      g.lineTo(cx - 40, cy - 70);
+      g.lineTo(cx - 82, cy - 86);
       g.closePath();
       g.fill();
-      g.fillStyle = '#f8fafc';
-      g.fillRect(cupX - 48, cupY - 7, 96, 9);
+
+      // High-detail Eyes + Iris Spokes (for 30x–100x zoom & Red-Eye!)
+      [-31, 31].forEach(ox => {
+        const ex = cx + ox;
+        const ey = cy - 12;
+        g.fillStyle = '#f8fafc';
+        g.beginPath(); g.ellipse(ex, ey, 16, 9.5, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#4a3525';
+        g.beginPath(); g.arc(ex, ey, 8, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#7c583c';
+        g.lineWidth = 0.8;
+        for (let a = 0; a < 8; a++) {
+          const ang = (a * Math.PI) / 4;
+          g.beginPath();
+          g.moveTo(ex, ey);
+          g.lineTo(ex + Math.cos(ang) * 7.5, ey + Math.sin(ang) * 7.5);
+          g.stroke();
+        }
+        g.fillStyle = '#060608';
+        g.beginPath(); g.arc(ex, ey, 4.5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#ffffff';
+        g.beginPath(); g.arc(ex - 2.2, ey - 2.2, 2.0, 0, Math.PI * 2); g.fill();
+      });
+
+      g.fillStyle = '#d16b74';
+      g.beginPath(); g.ellipse(cx, cy + 42, 21, 8, 0, 0, Math.PI * 2); g.fill();
 
     } else if (idx === 1) {
-      // SCENE 1: Y2K NEON TOKYO NIGHT STREET (High contrast neon signs, wet pavement, moving headlights -> amazing CA & CCD Smear!)
-      const sky = g.createLinearGradient(0, 0, 0, h * 0.65);
+      // SCENE 1: Y2K NEON TOKYO (Wide street + central distant micro-billboard at center for 30x–100x AI zoom!)
+      const sky = g.createLinearGradient(0, 0, 0, h * 0.68);
       sky.addColorStop(0, '#050914');
-      sky.addColorStop(1, '#102342');
+      sky.addColorStop(1, '#12284c');
       g.fillStyle = sky;
       g.fillRect(0, 0, w, h);
 
-      // Perspective buildings
-      g.fillStyle = '#090e1a';
-      g.fillRect(0, 40, 240, h * 0.58);
-      g.fillRect(w - 250, 20, 250, h * 0.6);
+      // Skyline & Central Tower with tiny illuminated rooftop sign right at center (640, 560)
+      g.fillStyle = '#09101f';
+      g.fillRect(80, 140, 290, 660);
+      g.fillRect(w - 370, 110, 290, 690);
+      g.fillStyle = '#0d172b';
+      g.fillRect(w * 0.5 - 95, 360, 190, 440);
 
-      // Glowing Vertical Neon Signs
+      // Fine distant micro-billboard at center for 30x–100x Telephoto testing!
+      g.fillStyle = '#071c2c';
+      g.strokeStyle = '#00f0ff';
+      g.lineWidth = 2;
+      g.fillRect(w * 0.5 - 52, 575, 104, 56);
+      g.strokeRect(w * 0.5 - 52, 575, 104, 56);
+      g.fillStyle = '#ffffff';
+      g.font = 'bold 10px monospace';
+      g.fillText('SHIBUYA 2004', w * 0.5 - 38, 594);
+      g.fillStyle = '#ffe600';
+      g.font = '8px monospace';
+      g.fillText('100X OPTICAL AI', w * 0.5 - 38, 608);
+      g.fillStyle = '#ff4d94';
+      g.fillText('DIGICAM TOWER', w * 0.5 - 36, 621);
+
+      // Large peripheral neon signs
       const signs = [
-        { x: 48, y: 70, w: 68, h: 210, c: '#00f0ff', txt: 'CYBER' },
-        { x: 135, y: 120, w: 58, h: 170, c: '#ff2a85', txt: '2004' },
-        { x: w - 125, y: 60, w: 72, h: 230, c: '#ffe600', txt: 'MUSIC' },
-        { x: w - 210, y: 140, w: 60, h: 165, c: '#38ff9c', txt: 'DVD' }
+        { x: 250, y: 310, w: 66, h: 210, c: '#00f0ff', t: 'CYBER' },
+        { x: 340, y: 380, w: 56, h: 170, c: '#ff2a85', t: '2004' },
+        { x: w - 320, y: 290, w: 68, h: 220, c: '#ffe600', t: 'TOKYO' },
+        { x: w - 405, y: 390, w: 56, h: 165, c: '#38ff9c', t: 'MDISC' }
       ];
-      signs.forEach((s, i) => {
-        const pulse = 0.88 + 0.12 * Math.sin(timeSec * 4 + i * 2);
+      signs.forEach(s => {
         g.save();
-        g.globalAlpha = pulse;
         g.shadowColor = s.c;
-        g.shadowBlur = 26;
+        g.shadowBlur = 20;
         g.strokeStyle = s.c;
-        g.lineWidth = 4;
+        g.lineWidth = 3.5;
         g.strokeRect(s.x, s.y, s.w, s.h);
         g.fillStyle = '#ffffff';
-        g.font = '900 18px monospace';
-        for (let ch = 0; ch < s.txt.length; ch++) {
-          g.fillText(s.txt[ch], s.x + s.w * 0.34, s.y + 38 + ch * 36);
+        g.font = '900 16px monospace';
+        for (let i = 0; i < s.t.length; i++) {
+          g.fillText(s.t[i], s.x + 22, s.y + 34 + i * 34);
         }
         g.restore();
       });
 
-      // Wet Asphalt Reflections
-      const road = g.createLinearGradient(0, h * 0.6, 0, h);
-      road.addColorStop(0, '#0d1526');
-      road.addColorStop(1, '#05070d');
-      g.fillStyle = road;
-      g.fillRect(0, h * 0.6, w, h * 0.4);
-
-      // Moving Car Headlights & Taillights (triggers CCD vertical smear + motion blur!)
-      for (let c = 0; c < 5; c++) {
-        const prog = ((timeSec * 0.28 + c * 0.21) % 1);
-        const y = h * 0.6 + Math.pow(prog, 1.8) * (h * 0.38);
-        const spread = 30 + prog * 230;
-        const isHeadlight = c % 2 === 0;
-        const lx = w * 0.5 + (isHeadlight ? -spread : spread * 0.75);
-        const col = isHeadlight ? '#e8f7ff' : '#ff2e4c';
-        const r = 8 + prog * 28;
-        const lg = g.createRadialGradient(lx, y, 1, lx, y, r * 2.2);
-        lg.addColorStop(0, '#ffffff');
-        lg.addColorStop(0.35, col);
-        lg.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = lg;
-        g.beginPath();
-        g.arc(lx, y, r * 2.2, 0, Math.PI * 2);
-        g.fill();
+      // Wet street & headlights
+      g.fillStyle = '#070b14';
+      g.fillRect(0, h * 0.64, w, h * 0.36);
+      for (let c = 0; c < 6; c++) {
+        const p = (timeSec * 0.24 + c * 0.17) % 1;
+        const y = h * 0.65 + p * p * (h * 0.32);
+        const lx = w * 0.5 + (c % 2 === 0 ? -1 : 1) * (28 + p * 260);
+        const col = c % 2 === 0 ? '#e0f4ff' : '#ff3355';
+        const rad = g.createRadialGradient(lx, y, 2, lx, y, 14 + p * 42);
+        rad.addColorStop(0, '#ffffff');
+        rad.addColorStop(0.35, col);
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = rad;
+        g.beginPath(); g.arc(lx, y, 14 + p * 42, 0, Math.PI * 2); g.fill();
       }
 
     } else if (idx === 2) {
-      // SCENE 2: GOLDEN HOUR SKATEPARK (Bright sun disc for CCD vertical smear, vivid blue-amber sky, moving skater)
-      const sky = g.createLinearGradient(0, 0, 0, h * 0.68);
-      sky.addColorStop(0, '#164e9e');
+      // SCENE 2: GOLDEN SKATEPARK
+      const sky = g.createLinearGradient(0, 0, 0, h * 0.66);
+      sky.addColorStop(0, '#14458f');
       sky.addColorStop(0.55, '#4b83b8');
       sky.addColorStop(0.88, '#f59e42');
       sky.addColorStop(1, '#fde08d');
       g.fillStyle = sky;
       g.fillRect(0, 0, w, h);
 
-      // Intense Low Sun Orb
-      const sunX = w * 0.72;
-      const sunY = h * 0.34;
-      const sunG = g.createRadialGradient(sunX, sunY, 6, sunX, sunY, 130);
+      const sunX = w * 0.62, sunY = h * 0.40;
+      const sunG = g.createRadialGradient(sunX, sunY, 8, sunX, sunY, 135);
       sunG.addColorStop(0, '#ffffff');
-      sunG.addColorStop(0.22, '#fff9db');
-      sunG.addColorStop(0.55, 'rgba(255,190,70,0.45)');
+      sunG.addColorStop(0.25, '#fff8d6');
+      sunG.addColorStop(0.6, 'rgba(255,180,60,0.4)');
       sunG.addColorStop(1, 'rgba(255,140,20,0)');
       g.fillStyle = sunG;
-      g.beginPath();
-      g.arc(sunX, sunY, 130, 0, Math.PI * 2);
-      g.fill();
+      g.beginPath(); g.arc(sunX, sunY, 135, 0, Math.PI * 2); g.fill();
 
-      // Concrete Quarter-Pipe Bowl
-      const conc = g.createLinearGradient(0, h * 0.58, 0, h);
-      conc.addColorStop(0, '#5a534f');
-      conc.addColorStop(1, '#262322');
-      g.fillStyle = conc;
+      g.fillStyle = '#332e2c';
       g.beginPath();
-      g.moveTo(0, h * 0.48);
-      g.quadraticCurveTo(w * 0.28, h * 0.68, w, h * 0.64);
+      g.moveTo(0, h * 0.55);
+      g.quadraticCurveTo(w * 0.4, h * 0.68, w, h * 0.62);
       g.lineTo(w, h);
       g.lineTo(0, h);
       g.closePath();
       g.fill();
 
-      // Moving Skater Silhouette mid-air
-      const t = (timeSec * 0.75) % 1;
-      const sx = w * (0.18 + t * 0.64);
-      const sy = h * 0.56 - Math.sin(t * Math.PI) * 145;
+      const t = (timeSec * 0.65) % 1;
+      const sx = w * (0.28 + t * 0.44);
+      const sy = h * 0.58 - Math.sin(t * Math.PI) * 135;
       g.save();
       g.translate(sx, sy);
-      g.rotate(-0.22 + Math.cos(t * Math.PI) * 0.35);
-      g.fillStyle = '#121318';
-      g.beginPath();
-      g.arc(0, -58, 16, 0, Math.PI * 2);
-      g.fillRect(-13, -40, 26, 46);
-      g.fillRect(-22, 4, 14, 30);
-      g.fillRect(8, 2, 14, 28);
-      // Skateboard deck
+      g.fillStyle = '#12141c';
+      g.beginPath(); g.arc(0, -52, 15, 0, Math.PI * 2); g.fill();
+      g.fillRect(-12, -36, 24, 42);
       g.fillStyle = '#f97316';
-      g.beginPath();
-      g.roundRect(-42, 34, 84, 9, 5);
-      g.fill();
+      g.beginPath(); g.roundRect(-38, 22, 76, 8, 4); g.fill();
       g.restore();
 
     } else {
-      // SCENE 3: Y2K MALL PHOTOBOOTH (Blue metallic curtain, chrome balloons, close-up subject)
+      // SCENE 3: MALL PHOTOBOOTH 1:1
       const curtain = g.createLinearGradient(0, 0, w, 0);
-      for (let i = 0; i <= 12; i++) {
-        curtain.addColorStop(i / 12, i % 2 === 0 ? '#1d4ed8' : '#60a5fa');
+      for (let i = 0; i <= 16; i++) {
+        curtain.addColorStop(i / 16, i % 2 === 0 ? '#1d4ed8' : '#60a5fa');
       }
       g.fillStyle = curtain;
       g.fillRect(0, 0, w, h);
 
-      // Chrome Y2K Star / Heart Balloons
-      for (let b = 0; b < 4; b++) {
-        const bx = 140 + b * 225 + Math.sin(timeSec * 1.5 + b) * 16;
-        const by = 145 + Math.cos(timeSec * 1.8 + b) * 18;
-        const cg = g.createRadialGradient(bx - 18, by - 20, 4, bx, by, 58);
-        cg.addColorStop(0, '#ffffff');
-        cg.addColorStop(0.4, b % 2 === 0 ? '#f472b6' : '#c084fc');
-        cg.addColorStop(1, '#3b0764');
-        g.fillStyle = cg;
-        g.beginPath();
-        g.arc(bx, by, 54, 0, Math.PI * 2);
-        g.fill();
-      }
-
-      // Close-up Photobooth Portrait
-      const cx = w * 0.5 + Math.sin(timeSec * 1.2) * 10;
-      const cy = h * 0.56;
+      const cx = w * 0.5 + Math.sin(timeSec * 1.1) * 8;
+      const cy = h * 0.54;
       g.fillStyle = '#f43f5e';
-      g.beginPath();
-      g.roundRect(cx - 175, cy + 95, 350, 240, 75);
-      g.fill();
+      g.beginPath(); g.roundRect(cx - 160, cy + 90, 320, 260, 80); g.fill();
+      g.fillStyle = '#e6ab8d';
+      g.beginPath(); g.ellipse(cx, cy - 8, 92, 112, 0, 0, Math.PI * 2); g.fill();
 
-      g.fillStyle = '#e5aa8c';
-      g.beginPath();
-      g.ellipse(cx, cy - 10, 102, 124, 0, 0, Math.PI * 2);
-      g.fill();
-
-      // Eyes for Red-Eye testing
-      [-38, 38].forEach(ox => {
+      [-34, 34].forEach(ox => {
         g.fillStyle = '#ffffff';
-        g.beginPath();
-        g.ellipse(cx + ox, cy - 18, 20, 11, 0, 0, Math.PI * 2);
-        g.fill();
+        g.beginPath(); g.ellipse(cx + ox, cy - 16, 18, 10, 0, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#09090b';
-        g.beginPath();
-        g.arc(cx + ox, cy - 18, 6.2, 0, Math.PI * 2);
-        g.fill();
+        g.beginPath(); g.arc(cx + ox, cy - 16, 5.6, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#ffffff';
-        g.beginPath();
-        g.arc(cx + ox - 3, cy - 21, 2.4, 0, Math.PI * 2);
-        g.fill();
-      });
-
-      // Y2K Tinted Rimless Sunglasses propped on forehead
-      g.fillStyle = 'rgba(251, 146, 60, 0.58)';
-      g.strokeStyle = '#f8fafc';
-      g.lineWidth = 2.5;
-      [-42, 42].forEach(ox => {
-        g.beginPath();
-        g.ellipse(cx + ox, cy - 68, 34, 16, 0, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
+        g.beginPath(); g.arc(cx + ox - 2.4, cy - 18.5, 2.1, 0, Math.PI * 2); g.fill();
       });
     }
   }
 
   /* =========================================================================
-     4. REAL-TIME WEBGL 2000s CCD/CMOS ISP SHADER PIPELINE
+     4. REAL-TIME 1:1 WEBGL ISP SHADER (SUPPORTS 0.5x ULTRA-WIDE TO 100x AI)
      ========================================================================= */
   const vfCanvas = document.getElementById('viewfinder-canvas');
   const videoEl = document.getElementById('camera-video');
+  const pipCanvas = document.getElementById('pip-canvas');
+  const pipCtx = pipCanvas.getContext('2d');
 
   const VERT_SRC = `
     attribute vec2 aPos;
@@ -697,21 +592,25 @@
   `;
 
   const FRAG_SRC = `
-    precision mediump float;
+    precision highp float;
     varying vec2 vUv;
 
     uniform sampler2D uTex;
     uniform sampler2D uPrevTex;
     uniform vec2 uRes;
+    uniform float uSrcAspect; // width / height of raw source so 1:1 is NEVER stretched!
+    uniform float uBaseFov;   // 0.5 for overscan demo scene (so 0.5x reveals full canvas), 1.0 for live cam
     uniform float uTime;
     uniform float uZoom;
     uniform float uMirror;
+    uniform vec2 uOisOffset;
 
-    // Sensor & Exposure
+    // Sensor, AI & Exposure
     uniform vec2 uPixelGrid;
+    uniform float uAiActive;  // 0..1 when zoom > 30x and AI Super-Res enabled
     uniform float uExposure;
     uniform float uIsoGain;
-    uniform vec2 uWbShift; // x = warm/cool, y = green/magenta
+    uniform vec2 uWbShift;
 
     // Flash & Red-Eye
     uniform vec2 uFocusPt;
@@ -729,16 +628,14 @@
     uniform float uVignette;
     uniform float uAfBlur;
 
-    // Grain & Motion
+    // Grain, Motion & Color
     uniform float uLumaGrain;
     uniform float uChromaNoise;
     uniform float uMotionBlur;
-
-    // Color Profile (0=vivid,1=cyan,2=tungsten,3=lofi,4=sepia,5=bw)
     uniform int uProfile;
     uniform float uProfileStr;
 
-    // Viewfinder-only Telemetry Overlays
+    // Viewfinder Telemetry
     uniform float uPeaking;
     uniform float uZebra;
     uniform vec3 uM3Accent;
@@ -749,187 +646,169 @@
       return fract((p3.x + p3.y) * p3.z);
     }
 
-    vec3 sampleBase(vec2 uv) {
-      vec2 u = clamp(uv, vec2(0.002), vec2(0.998));
-      // Flip Y because HTML Canvas/Video top-left is (0,0)
-      return texture2D(uTex, vec2(uMirror > 0.5 ? (1.0 - u.x) : u.x, 1.0 - u.y)).rgb;
+    // Mirror-safe 1:1 aspect-corrected texture fetch
+    vec3 sampleSquare(vec2 sqUv) {
+      // Mirror-reflect slightly out-of-bounds UVs cleanly when live cam simulates <1.0x ultra-wide
+      vec2 mUv = 1.0 - abs(1.0 - mod(sqUv, 2.0));
+      mUv = clamp(mUv, vec2(0.001), vec2(0.999));
+
+      // Center-crop source rectangle into 1:1 square without any aspect distortion
+      vec2 rawUv = mUv - 0.5;
+      if (uSrcAspect > 1.0) {
+        rawUv.x /= uSrcAspect;
+      } else {
+        rawUv.y *= uSrcAspect;
+      }
+      rawUv += 0.5;
+      float fx = uMirror > 0.5 ? (1.0 - rawUv.x) : rawUv.x;
+      return texture2D(uTex, vec2(fx, 1.0 - rawUv.y)).rgb;
     }
 
     void main() {
-      // 1. Zoom & Vintage Sensor Pixel Grid Quantization
-      vec2 centered = (vUv - 0.5) / max(uZoom, 1.0) + 0.5;
-      vec2 qUv = floor(centered * uPixelGrid) / uPixelGrid;
+      // 1. Continuous 0.5x – 100x Zoom Mapping + OIS Stabilization
+      vec2 rel = vUv - 0.5;
+      float scaleFactor = uBaseFov / max(uZoom, 0.5);
 
-      vec2 delta = qUv - 0.5;
+      // Subtle optical ultra-wide barrel curve when < 1.0x
+      if (uZoom < 1.0) {
+        float wideAmt = (1.0 - uZoom) * 0.28;
+        rel *= (1.0 + wideAmt * dot(rel, rel));
+      }
+
+      vec2 zoomedUv = rel * scaleFactor + 0.5 + uOisOffset;
+
+      // When >30x AI Super-Res is active, bypass low-MP blockiness and run edge-guided reconstruction!
+      vec2 activeGrid = mix(uPixelGrid, uRes, uAiActive * 0.92);
+      vec2 qUv = floor(zoomedUv * activeGrid) / activeGrid;
+
+      vec2 delta = vUv - 0.5;
       float r2 = dot(delta, delta);
       float rDist = sqrt(r2);
 
-      // 2. Lateral Chromatic Aberration + Spatially-Varying Soft Lens
-      float caShift = uCA * 0.032 * r2;
+      // 2. Lateral Chromatic Aberration & Lens Softness (tamed cleanly when >30x AI is active)
+      float aiClean = 1.0 - uAiActive * 0.72;
+      float caShift = uCA * aiClean * 0.028 * r2 * scaleFactor;
       vec2 uvR = qUv + delta * caShift;
       vec2 uvG = qUv;
       vec2 uvB = qUv - delta * caShift;
 
-      float blurRad = (uSoftness * 0.0038 + uCornerSmear * 0.0068 * smoothstep(0.14, 0.72, rDist) + uAfBlur * 0.014);
-      vec2 px = vec2(blurRad, blurRad * (uRes.x / uRes.y));
+      float blurRad = (uSoftness * aiClean * 0.0032 + uCornerSmear * aiClean * 0.0058 * smoothstep(0.16, 0.72, rDist) + uAfBlur * 0.012) * scaleFactor;
+      vec2 stepUv = max(vec2(blurRad), vec2(scaleFactor / uRes.x));
 
-      vec3 cCenter = vec3(sampleBase(uvR).r, sampleBase(uvG).g, sampleBase(uvB).b);
-      vec3 cBlur = cCenter * 0.36;
-      cBlur += vec3(sampleBase(uvR + vec2(px.x, 0.0)).r, sampleBase(uvG + vec2(px.x, 0.0)).g, sampleBase(uvB + vec2(px.x, 0.0)).b) * 0.16;
-      cBlur += vec3(sampleBase(uvR - vec2(px.x, 0.0)).r, sampleBase(uvG - vec2(px.x, 0.0)).g, sampleBase(uvB - vec2(px.x, 0.0)).b) * 0.16;
-      cBlur += vec3(sampleBase(uvR + vec2(0.0, px.y)).r, sampleBase(uvG + vec2(0.0, px.y)).g, sampleBase(uvB + vec2(0.0, px.y)).b) * 0.16;
-      cBlur += vec3(sampleBase(uvR - vec2(0.0, px.y)).r, sampleBase(uvG - vec2(0.0, px.y)).g, sampleBase(uvB - vec2(0.0, px.y)).b) * 0.16;
+      vec3 cCenter = vec3(sampleSquare(uvR).r, sampleSquare(uvG).g, sampleSquare(uvB).b);
+      vec3 cN = sampleSquare(uvG + vec2(0.0, stepUv.y));
+      vec3 cS = sampleSquare(uvG - vec2(0.0, stepUv.y));
+      vec3 cE = sampleSquare(uvG + vec2(stepUv.x, 0.0));
+      vec3 cW = sampleSquare(uvG - vec2(stepUv.x, 0.0));
+      vec3 cBlur = cCenter * 0.36 + (cN + cS + cE + cW) * 0.16;
 
-      // Early-2000s 3x3 Unsharp Ringing + Optical Softness mix
-      vec3 col = mix(cCenter, cBlur, clamp(uSoftness * 0.75 + smoothstep(0.2, 0.75, rDist) * uCornerSmear + uAfBlur, 0.0, 1.0));
-      vec3 ringDetail = cCenter - cBlur;
-      col += ringDetail * (0.45 * (1.0 - uAfBlur));
+      vec3 col = mix(cCenter, cBlur, clamp(uSoftness * aiClean * 0.7 + smoothstep(0.2, 0.75, rDist) * uCornerSmear * aiClean + uAfBlur, 0.0, 1.0));
 
-      // 3. Purple Fringing / Highlight Haloing & Interline CCD Vertical Smear
+      // >30x AI Real-Time Edge-Guided Detail & Clarity Reconstruction
+      if (uAiActive > 0.02) {
+        vec3 highFreq = cCenter - 0.25 * (cN + cS + cE + cW);
+        float edgeMag = length(cE - cW) + length(cN - cS);
+        float detailWeight = smoothstep(0.02, 0.22, edgeMag); // sharpen real edges, denoise flat zones!
+        col = mix(cBlur, cCenter, 0.35 + 0.65 * detailWeight);
+        col += highFreq * (1.65 * uAiActive * detailWeight);
+      } else {
+        col += (cCenter - cBlur) * (0.42 * (1.0 - uAfBlur));
+      }
+
+      // 3. Purple Fringing & CCD Vertical Smear
       if (uHalo > 0.01) {
-        vec2 hOff = vec2(0.0075, 0.0075 * (uRes.x / uRes.y));
-        vec3 hSample = 0.25 * (
-          sampleBase(qUv + hOff) + sampleBase(qUv - hOff) +
-          sampleBase(qUv + vec2(hOff.x, -hOff.y)) + sampleBase(qUv + vec2(-hOff.x, hOff.y))
-        );
-        float hLuma = dot(hSample, vec3(0.299, 0.587, 0.114));
-        float bloom = smoothstep(0.68, 0.98, hLuma) * uHalo;
-        // Classic violet-magenta fringe + warm bloom
-        col += bloom * vec3(0.52, 0.18, 0.72);
+        float hLuma = dot(cBlur, vec3(0.299, 0.587, 0.114));
+        float bloom = smoothstep(0.70, 0.98, hLuma) * uHalo * aiClean;
+        col += bloom * vec3(0.50, 0.18, 0.70);
       }
 
       if (uSmear > 0.01) {
-        float colStreak = 0.0;
-        colStreak += max(0.0, dot(sampleBase(vec2(qUv.x, clamp(qUv.y - 0.14, 0.01, 0.99))), vec3(0.333)) - 0.84);
-        colStreak += max(0.0, dot(sampleBase(vec2(qUv.x, clamp(qUv.y + 0.14, 0.01, 0.99))), vec3(0.333)) - 0.84);
-        colStreak += max(0.0, dot(sampleBase(vec2(qUv.x, clamp(qUv.y - 0.28, 0.01, 0.99))), vec3(0.333)) - 0.86);
-        colStreak += max(0.0, dot(sampleBase(vec2(qUv.x, clamp(qUv.y + 0.28, 0.01, 0.99))), vec3(0.333)) - 0.86);
-        col += colStreak * uSmear * vec3(0.85, 0.78, 1.0) * 1.9;
+        float st = 0.0;
+        st += max(0.0, dot(sampleSquare(qUv + vec2(0.0, 0.12 * scaleFactor)), vec3(0.333)) - 0.85);
+        st += max(0.0, dot(sampleSquare(qUv - vec2(0.0, 0.12 * scaleFactor)), vec3(0.333)) - 0.85);
+        col += st * uSmear * aiClean * vec3(0.85, 0.78, 1.0) * 1.8;
       }
 
-      // 4. Slow-Sync Motion Blur (blend decayed previous frame behind foreground)
+      // 4. Exposure, WB & Direct Xenon Flash
       vec3 prevCol = texture2D(uPrevTex, vUv).rgb;
-
-      // 5. Exposure, ISO & White Balance
       col *= uExposure;
       col.r *= (1.0 + uWbShift.x);
       col.b *= (1.0 - uWbShift.x);
       col.g *= (1.0 + uWbShift.y);
 
-      // 6. Direct On-Camera Xenon Flash + Dark Moody Inverse-Square Falloff
-      float subjectLuma = dot(col, vec3(0.299, 0.587, 0.114));
+      float subLuma = dot(col, vec3(0.299, 0.587, 0.114));
       float dFocus = distance(vUv, vec2(uFocusPt.x, 1.0 - uFocusPt.y));
-      float flashCone = exp(-dFocus * dFocus * 3.1) * (0.45 + 0.55 * smoothstep(0.08, 0.58, subjectLuma));
+      float flashCone = exp(-dFocus * dFocus * 3.0) * (0.45 + 0.55 * smoothstep(0.08, 0.58, subLuma));
 
       if (uFlashFalloff > 0.01) {
-        float bgCrush = mix(1.0, 0.16, uFlashFalloff * (1.0 - flashCone));
-        col *= bgCrush;
+        col *= mix(1.0, 0.17, uFlashFalloff * (1.0 - flashCone));
       }
-
       if (uFlashPower > 0.01) {
-        // Cool-crisp 6200K Xenon foreground burst
-        vec3 xenonTint = vec3(0.97, 0.99, 1.06);
-        col *= (1.0 + uFlashPower * 1.55 * flashCone) * mix(vec3(1.0), xenonTint, uFlashPower * flashCone * 0.65);
+        col *= (1.0 + uFlashPower * 1.48 * flashCone) * mix(vec3(1.0), vec3(0.97, 0.99, 1.06), uFlashPower * flashCone * 0.6);
       }
 
-      // Blend motion trail more strongly in ambient background, keeping flash cone sharper!
       float trailMix = uMotionBlur * (1.0 - 0.68 * uFlashPower * flashCone);
-      col = mix(col, prevCol, clamp(trailMix, 0.0, 0.9));
+      col = mix(col, prevCol, clamp(trailMix, 0.0, 0.88));
 
-      // Specular Hard-Knee Highlight Blowout (2000s 8-stop CCD clipping)
       float lumaNow = dot(col, vec3(0.299, 0.587, 0.114));
-      float knee = mix(0.95, 0.64, uFlashHarshness);
-      float blow = smoothstep(knee, 1.06, lumaNow) * uFlashHarshness;
-      col = mix(col, vec3(1.0), blow * 0.85);
+      float knee = mix(0.96, 0.65, uFlashHarshness);
+      col = mix(col, vec3(1.0), smoothstep(knee, 1.06, lumaNow) * uFlashHarshness * 0.82);
 
-      // Authentic 2000s On-Axis Red-Eye Retro-Reflection on dark circular pupils near center
       if (uRedEye > 0.5 && uFlashPower > 0.15) {
-        float darkPupil = (1.0 - smoothstep(0.02, 0.14, subjectLuma)) * flashCone;
-        float midFaceBand = smoothstep(0.25, 0.42, vUv.y) * (1.0 - smoothstep(0.58, 0.74, vUv.y));
-        col = mix(col, vec3(0.92, 0.09, 0.12), darkPupil * midFaceBand * 0.72);
+        float darkPupil = (1.0 - smoothstep(0.02, 0.14, subLuma)) * flashCone;
+        float midBand = smoothstep(0.28, 0.42, vUv.y) * (1.0 - smoothstep(0.58, 0.72, vUv.y));
+        col = mix(col, vec3(0.92, 0.09, 0.12), darkPupil * midBand * 0.7);
       }
 
-      // 7. 2000s Color Profiles
+      // 5. 2000s Color Profiles
       float Y = dot(col, vec3(0.299, 0.587, 0.114));
       vec3 prof = col;
-
       if (uProfile == 0) {
-        // Vivid Early Digital (Cyber-Shot punchy S-curve + cobalt/carmine boost)
-        prof = clamp((col - 0.5) * 1.24 + 0.5, 0.0, 1.0);
-        prof = mix(vec3(Y), prof, 1.34);
-        prof.b *= 1.06;
-        prof.r *= 1.04;
+        prof = clamp((col - 0.5) * 1.22 + 0.5, 0.0, 1.0);
+        prof = mix(vec3(Y), prof, 1.32);
+        prof.b *= 1.05; prof.r *= 1.04;
       } else if (uProfile == 1) {
-        // Cool Cyan Shadows (Canon IXUS / Elph)
         float sh = 1.0 - smoothstep(0.0, 0.52, Y);
-        prof = mix(vec3(Y), col, 1.16);
-        prof += sh * vec3(-0.06, 0.055, 0.11);
-        prof = clamp((prof - 0.48) * 1.14 + 0.48, 0.0, 1.0);
+        prof = mix(vec3(Y), col, 1.15) + sh * vec3(-0.06, 0.055, 0.11);
       } else if (uProfile == 2) {
-        // Warm Tungsten (Indoor House Party)
-        prof.r *= 1.18;
-        prof.g *= 1.03;
-        prof.b *= 0.78;
-        prof = clamp((prof - 0.5) * 1.12 + 0.5, 0.0, 1.0);
+        prof = vec3(col.r * 1.17, col.g * 1.03, col.b * 0.79);
       } else if (uProfile == 3) {
-        // Lo-Fi Y2K (Cross-processed green-yellow mids, magenta shadows, crushed blacks)
         float sh = 1.0 - smoothstep(0.0, 0.4, Y);
-        prof = clamp((col - 0.52) * 1.32 + 0.48, 0.0, 1.0);
-        prof += sh * vec3(0.08, -0.04, 0.07);
-        prof.g *= 1.07;
+        prof = clamp((col - 0.52) * 1.30 + 0.48, 0.0, 1.0) + sh * vec3(0.08, -0.04, 0.07);
       } else if (uProfile == 4) {
-        // 2000s Digicam Menu Sepia
         prof = vec3(Y * 1.14, Y * 0.96, Y * 0.72);
       } else if (uProfile == 5) {
-        // Gritty Digicam B&W
-        float bw = clamp((Y - 0.48) * 1.32 + 0.48, 0.0, 1.0);
-        prof = vec3(bw);
+        prof = vec3(clamp((Y - 0.48) * 1.32 + 0.48, 0.0, 1.0));
       }
       col = mix(col, clamp(prof, 0.0, 1.0), uProfileStr);
 
-      // 8. Shadow Luma Grain & Coarse Early-Digital Chroma Blotch Noise
-      float shadowMask = 0.28 + 0.72 * pow(1.0 - clamp(Y, 0.0, 1.0), 1.7);
-      float isoMult = uIsoGain;
-
+      // 6. Shadow Luma Grain & Chroma Blotch Noise (AI denoised above 30x!)
+      float shadowMask = 0.26 + 0.74 * pow(1.0 - clamp(Y, 0.0, 1.0), 1.7);
+      float noiseScale = uIsoGain * (1.0 - uAiActive * 0.78);
       if (uLumaGrain > 0.005) {
-        float nLuma = hash12(floor(vUv * uRes) + fract(uTime * 17.3) * 100.0) - 0.5;
-        col += nLuma * uLumaGrain * 0.26 * shadowMask * isoMult;
+        float nL = hash12(floor(vUv * uRes) + fract(uTime * 17.3) * 100.0) - 0.5;
+        col += nL * uLumaGrain * 0.24 * shadowMask * noiseScale;
       }
       if (uChromaNoise > 0.005 && uProfile != 5) {
-        // 3x3 quantized demosaic color blotches
-        vec2 cBlock = floor(vUv * (uRes / 3.2)) + fract(uTime * 11.7) * 50.0;
-        float cb = hash12(cBlock + 13.1) - 0.5;
-        float cr = hash12(cBlock + 71.7) - 0.5;
-        col.r += cr * uChromaNoise * 0.24 * shadowMask * isoMult;
-        col.g -= (cb + cr) * uChromaNoise * 0.09 * shadowMask * isoMult;
-        col.b += cb * uChromaNoise * 0.28 * shadowMask * isoMult;
+        vec2 cB = floor(vUv * (uRes / 3.2)) + fract(uTime * 11.7) * 50.0;
+        float cb = hash12(cB + 13.1) - 0.5;
+        float cr = hash12(cB + 71.7) - 0.5;
+        col.r += cr * uChromaNoise * 0.22 * shadowMask * noiseScale;
+        col.b += cb * uChromaNoise * 0.26 * shadowMask * noiseScale;
       }
 
-      // 9. Compact-Zoom Optical Vignette
-      float vig = 1.0 - uVignette * 1.35 * r2;
-      col *= clamp(vig, 0.15, 1.0);
+      // 7. Optical Vignette
+      col *= clamp(1.0 - uVignette * 1.25 * r2, 0.18, 1.0);
       col = clamp(col, 0.0, 1.0);
 
-      // 10. Viewfinder-Only Pro Overlays: Focus Peaking & 98% IRE Clipping Zebras
+      // 8. Viewfinder-Only Focus Peaking & Zebras
       if (uPeaking > 0.5) {
-        vec2 eStep = 1.5 / uRes;
-        float lR = dot(sampleBase(qUv + vec2(eStep.x, 0.0)), vec3(0.299, 0.587, 0.114));
-        float lL = dot(sampleBase(qUv - vec2(eStep.x, 0.0)), vec3(0.299, 0.587, 0.114));
-        float lU = dot(sampleBase(qUv + vec2(0.0, eStep.y)), vec3(0.299, 0.587, 0.114));
-        float lD = dot(sampleBase(qUv - vec2(0.0, eStep.y)), vec3(0.299, 0.587, 0.114));
-        float edge = abs(lR - lL) + abs(lU - lD);
-        if (edge > 0.19) {
-          col = mix(col, uM3Accent, 0.85);
-        }
+        float edge = length(cE - cW) + length(cN - cS);
+        if (edge > 0.20) col = mix(col, uM3Accent, 0.86);
       }
-
       if (uZebra > 0.5) {
-        float outLuma = max(max(col.r, col.g), col.b);
-        if (outLuma > 0.97) {
-          float stripe = mod(gl_FragCoord.x + gl_FragCoord.y + uTime * 28.0, 10.0);
-          if (stripe < 4.5) {
-            col = vec3(0.08, 0.08, 0.08);
-          }
+        if (max(max(col.r, col.g), col.b) > 0.97 && mod(gl_FragCoord.x + gl_FragCoord.y + uTime * 26.0, 10.0) < 4.5) {
+          col = vec3(0.08);
         }
       }
 
@@ -937,48 +816,35 @@
     }
   `;
 
-  let gl = null;
-  let glProg = null;
-  let glLocs = {};
-  let srcTex = null;
-  let fboA = null, texA = null;
-  let fboB = null, texB = null;
-  let pingPong = 0;
+  let gl = null, glProg = null, glLocs = {};
+  let srcTex = null, fboA = null, texA = null, fboB = null, texB = null, pingPong = 0;
 
   function initWebGL() {
     gl = vfCanvas.getContext('webgl', { preserveDrawingBuffer: true, antialias: false });
     if (!gl) return false;
-
     const compile = (type, src) => {
-      const sh = gl.createShader(type);
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-        console.error('Shader error:', gl.getShaderInfoLog(sh));
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(s));
         return null;
       }
-      return sh;
+      return s;
     };
-
     const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
     const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) {
-      gl = null;
-      return false;
-    }
+    if (!vs || !fs) { gl = null; return false; }
 
     glProg = gl.createProgram();
     gl.attachShader(glProg, vs);
     gl.attachShader(glProg, fs);
     gl.linkProgram(glProg);
-    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) {
-      gl = null;
-      return false;
-    }
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) { gl = null; return false; }
     gl.useProgram(glProg);
 
-    const quad = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const aPos = gl.getAttribLocation(glProg, 'aPos');
     gl.enableVertexAttribArray(aPos);
@@ -993,7 +859,6 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       return t;
     };
-
     srcTex = makeTex();
     const makeFbo = () => {
       const t = makeTex();
@@ -1007,38 +872,27 @@
     const a = makeFbo(); fboA = a.f; texA = a.t;
     const b = makeFbo(); fboB = b.f; texB = b.t;
 
-    const uniforms = [
-      'uTex', 'uPrevTex', 'uRes', 'uTime', 'uZoom', 'uMirror',
-      'uPixelGrid', 'uExposure', 'uIsoGain', 'uWbShift',
+    [
+      'uTex', 'uPrevTex', 'uRes', 'uSrcAspect', 'uBaseFov', 'uTime', 'uZoom', 'uMirror', 'uOisOffset',
+      'uPixelGrid', 'uAiActive', 'uExposure', 'uIsoGain', 'uWbShift',
       'uFocusPt', 'uFlashPower', 'uFlashFalloff', 'uFlashHarshness', 'uRedEye',
       'uSoftness', 'uCornerSmear', 'uCA', 'uHalo', 'uSmear', 'uVignette', 'uAfBlur',
-      'uLumaGrain', 'uChromaNoise', 'uMotionBlur',
-      'uProfile', 'uProfileStr', 'uPeaking', 'uZebra', 'uM3Accent'
-    ];
-    uniforms.forEach(u => { glLocs[u] = gl.getUniformLocation(glProg, u); });
+      'uLumaGrain', 'uChromaNoise', 'uMotionBlur', 'uProfile', 'uProfileStr',
+      'uPeaking', 'uZebra', 'uM3Accent'
+    ].forEach(u => { glLocs[u] = gl.getUniformLocation(glProg, u); });
     return true;
   }
 
   const hasWebGL = initWebGL();
   const fallbackCtx = hasWebGL ? null : vfCanvas.getContext('2d');
 
-  function parseShutterFactor(shStr) {
-    // Normalize around 1/40s baseline so manual shutter visibly shifts exposure
-    const parts = String(shStr).split('/');
-    const sec = parts.length === 2 ? (parseFloat(parts[0]) / parseFloat(parts[1])) : parseFloat(shStr);
-    if (!sec || isNaN(sec)) return 1.0;
-    if (state.params.mode !== 'M') return 1.0;
-    const ratio = sec / (1 / 40);
-    return Math.pow(Math.max(0.15, Math.min(4.0, ratio)), 0.38);
-  }
-
-  function getSensorGrid(sensorType) {
-    switch (sensorType) {
-      case 'vga': return [320, 240];
-      case 'ccd2': return [560, 420];
-      case 'ccd4': return [760, 570];
-      case 'ccd7': return [960, 720];
-      default: return [760, 570];
+  function getSensorGrid(type) {
+    switch (type) {
+      case 'vga': return [320, 320];
+      case 'ccd2': return [540, 540];
+      case 'ccd4': return [760, 760];
+      case 'ccd7': return [960, 960];
+      default: return [760, 760];
     }
   }
 
@@ -1051,10 +905,6 @@
       case 'cloudy': return [0.11, 0.02];
       default: return [0.0, 0.0];
     }
-  }
-
-  function getProfileIndex(prof) {
-    return ['vivid', 'cyan', 'tungsten', 'lofi', 'sepia', 'bw'].indexOf(prof);
   }
 
   function hslToRgb01(hDeg, s, l) {
@@ -1071,12 +921,18 @@
     return [r + m, g + m, b + m];
   }
 
-  function renderFrameISP(timeSec, isPhotoCapture = false) {
+  function renderFrameISP(timeSec, opts = {}) {
+    const { isCapture = false, forceRawNoAi = false } = opts;
     const p = state.params;
-    const sourceElem = (state.useLiveCamera && videoEl.readyState >= 2) ? videoEl : srcCanvas;
-    if (sourceElem === srcCanvas) {
+    const isCam = state.useLiveCamera && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
+    const sourceElem = isCam ? videoEl : srcCanvas;
+    if (!isCam) {
       renderDemoScene(timeSec);
     }
+
+    const srcAspect = isCam ? (videoEl.videoWidth / videoEl.videoHeight) : 1.0;
+    const baseFov = isCam ? 1.0 : 0.5;
+    const shaderZoom = isCam ? (state.displayZoom / Math.max(0.5, state.hwZoomApplied)) : state.displayZoom;
 
     if (!hasWebGL) {
       fallbackCtx.drawImage(sourceElem, 0, 0, vfCanvas.width, vfCanvas.height);
@@ -1091,28 +947,39 @@
 
     const prevT = pingPong === 0 ? texA : texB;
     const nextFbo = pingPong === 0 ? fboB : fboA;
-
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, prevT);
     gl.uniform1i(glLocs.uPrevTex, 1);
 
     const grid = getSensorGrid(p.sensorType);
     const evMult = Math.pow(2, p.ev * 0.65);
-    const isoNorm = p.iso / 200;
-    const isoExp = state.params.mode === 'M' ? Math.pow(isoNorm, 0.32) : 1.0;
-    const shExp = parseShutterFactor(p.shutter);
+    const isoExp = p.mode === 'M' ? Math.pow(p.iso / 200, 0.32) : 1.0;
+    const parts = String(p.shutter).split('/');
+    const sec = parts.length === 2 ? (parseFloat(parts[0]) / parseFloat(parts[1])) : parseFloat(p.shutter);
+    const shExp = p.mode === 'M' ? Math.pow(Math.max(0.15, Math.min(4.0, (sec || 0.025) / 0.025)), 0.38) : 1.0;
     const wb = getWbShift(p.wb);
 
     const flashActive = p.flashMode !== 'off';
-    // On live viewfinder show subtle modeling preview (55% of flash recipe), and on capture fire 100% full Xenon!
-    const flashScale = flashActive ? (isPhotoCapture ? 1.0 : 0.68) : 0.0;
+    const flashScale = flashActive ? (isCapture ? 1.0 : 0.64) : 0.0;
+
+    // Activate AI Super-Res smoothly when zoom > 30x!
+    const aiRamp = (!forceRawNoAi && p.aiSuperRes && state.displayZoom > 30.0)
+      ? Math.min(1.0, (state.displayZoom - 29.5) / 6.0) * (p.aiStrength / 100)
+      : 0.0;
+
+    // Subtle simulated OIS damping above 15x
+    const oisX = 0.0, oisY = 0.0;
 
     gl.uniform2f(glLocs.uRes, vfCanvas.width, vfCanvas.height);
+    gl.uniform1f(glLocs.uSrcAspect, srcAspect);
+    gl.uniform1f(glLocs.uBaseFov, baseFov);
     gl.uniform1f(glLocs.uTime, timeSec);
-    gl.uniform1f(glLocs.uZoom, p.zoom);
-    gl.uniform1f(glLocs.uMirror, (state.useLiveCamera && state.facingMode === 'user') ? 1.0 : 0.0);
+    gl.uniform1f(glLocs.uZoom, shaderZoom);
+    gl.uniform1f(glLocs.uMirror, (isCam && state.facingMode === 'user') ? 1.0 : 0.0);
+    gl.uniform2f(glLocs.uOisOffset, oisX, oisY);
 
     gl.uniform2f(glLocs.uPixelGrid, grid[0], grid[1]);
+    gl.uniform1f(glLocs.uAiActive, aiRamp);
     gl.uniform1f(glLocs.uExposure, evMult * isoExp * shExp);
     gl.uniform1f(glLocs.uIsoGain, Math.max(0.55, Math.pow(p.iso / 200, 0.55)));
     gl.uniform2f(glLocs.uWbShift, wb[0], wb[1]);
@@ -1129,178 +996,226 @@
     gl.uniform1f(glLocs.uHalo, p.haloBloom / 100);
     gl.uniform1f(glLocs.uSmear, p.ccdSmear / 100);
     gl.uniform1f(glLocs.uVignette, p.vignette / 100);
-    gl.uniform1f(glLocs.uAfBlur, isPhotoCapture ? 0.0 : state.afBlur);
+    gl.uniform1f(glLocs.uAfBlur, isCapture ? 0.0 : state.afBlur);
 
     gl.uniform1f(glLocs.uLumaGrain, p.lumaGrain / 100);
     gl.uniform1f(glLocs.uChromaNoise, p.chromaNoise / 100);
     gl.uniform1f(glLocs.uMotionBlur, (p.motionBlur / 100) * (p.flashMode === 'slow' ? 1.18 : 1.0));
 
-    gl.uniform1i(glLocs.uProfile, Math.max(0, getProfileIndex(p.colorProfile)));
+    const profIdx = ['vivid', 'cyan', 'tungsten', 'lofi', 'sepia', 'bw'].indexOf(p.colorProfile);
+    gl.uniform1i(glLocs.uProfile, Math.max(0, profIdx));
     gl.uniform1f(glLocs.uProfileStr, p.profileStrength / 100);
 
-    const accentRgb = hslToRgb01(state.currentHue, 0.9, 0.65);
-    gl.uniform3f(glLocs.uM3Accent, accentRgb[0], accentRgb[1], accentRgb[2]);
+    const accent = hslToRgb01(state.currentHue, 0.88, 0.72);
+    gl.uniform3f(glLocs.uM3Accent, accent[0], accent[1], accent[2]);
 
-    // First render clean pass into nextFbo for temporal trail history (no zebras/peaking!)
     gl.uniform1f(glLocs.uPeaking, 0.0);
     gl.uniform1f(glLocs.uZebra, 0.0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, nextFbo);
     gl.viewport(0, 0, vfCanvas.width, vfCanvas.height);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    // Then render to screen (with optional Peaking & Zebras unless capturing photo!)
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, vfCanvas.width, vfCanvas.height);
-    gl.uniform1f(glLocs.uPeaking, (!isPhotoCapture && state.peaking) ? 1.0 : 0.0);
-    gl.uniform1f(glLocs.uZebra, (!isPhotoCapture && state.zebra) ? 1.0 : 0.0);
+    gl.uniform1f(glLocs.uPeaking, (!isCapture && !state.isRecording && state.peaking) ? 1.0 : 0.0);
+    gl.uniform1f(glLocs.uZebra, (!isCapture && !state.isRecording && state.zebra) ? 1.0 : 0.0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    if (!isPhotoCapture) {
-      pingPong = 1 - pingPong;
+    if (!isCapture) pingPong = 1 - pingPong;
+
+    // Update >12x Picture-in-Picture Telephoto Framing Map
+    const pipEl = document.getElementById('pip-guide');
+    if (state.displayZoom >= 12.0 && !isCapture) {
+      pipEl.classList.remove('hidden');
+      // Draw 1x square overview in PiP
+      const sw = sourceElem.videoWidth || sourceElem.width;
+      const sh = sourceElem.videoHeight || sourceElem.height;
+      const side = Math.min(sw, sh);
+      pipCtx.drawImage(sourceElem, (sw - side) / 2, (sh - side) / 2, side, side, 0, 0, 84, 84);
+      const boxPct = Math.max(6, Math.round((100 / state.displayZoom)));
+      const cropBox = document.getElementById('pip-crop-box');
+      cropBox.style.width = boxPct + '%';
+      cropBox.style.height = boxPct + '%';
+    } else {
+      pipEl.classList.add('hidden');
     }
   }
 
   /* =========================================================================
-     5. LIVE RGB + LUMA HISTOGRAM & MATERIAL YOU DYNAMIC COLOR EXTRACTION
+     5. >30x MULTI-STAGE AI SUPER-RESOLUTION COMPUTATIONAL PIPELINE
+        Runs bilateral de-blocking + directional Sobel edge-guided acuity
+        reconstruction + adaptive micro-contrast recovery on captured >30x shots!
+     ========================================================================= */
+  function runAiSuperResEnhancement(ctx, width, height, strength01) {
+    const imgData = ctx.getImageData(0, 0, width, height);
+    const src = imgData.data;
+    const len = src.length;
+    const clean = new Uint8ClampedArray(src);
+    const out = new Uint8ClampedArray(len);
+    const stride = width * 4;
+
+    // Pass 1: Fast Edge-Preserving 5-Tap Bilateral De-Blocking Filter
+    // Removes staircase jaggies and crop noise in flat zones while preserving sharp edges
+    const rangeThresh = 34;
+    for (let y = 1; y < height - 1; y++) {
+      const row = y * stride;
+      for (let x = 1; x < width - 1; x++) {
+        const i = row + x * 4;
+        const r0 = src[i], g0 = src[i + 1], b0 = src[i + 2];
+        let sr = r0 * 2, sg = g0 * 2, sb = b0 * 2, sw = 2;
+
+        const neighbors = [i - 4, i + 4, i - stride, i + stride];
+        for (let k = 0; k < 4; k++) {
+          const ni = neighbors[k];
+          const dr = Math.abs(src[ni] - r0) + Math.abs(src[ni + 1] - g0) + Math.abs(src[ni + 2] - b0);
+          if (dr < rangeThresh * 3) {
+            const w = 1.0 - dr / (rangeThresh * 3);
+            sr += src[ni] * w;
+            sg += src[ni + 1] * w;
+            sb += src[ni + 2] * w;
+            sw += w;
+          }
+        }
+        clean[i] = sr / sw;
+        clean[i + 1] = sg / sw;
+        clean[i + 2] = sb / sw;
+      }
+    }
+
+    // Pass 2: Directional Structure-Gradient Edge Reconstruction & Local Clarity Boost
+    const sharpGain = 1.25 * strength01;
+    const contrastBoost = 1.0 + 0.14 * strength01;
+
+    for (let y = 1; y < height - 1; y++) {
+      const row = y * stride;
+      for (let x = 1; x < width - 1; x++) {
+        const i = row + x * 4;
+        const l = i - 4, r = i + 4, u = i - stride, d = i + stride;
+        const ul = u - 4, ur = u + 4, dl = d - 4, dr = d + 4;
+
+        for (let c = 0; c < 3; c++) {
+          const val = clean[i + c];
+          // Local 8-neighbor Laplacian + Sobel edge magnitude
+          const blur8 = (
+            clean[l + c] + clean[r + c] + clean[u + c] + clean[d + c] +
+            0.5 * (clean[ul + c] + clean[ur + c] + clean[dl + c] + clean[dr + c])
+          ) / 6.0;
+
+          const gx = (clean[r + c] - clean[l + c]);
+          const gy = (clean[d + c] - clean[u + c]);
+          const edgeMag = Math.min(1.0, (Math.abs(gx) + Math.abs(gy)) / 95.0);
+
+          // Adaptive detail injection gated by true structural edge confidence (zero flat noise!)
+          const detail = (val - blur8) * sharpGain * (0.25 + 0.75 * edgeMag);
+          const enhanced = ((val + detail - 128.0) * contrastBoost) + 128.0;
+          out[i + c] = enhanced < 0 ? 0 : (enhanced > 255 ? 255 : enhanced);
+        }
+        out[i + 3] = 255;
+      }
+    }
+
+    imgData.data.set(out);
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  /* =========================================================================
+     6. LIVE HISTOGRAM & MATERIAL YOU DYNAMIC COLOR EXTRACTION
      ========================================================================= */
   const histCanvas = document.getElementById('histogram-canvas');
   const histCtx = histCanvas.getContext('2d');
   const sampleCanvas = document.createElement('canvas');
-  sampleCanvas.width = 48;
-  sampleCanvas.height = 36;
+  sampleCanvas.width = 40;
+  sampleCanvas.height = 40;
   const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
 
-  const binsR = new Uint16Array(32);
-  const binsG = new Uint16Array(32);
-  const binsB = new Uint16Array(32);
-  const binsY = new Uint16Array(32);
-
-  let lastTelemetryMs = 0;
+  const binsR = new Uint16Array(32), binsG = new Uint16Array(32), binsB = new Uint16Array(32), binsY = new Uint16Array(32);
+  let lastHistMs = 0;
 
   function updateHistogramAndM3(nowMs) {
-    if (nowMs - lastTelemetryMs < 110) return;
-    lastTelemetryMs = nowMs;
+    if (nowMs - lastHistMs < 140) return;
+    lastHistMs = nowMs;
 
-    sampleCtx.drawImage(vfCanvas, 0, 0, 48, 36);
-    const img = sampleCtx.getImageData(0, 0, 48, 36).data;
-
+    sampleCtx.drawImage(vfCanvas, 0, 0, 40, 40);
+    const img = sampleCtx.getImageData(0, 0, 40, 40).data;
     binsR.fill(0); binsG.fill(0); binsB.fill(0); binsY.fill(0);
-    let clippedCount = 0;
-    const totalPx = 48 * 36;
-
-    // Accumulate weighted chromatic vector for Material You Dynamic Palette
-    let sumCos = 0, sumSin = 0, weightTotal = 0;
+    let clipped = 0, sumCos = 0, sumSin = 0, wSum = 0;
 
     for (let i = 0; i < img.length; i += 4) {
       const r = img[i], g = img[i + 1], b = img[i + 2];
       const y = (r * 77 + g * 150 + b * 29) >> 8;
+      binsR[r >> 3]++; binsG[g >> 3]++; binsB[b >> 3]++; binsY[y >> 3]++;
+      if (r > 248 || g > 248 || b > 248) clipped++;
 
-      binsR[r >> 3]++;
-      binsG[g >> 3]++;
-      binsB[b >> 3]++;
-      binsY[y >> 3]++;
-
-      if (r > 248 || g > 248 || b > 248) clippedCount++;
-
-      // Chroma extraction for Material You
-      const maxC = Math.max(r, g, b);
-      const minC = Math.min(r, g, b);
-      const delta = maxC - minC;
-      if (delta > 28 && maxC > 40 && minC < 235) {
-        let hue = 0;
-        if (maxC === r) hue = ((g - b) / delta) % 6;
-        else if (maxC === g) hue = (b - r) / delta + 2;
-        else hue = (r - g) / delta + 4;
-        hue *= 60;
-        if (hue < 0) hue += 360;
-        const rad = (hue * Math.PI) / 180;
-        const w = delta / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+      if (d > 26 && mx > 38 && mn < 235) {
+        let h = 0;
+        if (mx === r) h = ((g - b) / d) % 6;
+        else if (mx === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h = (h * 60 + 360) % 360;
+        const rad = (h * Math.PI) / 180;
+        const w = d / 255;
         sumCos += Math.cos(rad) * w;
         sumSin += Math.sin(rad) * w;
-        weightTotal += w;
+        wSum += w;
       }
     }
 
-    // Update Clipping Readout
-    const clipPct = Math.round((clippedCount / totalPx) * 100);
+    const clipPct = Math.round((clipped / 1600) * 100);
     const clipEl = document.getElementById('clip-warn');
     clipEl.textContent = clipPct + '%';
     clipEl.className = clipPct >= 8 ? 'clip-hot' : 'clip-ok';
 
-    // Draw Live Histogram
-    const hw = histCanvas.width;
-    const hh = histCanvas.height;
+    const hw = histCanvas.width, hh = histCanvas.height;
     histCtx.clearRect(0, 0, hw, hh);
+    let maxV = 1;
+    for (let b = 1; b < 31; b++) maxV = Math.max(maxV, binsR[b], binsG[b], binsB[b], binsY[b]);
 
-    let maxVal = 1;
-    for (let b = 1; b < 31; b++) {
-      maxVal = Math.max(maxVal, binsR[b], binsG[b], binsB[b], binsY[b]);
-    }
-
-    const drawCurve = (bins, stroke, fill) => {
+    const drawC = (bins, stroke, fill) => {
       histCtx.beginPath();
       histCtx.moveTo(0, hh);
       for (let i = 0; i < 32; i++) {
-        const x = (i / 31) * hw;
-        const norm = Math.min(1, bins[i] / (maxVal * 0.88));
-        histCtx.lineTo(x, hh - norm * (hh - 3));
+        histCtx.lineTo((i / 31) * hw, hh - Math.min(1, bins[i] / (maxV * 0.88)) * (hh - 2));
       }
       histCtx.lineTo(hw, hh);
       histCtx.closePath();
-      histCtx.fillStyle = fill;
-      histCtx.fill();
-      histCtx.strokeStyle = stroke;
-      histCtx.lineWidth = 1.2;
-      histCtx.stroke();
+      histCtx.fillStyle = fill; histCtx.fill();
+      histCtx.strokeStyle = stroke; histCtx.lineWidth = 1.2; histCtx.stroke();
     };
 
     if (state.histMode === 'rgb') {
-      drawCurve(binsR, 'rgba(255,95,95,0.9)', 'rgba(255,80,80,0.22)');
-      drawCurve(binsG, 'rgba(95,245,145,0.9)', 'rgba(80,240,130,0.20)');
-      drawCurve(binsB, 'rgba(95,175,255,0.95)', 'rgba(80,165,255,0.24)');
+      drawC(binsR, 'rgba(255,105,105,0.9)', 'rgba(255,90,90,0.2)');
+      drawC(binsG, 'rgba(105,245,150,0.9)', 'rgba(90,240,135,0.18)');
+      drawC(binsB, 'rgba(105,180,255,0.95)', 'rgba(90,170,255,0.22)');
     } else {
-      drawCurve(binsY, 'rgba(255,255,255,0.95)', 'rgba(255,255,255,0.28)');
+      drawC(binsY, 'rgba(255,255,255,0.92)', 'rgba(255,255,255,0.25)');
     }
 
-    // Update Material You Dynamic Hue
-    if (state.m3Seed === 'auto' && weightTotal > 1.5) {
-      let extractedHue = (Math.atan2(sumSin, sumCos) * 180) / Math.PI;
-      if (extractedHue < 0) extractedHue += 360;
-      state.targetHue = extractedHue;
+    if (state.m3Seed === 'auto' && wSum > 1.2) {
+      state.targetHue = ((Math.atan2(sumSin, sumCos) * 180) / Math.PI + 360) % 360;
     } else if (state.m3Seed !== 'auto') {
       state.targetHue = parseFloat(state.m3Seed);
     }
-
-    // Smooth circular hue interpolation
-    let diff = ((state.targetHue - state.currentHue + 540) % 360) - 180;
+    const diff = ((state.targetHue - state.currentHue + 540) % 360) - 180;
     state.currentHue = (state.currentHue + diff * 0.14 + 360) % 360;
     document.documentElement.style.setProperty('--m3-hue', state.currentHue.toFixed(1));
   }
 
   /* =========================================================================
-     6. QUARTZ 7-SEGMENT & DOT-MATRIX DATE STAMP ENGINE + JPEG CAPTURE
+     7. QUARTZ DATE STAMP RENDERER (USED FOR BOTH 1:1 PHOTOS & 1:1 VIDEOS)
      ========================================================================= */
   const SEG_MAP = {
-    '0': [1,1,1,1,1,1,0],
-    '1': [0,1,1,0,0,0,0],
-    '2': [1,1,0,1,1,0,1],
-    '3': [1,1,1,1,0,0,1],
-    '4': [0,1,1,0,0,1,1],
-    '5': [1,0,1,1,0,1,1],
-    '6': [1,0,1,1,1,1,1],
-    '7': [1,1,1,0,0,0,0],
-    '8': [1,1,1,1,1,1,1],
+    '0': [1,1,1,1,1,1,0], '1': [0,1,1,0,0,0,0], '2': [1,1,0,1,1,0,1],
+    '3': [1,1,1,1,0,0,1], '4': [0,1,1,0,0,1,1], '5': [1,0,1,1,0,1,1],
+    '6': [1,0,1,1,1,1,1], '7': [1,1,1,0,0,0,0], '8': [1,1,1,1,1,1,1],
     '9': [1,1,1,1,0,1,1]
   };
 
   function getStampText() {
     const now = new Date();
     const pad = n => String(n).padStart(2, '0');
-    const mm = pad(now.getMonth() + 1);
-    const dd = pad(now.getDate());
-    const hh = pad(now.getHours());
-    const min = pad(now.getMinutes());
-
+    const mm = pad(now.getMonth() + 1), dd = pad(now.getDate());
+    const hh = pad(now.getHours()), min = pad(now.getMinutes());
     switch (state.params.stampFormat) {
       case 'classic': return `'04 ${mm} ${dd}`;
       case 'dots': return `2004.${mm}.${dd}`;
@@ -1310,26 +1225,20 @@
     }
   }
 
-  function getStampColors(colorKey) {
-    switch (colorKey) {
+  function getStampColors(k) {
+    switch (k) {
       case 'yellow': return { core: '#fff7a8', body: '#ffe03b', glow: '#ffaa00' };
       case 'red': return { core: '#ffc4bd', body: '#ff453a', glow: '#d90429' };
       case 'cream': return { core: '#ffffff', body: '#ffefc2', glow: '#ff9e2c' };
-      default: return { core: '#ffe6b3', body: '#ff941a', glow: '#ff3c00' }; // Classic Amber
+      default: return { core: '#ffe6b3', body: '#ff941a', glow: '#ff3c00' };
     }
   }
 
   function draw7SegChar(ctx, ch, x, y, w, h) {
     if (ch === ' ') return w * 0.55;
-    const t = Math.max(2.2, w * 0.19);
-    if (ch === "'") {
-      ctx.fillRect(x + w * 0.35, y, t, h * 0.34);
-      return w * 0.62;
-    }
-    if (ch === '.') {
-      ctx.fillRect(x + w * 0.25, y + h - t * 1.2, t * 1.2, t * 1.2);
-      return w * 0.55;
-    }
+    const t = Math.max(2.0, w * 0.19);
+    if (ch === "'") { ctx.fillRect(x + w * 0.35, y, t, h * 0.34); return w * 0.6; }
+    if (ch === '.') { ctx.fillRect(x + w * 0.25, y + h - t * 1.2, t * 1.2, t * 1.2); return w * 0.55; }
     if (ch === ':') {
       ctx.fillRect(x + w * 0.25, y + h * 0.28, t * 1.1, t * 1.1);
       ctx.fillRect(x + w * 0.25, y + h * 0.68, t * 1.1, t * 1.1);
@@ -1337,114 +1246,83 @@
     }
     if (ch === '/') {
       ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x + w * 0.72, y + t * 0.5);
-      ctx.lineTo(x + w * 0.12, y + h - t * 0.5);
-      ctx.lineWidth = t;
-      ctx.strokeStyle = ctx.fillStyle;
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + w * 0.72, y + t * 0.5); ctx.lineTo(x + w * 0.12, y + h - t * 0.5);
+      ctx.lineWidth = t; ctx.strokeStyle = ctx.fillStyle; ctx.stroke();
       ctx.restore();
       return w * 0.85;
     }
-
-    const segs = SEG_MAP[ch];
-    if (!segs) return w * 0.7;
-
-    const half = h / 2;
-    const pad = t * 0.35;
-    // a: top, b: top-right, c: bottom-right, d: bottom, e: bottom-left, f: top-left, g: middle
-    if (segs[0]) ctx.fillRect(x + pad, y, w - pad * 2, t);
-    if (segs[1]) ctx.fillRect(x + w - t, y + pad, t, half - pad * 1.5);
-    if (segs[2]) ctx.fillRect(x + w - t, y + half + pad * 0.5, t, half - pad * 1.5);
-    if (segs[3]) ctx.fillRect(x + pad, y + h - t, w - pad * 2, t);
-    if (segs[4]) ctx.fillRect(x, y + half + pad * 0.5, t, half - pad * 1.5);
-    if (segs[5]) ctx.fillRect(x, y + pad, t, half - pad * 1.5);
-    if (segs[6]) ctx.fillRect(x + pad, y + half - t * 0.5, w - pad * 2, t);
-
+    const s = SEG_MAP[ch];
+    if (!s) return w * 0.7;
+    const half = h / 2, pad = t * 0.35;
+    if (s[0]) ctx.fillRect(x + pad, y, w - pad * 2, t);
+    if (s[1]) ctx.fillRect(x + w - t, y + pad, t, half - pad * 1.5);
+    if (s[2]) ctx.fillRect(x + w - t, y + half + pad * 0.5, t, half - pad * 1.5);
+    if (s[3]) ctx.fillRect(x + pad, y + h - t, w - pad * 2, t);
+    if (s[4]) ctx.fillRect(x, y + half + pad * 0.5, t, half - pad * 1.5);
+    if (s[5]) ctx.fillRect(x, y + pad, t, half - pad * 1.5);
+    if (s[6]) ctx.fillRect(x + pad, y + half - t * 0.5, w - pad * 2, t);
     return w + t * 1.45;
   }
 
-  function burnQuartzStamp(ctx, canvasW, canvasH) {
+  function burnQuartzStamp(ctx, size) {
     const p = state.params;
     if (!p.stampEnabled) return;
-
     const str = getStampText();
     const colors = getStampColors(p.stampColor);
     const glowAmt = p.stampGlow / 100;
-
-    const marginX = Math.round(canvasW * 0.055);
-    const marginY = Math.round(canvasH * 0.062);
-    const charH = Math.round(canvasH * 0.044);
+    const margin = Math.round(size * 0.055);
+    const charH = Math.round(size * 0.038);
     const charW = Math.round(charH * 0.56);
 
-    // Measure string width
     let totalW = 0;
     if (p.stampFont === 'led') {
-      for (const ch of str) {
-        totalW += ("'.:/ ".includes(ch) ? charW * 0.62 : charW + charW * 0.27);
-      }
+      for (const ch of str) totalW += ("'.:/ ".includes(ch) ? charW * 0.62 : charW * 1.27);
     } else {
-      ctx.font = `800 ${charH}px "SF Mono", "Courier New", monospace`;
+      ctx.font = `800 ${charH}px monospace`;
       totalW = ctx.measureText(str).width;
     }
 
-    let startX = canvasW - marginX - totalW;
-    let startY = canvasH - marginY - charH;
-    if (p.stampPos === 'bl' || p.stampPos === 'tl') startX = marginX;
-    if (p.stampPos === 'tl' || p.stampPos === 'tr') startY = marginY;
+    const startX = (p.stampPos === 'bl' || p.stampPos === 'tl') ? margin : (size - margin - totalW);
+    const startY = (p.stampPos === 'tl' || p.stampPos === 'tr') ? margin : (size - margin - charH);
 
-    const renderPass = (fill, blurPx) => {
+    const pass = (fill, blurPx) => {
       ctx.save();
       ctx.fillStyle = fill;
       ctx.shadowColor = colors.glow;
       ctx.shadowBlur = blurPx;
       if (p.stampFont === 'led') {
-        // Slight italic quartz lean
-        ctx.transform(1, 0, -0.09, 1, startX, startY);
+        ctx.transform(1, 0, -0.08, 1, startX, startY);
         let cx = 0;
-        for (const ch of str) {
-          cx += draw7SegChar(ctx, ch, cx, 0, charW, charH);
-        }
+        for (const ch of str) cx += draw7SegChar(ctx, ch, cx, 0, charW, charH);
       } else {
-        ctx.font = `800 ${charH}px "SF Mono", "Courier New", monospace`;
+        ctx.font = `800 ${charH}px monospace`;
         ctx.textBaseline = 'top';
         ctx.fillText(str, startX, startY);
       }
       ctx.restore();
     };
-
-    // Pass 1: Outer Red-Orange Emulsion Halation
-    if (glowAmt > 0.05) {
-      renderPass(colors.glow, 22 * glowAmt);
-    }
-    // Pass 2: Main Saturated LED Body
-    renderPass(colors.body, 8 * glowAmt);
-    // Pass 3: Hot Incandescent Core
-    ctx.save();
-    ctx.globalAlpha = 0.55;
-    renderPass(colors.core, 0);
-    ctx.restore();
+    if (glowAmt > 0.05) pass(colors.glow, 18 * glowAmt);
+    pass(colors.body, 6 * glowAmt);
+    ctx.save(); ctx.globalAlpha = 0.5; pass(colors.core, 0); ctx.restore();
   }
 
   /* =========================================================================
-     7. HARDWARE CAMERA ACCESS + TORCH + PHOTO CAPTURE WORKFLOW
+     8. HARDWARE CAMERA, PHOTO CAPTURE (>30x AI) & 1:1 VIDEO RECORDING
      ========================================================================= */
   async function startLiveCamera(facing = state.facingMode) {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showToast('Live camera unavailable — using 2000s Scene Simulator');
       state.useLiveCamera = false;
-      syncHudLabels();
+      syncUI();
       return;
     }
     try {
-      if (state.cameraStream) {
-        state.cameraStream.getTracks().forEach(t => t.stop());
-      }
+      if (state.cameraStream) state.cameraStream.getTracks().forEach(t => t.stop());
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: { ideal: facing },
-          width: { ideal: 1280 },
-          height: { ideal: 960 }
+          width: { ideal: 1440 },
+          height: { ideal: 1440 },
+          aspectRatio: { ideal: 1.0 }
         },
         audio: false
       });
@@ -1453,12 +1331,24 @@
       videoEl.srcObject = stream;
       await videoEl.play();
       state.useLiveCamera = true;
-      showToast(facing === 'user' ? 'Front Camera Active' : 'Rear Camera Active');
-    } catch (err) {
+
+      // Inspect native hardware zoom capabilities (ultra-wide 0.5x to optical tele!)
+      const track = stream.getVideoTracks()[0];
+      state.hwZoomMin = 1.0;
+      state.hwZoomMax = 1.0;
+      state.hwZoomApplied = 1.0;
+      if (track && track.getCapabilities) {
+        const caps = track.getCapabilities();
+        if (caps && caps.zoom) {
+          state.hwZoomMin = caps.zoom.min || 1.0;
+          state.hwZoomMax = caps.zoom.max || 1.0;
+        }
+      }
+      applyHardwareZoomIfSupported(state.displayZoom);
+    } catch (_) {
       state.useLiveCamera = false;
-      showToast('Using Live 2000s Scene Simulator');
     }
-    syncHudLabels();
+    syncUI();
   }
 
   function stopLiveCamera() {
@@ -1467,7 +1357,26 @@
       state.cameraStream = null;
     }
     state.useLiveCamera = false;
-    syncHudLabels();
+    syncUI();
+  }
+
+  let lastHwZoomPush = 0;
+  function applyHardwareZoomIfSupported(desiredZ) {
+    if (!state.cameraStream || state.hwZoomMax <= state.hwZoomMin) {
+      state.hwZoomApplied = 1.0;
+      return;
+    }
+    const now = performance.now();
+    if (now - lastHwZoomPush < 65) return;
+    lastHwZoomPush = now;
+
+    const clampedHw = Math.max(state.hwZoomMin, Math.min(state.hwZoomMax, desiredZ));
+    const track = state.cameraStream.getVideoTracks()[0];
+    if (track && track.applyConstraints) {
+      track.applyConstraints({ advanced: [{ zoom: clampedHw }] })
+        .then(() => { state.hwZoomApplied = clampedHw; })
+        .catch(() => {});
+    }
   }
 
   async function setHardwareTorch(on) {
@@ -1476,135 +1385,501 @@
     if (!track || !track.getCapabilities) return;
     try {
       const caps = track.getCapabilities();
-      if (caps && caps.torch) {
-        await track.applyConstraints({ advanced: [{ torch: !!on }] });
-      }
+      if (caps && caps.torch) await track.applyConstraints({ advanced: [{ torch: !!on }] });
     } catch (_) {}
   }
 
-  async function capturePhoto() {
+  async function capturePhoto1x1() {
     if (state.isCapturing || !state.coverOpen) return;
     state.isCapturing = true;
-
     const p = state.params;
     const reticle = document.getElementById('af-reticle');
     const afTag = document.getElementById('af-status-tag');
-    const afLed = document.getElementById('af-led');
 
-    // Step 1: Simulate 2000s Contrast-AF Hunting & Shutter Lag
+    // 1. Optional 2000s Contrast-AF Hunt
     if (p.shutterLag > 0) {
-      reticle.classList.remove('locked');
       reticle.classList.add('hunting');
-      afLed.classList.add('charging');
       afTag.textContent = 'AF...';
-
-      const steps = 6;
-      const stepMs = p.shutterLag / steps;
+      const steps = 5, stepMs = p.shutterLag / steps;
       for (let i = 0; i < steps; i++) {
-        // Focal rack out then lock sharp!
-        state.afBlur = i < 3 ? (i + 1) * 0.28 : Math.max(0, (steps - 1 - i) * 0.22);
+        state.afBlur = i < 2 ? (i + 1) * 0.25 : Math.max(0, (steps - 1 - i) * 0.2);
         await new Promise(r => setTimeout(r, stepMs));
       }
       state.afBlur = 0;
     }
-
-    // AF Lock Green + Double Piezo Beep
     reticle.classList.remove('hunting');
     reticle.classList.add('locked');
-    afLed.classList.remove('charging');
     afTag.textContent = 'LOCK';
     playAfBeep();
 
     const flashActive = p.flashMode !== 'off';
-    if (flashActive) {
-      await setHardwareTorch(true);
-    }
+    if (flashActive) await setHardwareTorch(true);
 
-    // Step 2: Xenon Flash Burst + Mechanical Leaf Shutter
     const burstEl = document.getElementById('xenon-flash-burst');
-    if (flashActive) {
-      burstEl.classList.add('firing');
-    }
-    playShutterAndFlash(flashActive);
+    if (flashActive) burstEl.classList.add('firing');
+    playShutter(flashActive);
 
-    // Render clean high-res ISP frame (without peaking/zebras, with 100% Xenon flash!)
-    const captureSec = performance.now() / 1000;
-    renderFrameISP(captureSec, true);
-
-    // Copy to export canvas, burn Quartz Date Stamp BEFORE JPEG DCT quantization!
+    const OUT_SIZE = 1080; // Crisp 1080x1080 1:1 output
     const outCanvas = document.createElement('canvas');
-    outCanvas.width = 1280;
-    outCanvas.height = 960;
+    outCanvas.width = OUT_SIZE;
+    outCanvas.height = OUT_SIZE;
     const outCtx = outCanvas.getContext('2d');
-    outCtx.imageSmoothingEnabled = p.sensorType !== 'vga';
-    outCtx.drawImage(vfCanvas, 0, 0, outCanvas.width, outCanvas.height);
 
-    burnQuartzStamp(outCtx, outCanvas.width, outCanvas.height);
+    const nowSec = performance.now() / 1000;
+    const useAi = p.aiSuperRes && state.displayZoom > 30.0;
+    let rawCompareUrl = null;
 
-    const jpegQual = Math.max(0.2, Math.min(0.96, p.jpegQuality / 100));
-    const dataUrl = outCanvas.toDataURL('image/jpeg', jpegQual);
+    if (useAi) {
+      // Capture Raw un-enhanced >30x crop first so user can Hold-to-Compare in Gallery!
+      renderFrameISP(nowSec, { isCapture: true, forceRawNoAi: true });
+      const rawCanvas = document.createElement('canvas');
+      rawCanvas.width = OUT_SIZE;
+      rawCanvas.height = OUT_SIZE;
+      const rawCtx = rawCanvas.getContext('2d');
+      rawCtx.imageSmoothingEnabled = false;
+      rawCtx.drawImage(vfCanvas, 0, 0, OUT_SIZE, OUT_SIZE);
+      burnQuartzStamp(rawCtx, OUT_SIZE);
+      rawCompareUrl = rawCanvas.toDataURL('image/jpeg', 0.78);
+    }
+
+    // Render clean ISP frame
+    renderFrameISP(nowSec, { isCapture: true, forceRawNoAi: false });
+    outCtx.imageSmoothingEnabled = p.sensorType !== 'vga' || useAi;
+    outCtx.drawImage(vfCanvas, 0, 0, OUT_SIZE, OUT_SIZE);
 
     if (flashActive) {
-      setTimeout(() => burstEl.classList.remove('firing'), 95);
+      setTimeout(() => burstEl.classList.remove('firing'), 90);
       await setHardwareTorch(false);
     }
+
+    // Run Multi-Stage AI Super-Resolution Enhancement when >30x!
+    if (useAi) {
+      const aiPill = document.getElementById('ai-processing-pill');
+      aiPill.classList.remove('hidden');
+      await new Promise(r => requestAnimationFrame(() => setTimeout(r, 40)));
+      runAiSuperResEnhancement(outCtx, OUT_SIZE, OUT_SIZE, p.aiStrength / 100);
+      await new Promise(r => setTimeout(r, 240));
+      aiPill.classList.add('hidden');
+    }
+
+    // Burn Quartz Date Stamp onto 1:1 photo prior to JPEG DCT compression
+    burnQuartzStamp(outCtx, OUT_SIZE);
+
+    const jpegQual = useAi ? Math.max(0.88, p.jpegQuality / 100) : Math.max(0.25, Math.min(0.96, p.jpegQuality / 100));
+    const dataUrl = outCanvas.toDataURL('image/jpeg', jpegQual);
 
     setTimeout(() => {
       reticle.classList.remove('locked');
       afTag.textContent = 'AF';
-    }, 520);
+    }, 450);
 
-    // Save to SD Card Gallery
+    const zLabel = formatZoom(state.displayZoom);
     const fileName = `DSC00${state.nextFileNum++}.JPG`;
-    const approxKb = Math.round((dataUrl.length * 0.75) / 1024);
-    const sensorLabels = {
-      vga: '0.3MP CMOS', ccd2: '2.1MP CCD', ccd4: '4.0MP CCD', ccd7: '7.1MP CCD'
-    };
-    const meta = `${fileName} • ${sensorLabels[p.sensorType]} • f/2.8 • ${p.shutter}s • ISO${p.iso} • ${flashActive ? '⚡FLASH' : 'NO FLASH'} • ${approxKb}KB`;
+    const kb = Math.round((dataUrl.length * 0.75) / 1024);
+    const meta = `${fileName} • 1:1 • ${zLabel}${useAi ? ' ✨AI' : ''} • ${p.shutter}s • ISO${p.iso} • ${kb}KB`;
 
-    const photoEntry = { fileName, dataUrl, meta, timestamp: Date.now() };
-    state.photos.unshift(photoEntry);
-    if (state.photos.length > 24) state.photos.pop(); // Keep localStorage tidy
-
-    try {
-      localStorage.setItem('cam2000_photos_v1', JSON.stringify(state.photos.slice(0, 8)));
-    } catch (_) {}
-
+    state.mediaItems.unshift({
+      type: 'photo',
+      fileName,
+      dataUrl,
+      rawCompareUrl,
+      aiEnhanced: useAi,
+      zoom: state.displayZoom,
+      meta,
+      timestamp: Date.now()
+    });
+    persistPhotos();
     updateGalleryBadge();
-    showToast(`Saved ${fileName} (${approxKb} KB)`);
+    showToast(useAi ? `✨ AI Super-Res Saved: ${fileName}` : `Saved ${fileName}`);
     state.isCapturing = false;
   }
 
-  function savePhotoToDevice(photo) {
-    if (!photo) return;
-    const base64 = photo.dataUrl.split(',')[1] || '';
+  /* 1:1 Video Recording Engine (Composite Canvas w/ Live Slow-Zoom + Date Stamp) */
+  const videoCompCanvas = document.createElement('canvas');
+  videoCompCanvas.width = 720;
+  videoCompCanvas.height = 720;
+  const videoCompCtx = videoCompCanvas.getContext('2d');
+  let recTimerInterval = null;
 
-    // 1. Native Android MediaStore Bridge -> saves directly to DCIM/2000sCam in Android Gallery!
+  function pickVideoMime() {
+    const candidates = [
+      'video/mp4',
+      'video/webm;codecs=vp9',
+      'video/webm;codecs=vp8',
+      'video/webm'
+    ];
+    for (const m of candidates) {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) {
+        return m;
+      }
+    }
+    return '';
+  }
+
+  function startVideoRecording() {
+    if (!window.MediaRecorder || !videoCompCanvas.captureStream) {
+      showToast('Video recording unsupported in this browser');
+      return;
+    }
+    const mime = pickVideoMime();
+    const stream = videoCompCanvas.captureStream(30);
+    try {
+      state.recChunks = [];
+      state.mediaRecorder = mime
+        ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4500000 })
+        : new MediaRecorder(stream);
+    } catch (e) {
+      showToast('Unable to start recorder');
+      return;
+    }
+
+    // Grab poster thumbnail at start
+    videoCompCtx.drawImage(vfCanvas, 0, 0, 720, 720);
+    burnQuartzStamp(videoCompCtx, 720);
+    const posterUrl = videoCompCanvas.toDataURL('image/jpeg', 0.8);
+
+    state.mediaRecorder.ondataavailable = e => {
+      if (e.data && e.data.size > 0) state.recChunks.push(e.data);
+    };
+
+    state.mediaRecorder.onstop = () => {
+      const actualMime = (state.mediaRecorder && state.mediaRecorder.mimeType) || mime || 'video/webm';
+      const ext = actualMime.includes('mp4') ? 'MP4' : 'WEBM';
+      const blob = new Blob(state.recChunks, { type: actualMime });
+      const videoUrl = URL.createObjectURL(blob);
+      const durSec = Math.max(1, Math.round((Date.now() - state.recStartMs) / 1000));
+      const fileName = `MOV00${state.nextFileNum++}.${ext}`;
+      const kb = Math.round(blob.size / 1024);
+
+      state.mediaItems.unshift({
+        type: 'video',
+        fileName,
+        videoUrl,
+        videoBlob: blob,
+        mimeType: actualMime,
+        dataUrl: posterUrl,
+        aiEnhanced: false,
+        meta: `${fileName} • 1:1 VIDEO • ${durSec}s • 30fps • ${kb}KB`,
+        timestamp: Date.now()
+      });
+      updateGalleryBadge();
+      showToast(`Saved Video ${fileName} (${durSec}s)`);
+    };
+
+    state.isRecording = true;
+    state.recStartMs = Date.now();
+    state.mediaRecorder.start(200);
+    playRecBeep(true);
+
+    const recPill = document.getElementById('rec-status-pill');
+    const recTimer = document.getElementById('rec-timer');
+    recPill.classList.remove('hidden');
+    recTimer.textContent = 'REC 00:00';
+    clearInterval(recTimerInterval);
+    recTimerInterval = setInterval(() => {
+      const s = Math.floor((Date.now() - state.recStartMs) / 1000);
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      recTimer.textContent = `REC ${mm}:${ss}`;
+    }, 300);
+
+    syncUI();
+  }
+
+  function stopVideoRecording() {
+    if (!state.isRecording) return;
+    state.isRecording = false;
+    state.slowZoomDir = 0;
+    clearInterval(recTimerInterval);
+    document.getElementById('rec-status-pill').classList.add('hidden');
+    playRecBeep(false);
+    if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+      state.mediaRecorder.stop();
+    }
+    syncUI();
+  }
+
+  function persistPhotos() {
+    try {
+      const serializable = state.mediaItems
+        .filter(it => it.type === 'photo')
+        .slice(0, 6)
+        .map(it => ({ ...it, rawCompareUrl: null }));
+      localStorage.setItem('cam2000_m3_photos_v2', JSON.stringify(serializable));
+    } catch (_) {}
+  }
+
+  function saveMediaItemToDevice(item) {
+    if (!item) return;
+    if (item.type === 'video' && item.videoBlob) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveVideo === 'function') {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const b64 = String(reader.result || '').split(',')[1] || '';
+          const ok = window.AndroidBridge.saveVideo(item.fileName, b64, item.mimeType || 'video/webm');
+          if (ok) {
+            showToast(`Saved to Movies/2000sCam/${item.fileName}`);
+            if (window.AndroidBridge.toast) window.AndroidBridge.toast(`Saved ${item.fileName}`);
+          }
+        };
+        reader.readAsDataURL(item.videoBlob);
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = item.videoUrl;
+      a.download = item.fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Downloaded ${item.fileName}`);
+      return;
+    }
+
+    const b64 = (item.dataUrl || '').split(',')[1] || '';
     if (window.AndroidBridge && typeof window.AndroidBridge.savePhoto === 'function') {
       try {
-        const ok = window.AndroidBridge.savePhoto(photo.fileName, base64);
-        if (ok) {
-          showToast(`Saved to Gallery: DCIM/2000sCam/${photo.fileName}`);
-          if (typeof window.AndroidBridge.toast === 'function') {
-            window.AndroidBridge.toast(`Saved ${photo.fileName} to Gallery`);
-          }
+        if (window.AndroidBridge.savePhoto(item.fileName, b64)) {
+          showToast(`Saved to DCIM/2000sCam/${item.fileName}`);
+          if (window.AndroidBridge.toast) window.AndroidBridge.toast(`Saved ${item.fileName}`);
           return;
         }
       } catch (_) {}
     }
-
-    // 2. Standard Web / Mobile Browser File Download
     const a = document.createElement('a');
-    a.href = photo.dataUrl;
-    a.download = photo.fileName;
+    a.href = item.dataUrl;
+    a.download = item.fileName;
     document.body.appendChild(a);
     a.click();
     a.remove();
-    showToast(`Downloaded ${photo.fileName}`);
+    showToast(`Downloaded ${item.fileName}`);
   }
 
   /* =========================================================================
-     8. UI BINDINGS, LIQUID GLASS SPECULAR TRACKING & PRESET MANAGEMENT
+     9. CONTINUOUS 0.5x – 100x HOLD-TO-SLIDE ZOOM + PINCH + SLOW SERVO ZOOM
+     ========================================================================= */
+  function clampZoom(z) {
+    return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
+  }
+
+  function zoomToNorm(z) {
+    return Math.log(clampZoom(z) / ZOOM_MIN) / LOG_RATIO;
+  }
+
+  function normToZoom(t) {
+    const clamped = Math.max(0, Math.min(1, t));
+    return ZOOM_MIN * Math.exp(clamped * LOG_RATIO);
+  }
+
+  function formatZoom(z) {
+    if (z < 10) return z.toFixed(1) + 'x';
+    return Math.round(z) + 'x';
+  }
+
+  const MAJOR_STOPS = [0.5, 1, 2, 5, 10, 30, 50, 100];
+  let lastDetentStop = 1;
+
+  function setTargetZoom(newZ, withDetentCheck = true) {
+    const z = clampZoom(newZ);
+    if (withDetentCheck) {
+      for (const st of MAJOR_STOPS) {
+        const crossed = (state.targetZoom < st && z >= st) || (state.targetZoom > st && z <= st);
+        if (crossed && lastDetentStop !== st) {
+          lastDetentStop = st;
+          haptic(st === 30 || st === 1 || st === 100 ? 12 : 5);
+          break;
+        }
+      }
+    }
+    state.targetZoom = z;
+    updateZoomWidgets();
+  }
+
+  function updateZoomWidgets() {
+    const z = state.targetZoom;
+    const isAi = state.params.aiSuperRes && z > 30.0;
+
+    // Floating >30x AI Viewfinder Badge
+    const aiBadge = document.getElementById('ai-zoom-badge');
+    if (isAi) {
+      aiBadge.classList.remove('hidden');
+      document.getElementById('ai-zoom-text').textContent = `AI SUPER RES • ${formatZoom(z)}`;
+    } else {
+      aiBadge.classList.add('hidden');
+    }
+
+    // Ruler readout
+    document.getElementById('ruler-current-zoom').textContent = formatZoom(z);
+    document.getElementById('ruler-ai-hint').classList.toggle('hidden', !isAi);
+    const pct = (zoomToNorm(z) * 100).toFixed(2) + '%';
+    document.querySelector('.ruler-center-needle').style.left = pct;
+
+    // Quick-stop active pill highlight & exact value label
+    const stops = [0.5, 1, 2, 5, 10, 30, 100];
+    let nearestIdx = 0;
+    let bestDist = Infinity;
+    stops.forEach((s, idx) => {
+      const d = Math.abs(Math.log(z / s));
+      if (d < bestDist) { bestDist = d; nearestIdx = idx; }
+    });
+
+    document.querySelectorAll('#zoom-quick-pills .z-stop').forEach((btn, idx) => {
+      const baseVal = stops[idx];
+      const active = idx === nearestIdx;
+      btn.classList.toggle('active', active);
+      btn.textContent = active ? formatZoom(z) : (baseVal === 0.5 ? '0.5' : String(baseVal));
+    });
+  }
+
+  function setupZoomInteractions() {
+    const zone = document.getElementById('zoom-Zone');
+    const quickPills = document.getElementById('zoom-quick-pills');
+    const ruler = document.getElementById('zoom-slider-ruler');
+
+    let pointerId = null;
+    let downX = 0;
+    let holdTimer = null;
+    let enteredSlide = false;
+    let clickedStopVal = null;
+
+    const openRulerAndMapX = clientX => {
+      if (!enteredSlide) {
+        enteredSlide = true;
+        state.isScrubbingZoom = true;
+        quickPills.classList.add('hidden');
+        ruler.classList.remove('hidden');
+        haptic(10);
+      }
+      const rect = zone.getBoundingClientRect();
+      const pad = 14;
+      const t = (clientX - (rect.left + pad)) / Math.max(40, rect.width - pad * 2);
+      setTargetZoom(normToZoom(t), true);
+    };
+
+    zone.addEventListener('pointerdown', e => {
+      if (pointerId !== null) return;
+      pointerId = e.pointerId;
+      downX = e.clientX;
+      enteredSlide = false;
+      const stopBtn = e.target.closest('.z-stop');
+      clickedStopVal = stopBtn ? parseFloat(stopBtn.dataset.z) : null;
+
+      try { zone.setPointerCapture(pointerId); } catch (_) {}
+
+      // Hold for 135ms opens the continuous 0.5x–100x slide ruler immediately!
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        if (pointerId !== null && !enteredSlide) {
+          enteredSlide = true;
+          state.isScrubbingZoom = true;
+          quickPills.classList.add('hidden');
+          ruler.classList.remove('hidden');
+          haptic(12);
+          updateZoomWidgets();
+        }
+      }, 135);
+    });
+
+    zone.addEventListener('pointermove', e => {
+      if (e.pointerId !== pointerId) return;
+      if (enteredSlide || Math.abs(e.clientX - downX) > 6) {
+        clearTimeout(holdTimer);
+        openRulerAndMapX(e.clientX);
+      }
+    });
+
+    const endGesture = e => {
+      if (e.pointerId !== pointerId) return;
+      clearTimeout(holdTimer);
+      try { zone.releasePointerCapture(pointerId); } catch (_) {}
+      pointerId = null;
+
+      if (enteredSlide) {
+        state.isScrubbingZoom = false;
+        ruler.classList.add('hidden');
+        quickPills.classList.remove('hidden');
+      } else if (clickedStopVal !== null) {
+        playTick();
+        setTargetZoom(clickedStopVal, false);
+      }
+      enteredSlide = false;
+      clickedStopVal = null;
+    };
+
+    zone.addEventListener('pointerup', endGesture);
+    zone.addEventListener('pointercancel', endGesture);
+
+    // Two-Finger Pinch-to-Zoom on 1:1 Viewfinder + Tap-to-Focus
+    const vfFrame = document.getElementById('viewfinder-frame');
+    const activeTouches = new Map();
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1.0;
+
+    vfFrame.addEventListener('pointerdown', e => {
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activeTouches.size === 2) {
+        const pts = Array.from(activeTouches.values());
+        pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pinchStartZoom = state.targetZoom;
+      } else if (activeTouches.size === 1) {
+        const rect = vfFrame.getBoundingClientRect();
+        state.focusX = Math.max(0.12, Math.min(0.88, (e.clientX - rect.left) / rect.width));
+        state.focusY = Math.max(0.12, Math.min(0.88, (e.clientY - rect.top) / rect.height));
+        const ret = document.getElementById('af-reticle');
+        ret.style.left = (state.focusX * 100).toFixed(1) + '%';
+        ret.style.top = (state.focusY * 100).toFixed(1) + '%';
+        ret.classList.add('locked');
+        playAfBeep();
+        setTimeout(() => ret.classList.remove('locked'), 550);
+      }
+    });
+
+    vfFrame.addEventListener('pointermove', e => {
+      if (!activeTouches.has(e.pointerId)) return;
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activeTouches.size === 2 && pinchStartDist > 12) {
+        const pts = Array.from(activeTouches.values());
+        const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        setTargetZoom(pinchStartZoom * (d / pinchStartDist), true);
+      }
+    });
+
+    const clearVfTouch = e => activeTouches.delete(e.pointerId);
+    vfFrame.addEventListener('pointerup', clearVfTouch);
+    vfFrame.addEventListener('pointercancel', clearVfTouch);
+
+    // Motorized Camcorder Slow-Zoom Rocker Buttons (Hold W− or +T)
+    const bindSlowBtn = (id, dir) => {
+      const btn = document.getElementById(id);
+      const start = e => {
+        e.preventDefault();
+        state.slowZoomDir = dir;
+        btn.classList.add('pushing');
+        haptic(6);
+      };
+      const stop = () => {
+        if (state.slowZoomDir === dir) state.slowZoomDir = 0;
+        btn.classList.remove('pushing');
+      };
+      btn.addEventListener('pointerdown', start);
+      btn.addEventListener('pointerup', stop);
+      btn.addEventListener('pointerleave', stop);
+      btn.addEventListener('pointercancel', stop);
+    };
+    bindSlowBtn('btn-slow-out', -1);
+    bindSlowBtn('btn-slow-in', 1);
+
+    document.querySelectorAll('.spd-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        playTick();
+        state.slowZoomSpeed = parseFloat(ch.dataset.speed);
+        document.querySelectorAll('.spd-chip').forEach(c => c.classList.remove('active'));
+        ch.classList.add('active');
+      });
+    });
+  }
+
+  /* =========================================================================
+     10. UI SYNC, PRESETS, GALLERY & CONTROLS
      ========================================================================= */
   let toastTimer = null;
   function showToast(msg) {
@@ -1612,16 +1887,23 @@
     el.textContent = msg;
     el.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add('hidden'), 2100);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
   }
 
-  function syncHudLabels() {
+  function syncUI() {
     const p = state.params;
-    document.getElementById('flash-label').textContent = p.flashMode.toUpperCase();
-    document.getElementById('btn-flash-cycle').classList.toggle('active-tint', p.flashMode !== 'off');
-    document.getElementById('btn-peaking').classList.toggle('active-tint', state.peaking);
-    document.getElementById('btn-zebra').classList.toggle('active-tint', state.zebra);
-    document.getElementById('sound-icon').textContent = state.soundOn ? '🔊' : '🔇';
+
+    // Flash icon & label
+    const flashOn = p.flashMode !== 'off';
+    document.getElementById('btn-flash-cycle').classList.toggle('active', flashOn);
+    document.getElementById('icon-flash-svg').innerHTML = `<use href="#ic-${flashOn ? 'flash-on' : 'flash-off'}"/>`;
+    document.getElementById('flash-badge-txt').textContent = p.flashMode.toUpperCase();
+
+    document.getElementById('btn-peaking').classList.toggle('active', state.peaking);
+    document.getElementById('btn-zebra').classList.toggle('active', state.zebra);
+    document.getElementById('btn-osd-toggle').classList.toggle('active', state.osdVisible);
+    document.getElementById('btn-sound').classList.toggle('active', state.soundOn);
+    document.getElementById('icon-sound-svg').innerHTML = `<use href="#ic-${state.soundOn ? 'volume-up' : 'volume-off'}"/>`;
 
     document.getElementById('val-mode').textContent = p.mode;
     document.getElementById('val-ev').textContent = (p.ev >= 0 ? '+' : '') + p.ev.toFixed(1);
@@ -1629,106 +1911,109 @@
     document.getElementById('val-shutter').textContent = p.shutter;
     document.getElementById('val-wb').textContent = p.wb.toUpperCase().slice(0, 4);
 
-    // Retro OSD Readouts
-    document.getElementById('osd-mode-badge').textContent = p.mode;
-    const mpMap = { vga: 'VGA BASIC', ccd2: '2.1M STD', ccd4: '4.0M FINE', ccd7: '7.1M SUPER' };
-    document.getElementById('osd-sensor-badge').textContent = mpMap[p.sensorType] || '4.0M FINE';
+    document.getElementById('osd-mode-badge').textContent = state.captureMode === 'video' ? '1:1 VID' : `1:1 ${p.mode}`;
+    const mpMap = { vga: 'VGA CMOS', ccd2: '2.1M CCD', ccd4: '4.0M CCD', ccd7: '7.1M CCD' };
+    document.getElementById('osd-sensor-badge').textContent = mpMap[p.sensorType] || '4.0M CCD';
     document.getElementById('osd-iso-readout').textContent = `ISO${p.iso}`;
     document.getElementById('osd-shutter-readout').textContent = p.shutter;
     document.getElementById('osd-scene-tag').textContent = state.useLiveCamera
-      ? (state.facingMode === 'user' ? 'FRONT CAM' : 'LIVE CAM')
+      ? (state.facingMode === 'user' ? 'FRONT CAM' : 'REAR CAM')
       : DEMO_SCENES[state.demoSceneIdx].name;
 
     document.getElementById('source-label').textContent = state.useLiveCamera
-      ? '📷 LIVE CAM'
-      : `🎬 ${DEMO_SCENES[state.demoSceneIdx].name}`;
-
+      ? 'LIVE CAM'
+      : DEMO_SCENES[state.demoSceneIdx].name;
     document.getElementById('active-preset-name').textContent = state.activePresetName;
 
-    // Date Stamp Live Preview on Viewfinder
+    // Photo vs Video Mode UI & Slow-Zoom Bar
+    const isVideo = state.captureMode === 'video';
+    document.getElementById('tab-mode-photo').classList.toggle('active', !isVideo);
+    document.getElementById('tab-mode-video').classList.toggle('active', isVideo);
+    document.getElementById('slow-zoom-bar').classList.toggle('hidden', !isVideo);
+
+    const shBtn = document.getElementById('btn-shutter');
+    shBtn.classList.toggle('video-mode', isVideo);
+    shBtn.classList.toggle('recording', state.isRecording);
+
+    // Date Stamp Preview
     const stampEl = document.getElementById('vf-date-preview');
-    stampEl.classList.toggle('hidden', !p.stampEnabled);
     stampEl.textContent = getStampText();
     stampEl.className = `vf-date-stamp pos-${p.stampPos} style-${p.stampFont} color-${p.stampColor}` + (p.stampEnabled ? '' : ' hidden');
 
-    // TFT LCD Grid
     document.getElementById('tft-lcd-grid').classList.toggle('off', !state.tftGrid);
     document.getElementById('retro-osd').classList.toggle('osd-hidden', !state.osdVisible);
+    document.getElementById('vf-guides').classList.toggle('off', !state.osdVisible);
 
-    // Zoom Buttons
-    document.querySelectorAll('.zoom-btn').forEach(btn => {
-      btn.classList.toggle('active', parseFloat(btn.dataset.zoom) === p.zoom);
-    });
-
-    // Sync Drawer Sliders & Chips
-    const sliderUnits = {
-      flashPower: '%', flashFalloff: '%', flashHarshness: '%',
+    // Sync Studio Sliders & Switches
+    const units = {
+      flashPower: '%', flashFalloff: '%', flashHarshness: '%', aiStrength: '%',
       lumaGrain: '%', chromaNoise: '%', ccdSmear: '%', jpegQuality: '%',
       profileStrength: '%', lensSoftness: '%', cornerSmear: '%',
       chromaticAberration: '%', haloBloom: '%', vignette: '%',
       shutterLag: 'ms', motionBlur: '%', stampGlow: '%'
     };
-    Object.keys(sliderUnits).forEach(key => {
-      const inp = document.getElementById('ctrl-' + key);
-      const out = document.getElementById('out-' + key);
-      if (inp && p[key] !== undefined) inp.value = p[key];
-      if (out && p[key] !== undefined) out.textContent = p[key] + sliderUnits[key];
+    Object.keys(units).forEach(k => {
+      const inp = document.getElementById('ctrl-' + k);
+      const out = document.getElementById('out-' + k);
+      if (inp && p[k] !== undefined) inp.value = p[k];
+      if (out && p[k] !== undefined) out.textContent = p[k] + units[k];
     });
 
     document.getElementById('ctrl-redEye').checked = !!p.redEye;
+    document.getElementById('ctrl-aiSuperRes').checked = !!p.aiSuperRes;
     document.getElementById('ctrl-stampEnabled').checked = !!p.stampEnabled;
     document.getElementById('ctrl-tftGrid').checked = !!state.tftGrid;
 
-    const syncChips = (containerId, activeVal) => {
-      document.querySelectorAll(`#${containerId} .m3-chip`).forEach(ch => {
-        ch.classList.toggle('active', ch.dataset.val === String(activeVal));
+    const syncChipRow = (id, val) => {
+      document.querySelectorAll(`#${id} .m3-chip`).forEach(c => {
+        c.classList.toggle('active', c.dataset.val === String(val));
       });
     };
-    syncChips('chips-flash-mode', p.flashMode);
-    syncChips('chips-sensor-type', p.sensorType);
-    syncChips('chips-color-profile', p.colorProfile);
-    syncChips('chips-m3-seed', state.m3Seed);
-    syncChips('chips-stamp-font', p.stampFont);
-    syncChips('chips-stamp-format', p.stampFormat);
-    syncChips('chips-stamp-color', p.stampColor);
-    syncChips('chips-stamp-pos', p.stampPos);
+    syncChipRow('chips-flash-mode', p.flashMode);
+    syncChipRow('chips-sensor-type', p.sensorType);
+    syncChipRow('chips-color-profile', p.colorProfile);
+    syncChipRow('chips-m3-seed', state.m3Seed);
+    syncChipRow('chips-stamp-font', p.stampFont);
+    syncChipRow('chips-stamp-format', p.stampFormat);
+    syncChipRow('chips-stamp-color', p.stampColor);
+    syncChipRow('chips-stamp-pos', p.stampPos);
+
+    updateZoomWidgets();
   }
 
   function updateGalleryBadge() {
-    const remaining = Math.max(0, 48 - state.photos.length);
-    document.getElementById('sd-counter').textContent = String(remaining).padStart(3, '0');
-    document.getElementById('gallery-count-badge').textContent = state.photos.length;
+    const rem = Math.max(0, 48 - state.mediaItems.length);
+    document.getElementById('sd-counter').textContent = 'SD ' + String(rem).padStart(3, '0');
+    document.getElementById('gallery-count-badge').textContent = state.mediaItems.length;
     const thumb = document.getElementById('last-photo-thumb');
-    const emptyIcon = document.getElementById('gallery-empty-icon');
-    if (state.photos.length > 0) {
-      thumb.src = state.photos[0].dataUrl;
+    const icon = document.getElementById('gallery-empty-icon');
+    if (state.mediaItems.length > 0) {
+      thumb.src = state.mediaItems[0].dataUrl;
       thumb.classList.remove('hidden');
-      emptyIcon.classList.add('hidden');
+      icon.classList.add('hidden');
     } else {
       thumb.classList.add('hidden');
-      emptyIcon.classList.remove('hidden');
+      icon.classList.remove('hidden');
     }
-  }
-
-  function applyPreset(preset) {
-    state.params = { ...preset.settings };
-    state.activePresetId = preset.id;
-    state.activePresetName = preset.name;
-    playTick();
-    renderPresetsGrid();
-    syncHudLabels();
-    showToast(`Preset: ${preset.name}`);
   }
 
   function renderPresetsGrid() {
     const grid = document.getElementById('factory-preset-grid');
     grid.innerHTML = '';
     FACTORY_PRESETS.forEach(pr => {
-      const btn = document.createElement('button');
-      btn.className = 'preset-card' + (state.activePresetId === pr.id ? ' active' : '');
-      btn.innerHTML = `<strong>${pr.name}</strong><small>${pr.desc}</small>`;
-      btn.addEventListener('click', () => applyPreset(pr));
-      grid.appendChild(btn);
+      const b = document.createElement('button');
+      b.className = 'preset-card' + (state.activePresetId === pr.id ? ' active' : '');
+      b.innerHTML = `<strong>${pr.name}</strong><small>${pr.desc}</small>`;
+      b.addEventListener('click', () => {
+        state.params = { ...pr.settings };
+        state.activePresetId = pr.id;
+        state.activePresetName = pr.name;
+        playTick();
+        renderPresetsGrid();
+        syncUI();
+        showToast(`Preset: ${pr.name}`);
+      });
+      grid.appendChild(b);
     });
 
     const uList = document.getElementById('user-preset-list');
@@ -1736,27 +2021,34 @@
     userPresets.forEach((up, idx) => {
       const pill = document.createElement('div');
       pill.className = 'user-preset-pill';
-      const label = document.createElement('span');
-      label.textContent = up.name;
-      label.addEventListener('click', () => applyPreset(up));
+      const lbl = document.createElement('span');
+      lbl.textContent = up.name;
+      lbl.addEventListener('click', () => {
+        state.params = { ...up.settings };
+        state.activePresetId = up.id;
+        state.activePresetName = up.name;
+        playTick();
+        renderPresetsGrid();
+        syncUI();
+        showToast(`Loaded: ${up.name}`);
+      });
       const del = document.createElement('span');
       del.className = 'del-preset';
       del.textContent = '×';
-      del.title = 'Delete preset';
       del.addEventListener('click', e => {
         e.stopPropagation();
         userPresets.splice(idx, 1);
-        try { localStorage.setItem('cam2000_user_presets_v1', JSON.stringify(userPresets)); } catch (_) {}
+        try { localStorage.setItem('cam2000_m3_presets_v2', JSON.stringify(userPresets)); } catch (_) {}
         renderPresetsGrid();
       });
-      pill.appendChild(label);
+      pill.appendChild(lbl);
       pill.appendChild(del);
       uList.appendChild(pill);
     });
   }
 
-  function openGallery(index = 0) {
-    state.galleryIndex = Math.max(0, Math.min(state.photos.length - 1, index));
+  function openGallery(idx = 0) {
+    state.galleryIndex = Math.max(0, Math.min(state.mediaItems.length - 1, idx));
     document.getElementById('gallery-modal').classList.remove('hidden');
     renderGalleryView();
   }
@@ -1765,8 +2057,14 @@
     const empty = document.getElementById('gallery-empty-state');
     const viewer = document.getElementById('gallery-viewer');
     const titleEl = document.getElementById('gallery-file-title');
+    const imgEl = document.getElementById('gallery-main-img');
+    const vidEl = document.getElementById('gallery-main-video');
+    const aiTag = document.getElementById('gallery-ai-tag');
+    const cmpBtn = document.getElementById('btn-compare-ai');
 
-    if (state.photos.length === 0) {
+    vidEl.pause();
+
+    if (state.mediaItems.length === 0) {
       empty.classList.remove('hidden');
       viewer.classList.add('hidden');
       titleEl.textContent = '000 / 000';
@@ -1775,16 +2073,31 @@
 
     empty.classList.add('hidden');
     viewer.classList.remove('hidden');
-    const cur = state.photos[state.galleryIndex];
-    titleEl.textContent = `${cur.fileName} (${state.galleryIndex + 1}/${state.photos.length})`;
-    document.getElementById('gallery-main-img').src = cur.dataUrl;
+    const cur = state.mediaItems[state.galleryIndex];
+    titleEl.textContent = `${cur.fileName} (${state.galleryIndex + 1}/${state.mediaItems.length})`;
     document.getElementById('gallery-exif-bar').textContent = cur.meta;
+    document.getElementById('save-btn-label').textContent = cur.type === 'video' ? 'Save Video' : 'Save JPEG';
+
+    if (cur.type === 'video') {
+      imgEl.classList.add('hidden');
+      vidEl.classList.remove('hidden');
+      vidEl.src = cur.videoUrl;
+      vidEl.play().catch(() => {});
+      aiTag.classList.add('hidden');
+      cmpBtn.classList.add('hidden');
+    } else {
+      vidEl.classList.add('hidden');
+      imgEl.classList.remove('hidden');
+      imgEl.src = cur.dataUrl;
+      aiTag.classList.toggle('hidden', !cur.aiEnhanced);
+      cmpBtn.classList.toggle('hidden', !cur.rawCompareUrl);
+    }
 
     const strip = document.getElementById('gallery-filmstrip');
     strip.innerHTML = '';
-    state.photos.forEach((ph, i) => {
+    state.mediaItems.forEach((it, i) => {
       const im = document.createElement('img');
-      im.src = ph.dataUrl;
+      im.src = it.dataUrl;
       im.className = 'film-thumb' + (i === state.galleryIndex ? ' current' : '');
       im.addEventListener('click', () => {
         state.galleryIndex = i;
@@ -1811,15 +2124,15 @@
 
     const cfg = DIAL_CONFIGS[dialKey];
     document.getElementById('scrubber-title').textContent = cfg.title;
-    const optsWrap = document.getElementById('scrubber-options');
-    optsWrap.innerHTML = '';
+    const wrap = document.getElementById('scrubber-options');
+    wrap.innerHTML = '';
 
-    const updateValueBadge = () => {
+    const refreshBadge = () => {
       const cur = state.params[dialKey];
-      const found = cfg.options.find(o => String(o.val) === String(cur));
-      document.getElementById('scrubber-value').textContent = found ? found.label : cur;
+      const f = cfg.options.find(o => String(o.val) === String(cur));
+      document.getElementById('scrubber-value').textContent = f ? f.label : cur;
     };
-    updateValueBadge();
+    refreshBadge();
 
     cfg.options.forEach(opt => {
       const b = document.createElement('button');
@@ -1827,114 +2140,47 @@
       b.textContent = opt.label;
       b.addEventListener('click', () => {
         state.params[dialKey] = opt.val;
-        // Mode dial presets smart shooting behavior while preserving fine customization
         if (dialKey === 'mode') {
           if (opt.val === 'PARTY') {
-            state.params.flashMode = 'slow';
-            state.params.flashPower = 88;
-            state.params.flashFalloff = 78;
-            state.params.motionBlur = 44;
+            state.params.flashMode = 'slow'; state.params.flashPower = 88; state.params.flashFalloff = 78;
           } else if (opt.val === 'LO-FI') {
-            state.params.sensorType = 'vga';
-            state.params.colorProfile = 'lofi';
+            state.params.sensorType = 'vga'; state.params.colorProfile = 'lofi';
           } else if (opt.val === 'CCD') {
-            state.params.sensorType = 'ccd4';
-            state.params.colorProfile = 'vivid';
+            state.params.sensorType = 'ccd4'; state.params.colorProfile = 'vivid';
           }
         }
         playTick();
-        optsWrap.querySelectorAll('.scrub-opt').forEach(el => el.classList.remove('selected'));
+        wrap.querySelectorAll('.scrub-opt').forEach(el => el.classList.remove('selected'));
         b.classList.add('selected');
-        updateValueBadge();
-        syncHudLabels();
+        refreshBadge();
+        syncUI();
       });
-      optsWrap.appendChild(b);
+      wrap.appendChild(b);
     });
-
     panel.classList.remove('hidden');
   }
 
   /* =========================================================================
-     9. EVENT LISTENERS & INTERACTION SETUP
+     11. WIRE ALL EVENTS & START 60FPS MAIN LOOP
      ========================================================================= */
   function setupEvents() {
-    // 1. Sliding Brushed Metal Lens Cover
+    // Optional Nostalgic Lens Cover
     const cover = document.getElementById('lens-cover');
-    const openCover = () => {
-      if (state.coverOpen) return;
+    cover.addEventListener('click', () => {
       state.coverOpen = true;
-      cover.classList.remove('closed');
       cover.classList.add('open');
-      playStartupChime();
-      // Auto-attempt live hardware camera on Android/mobile, fallback gracefully to 2000s scene
+      playTick();
       startLiveCamera(state.facingMode);
-    };
-    cover.addEventListener('click', openCover);
-
-    // Touch drag support on sliding lens cover
-    let touchStartX = null;
-    cover.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    cover.addEventListener('touchmove', e => {
-      if (touchStartX !== null && touchStartX - e.touches[0].clientX > 42) {
-        touchStartX = null;
-        openCover();
-      }
-    }, { passive: true });
-
+    });
     document.getElementById('btn-close-cover').addEventListener('click', () => {
+      if (state.isRecording) stopVideoRecording();
       state.coverOpen = false;
       cover.classList.remove('open');
-      cover.classList.add('closed');
       playTick();
       stopLiveCamera();
     });
 
-    // 2. Top Bar Quick Pills
-    document.getElementById('btn-osd-toggle').addEventListener('click', () => {
-      state.osdVisible = !state.osdVisible;
-      playTick();
-      syncHudLabels();
-    });
-
-    document.getElementById('btn-flash-cycle').addEventListener('click', () => {
-      const order = ['party', 'slow', 'fill', 'off'];
-      const idx = order.indexOf(state.params.flashMode);
-      state.params.flashMode = order[(idx + 1) % order.length];
-      if (state.params.flashMode !== 'off' && state.params.flashPower < 25) {
-        state.params.flashPower = 72;
-      }
-      playTick();
-      syncHudLabels();
-      showToast(`Flash: ${state.params.flashMode.toUpperCase()}`);
-    });
-
-    document.getElementById('btn-peaking').addEventListener('click', () => {
-      state.peaking = !state.peaking;
-      playTick();
-      syncHudLabels();
-      showToast(state.peaking ? 'Focus Peaking ON' : 'Focus Peaking OFF');
-    });
-
-    document.getElementById('btn-zebra').addEventListener('click', () => {
-      state.zebra = !state.zebra;
-      playTick();
-      syncHudLabels();
-      showToast(state.zebra ? '98% Clipping Zebras ON' : 'Zebras OFF');
-    });
-
-    document.getElementById('btn-sound').addEventListener('click', () => {
-      state.soundOn = !state.soundOn;
-      haptic(8);
-      syncHudLabels();
-    });
-
-    document.getElementById('histogram-card').addEventListener('click', () => {
-      state.histMode = state.histMode === 'rgb' ? 'luma' : 'rgb';
-      document.getElementById('hist-mode-label').textContent = state.histMode.toUpperCase();
-      playTick();
-    });
-
-    // Source & Flip Camera / Demo Scene
+    // Top Bar Actions
     document.getElementById('btn-cam-source').addEventListener('click', () => {
       playTick();
       if (state.useLiveCamera) {
@@ -1944,67 +2190,97 @@
         startLiveCamera(state.facingMode);
       }
     });
-
     document.getElementById('btn-flip-cam').addEventListener('click', () => {
       playTick();
       if (state.useLiveCamera) {
-        const nextFacing = state.facingMode === 'environment' ? 'user' : 'environment';
-        startLiveCamera(nextFacing);
+        startLiveCamera(state.facingMode === 'environment' ? 'user' : 'environment');
       } else {
         state.demoSceneIdx = (state.demoSceneIdx + 1) % DEMO_SCENES.length;
-        syncHudLabels();
+        syncUI();
         showToast(`Scene: ${DEMO_SCENES[state.demoSceneIdx].name}`);
       }
     });
 
-    // 3. Viewfinder Tap-to-Focus
-    const vfFrame = document.getElementById('viewfinder-frame');
-    vfFrame.addEventListener('pointerdown', e => {
-      const rect = vfFrame.getBoundingClientRect();
-      state.focusX = Math.max(0.12, Math.min(0.88, (e.clientX - rect.left) / rect.width));
-      state.focusY = Math.max(0.14, Math.min(0.86, (e.clientY - rect.top) / rect.height));
-      const ret = document.getElementById('af-reticle');
-      ret.style.left = (state.focusX * 100).toFixed(1) + '%';
-      ret.style.top = (state.focusY * 100).toFixed(1) + '%';
-      ret.classList.add('locked');
-      playAfBeep();
-      setTimeout(() => ret.classList.remove('locked'), 650);
+    document.getElementById('btn-flash-cycle').addEventListener('click', () => {
+      const order = ['party', 'slow', 'fill', 'off'];
+      state.params.flashMode = order[(order.indexOf(state.params.flashMode) + 1) % order.length];
+      if (state.params.flashMode !== 'off' && state.params.flashPower < 25) state.params.flashPower = 72;
+      playTick();
+      syncUI();
+      showToast(`Flash: ${state.params.flashMode.toUpperCase()}`);
     });
 
-    // 4. Pro Dials & Zoom Rocker
-    document.querySelectorAll('.pro-param-btn').forEach(btn => {
-      btn.addEventListener('click', () => openDialScrubber(btn.dataset.dial));
+    document.getElementById('btn-peaking').addEventListener('click', () => {
+      state.peaking = !state.peaking; playTick(); syncUI();
+      showToast(state.peaking ? 'Focus Peaking ON' : 'Focus Peaking OFF');
+    });
+    document.getElementById('btn-zebra').addEventListener('click', () => {
+      state.zebra = !state.zebra; playTick(); syncUI();
+      showToast(state.zebra ? 'Highlight Zebras ON' : 'Zebras OFF');
+    });
+    document.getElementById('btn-osd-toggle').addEventListener('click', () => {
+      state.osdVisible = !state.osdVisible; playTick(); syncUI();
+    });
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      state.soundOn = !state.soundOn; haptic(6); syncUI();
+    });
+    document.getElementById('histogram-card').addEventListener('click', () => {
+      state.histMode = state.histMode === 'rgb' ? 'luma' : 'rgb';
+      document.getElementById('hist-mode-label').textContent = state.histMode.toUpperCase();
+      playTick();
     });
 
-    document.querySelectorAll('.zoom-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.params.zoom = parseFloat(btn.dataset.zoom);
-        playTick();
-        syncHudLabels();
-      });
+    // Pro Dials
+    document.querySelectorAll('.pro-param-btn').forEach(b => {
+      b.addEventListener('click', () => openDialScrubber(b.dataset.dial));
     });
 
-    // 5. Shutter Release
-    document.getElementById('btn-shutter').addEventListener('click', capturePhoto);
+    // Photo / Video Mode Switcher
+    document.getElementById('tab-mode-photo').addEventListener('click', () => {
+      if (state.isRecording) stopVideoRecording();
+      state.captureMode = 'photo';
+      playTick();
+      syncUI();
+    });
+    document.getElementById('tab-mode-video').addEventListener('click', () => {
+      state.captureMode = 'video';
+      playTick();
+      syncUI();
+      showToast('1:1 Video Mode • Use W− / +T for Slow Servo Zoom');
+    });
 
-    // 6. Deep FX Customization Drawer
+    // Shutter / Record Release
+    document.getElementById('btn-shutter').addEventListener('click', () => {
+      if (state.captureMode === 'video') {
+        if (state.isRecording) stopVideoRecording();
+        else startVideoRecording();
+      } else {
+        capturePhoto1x1();
+      }
+    });
+
+    // Studio Sheet
     const fxDrawer = document.getElementById('fx-drawer');
-    const openFx = (tabName = null) => {
+    const openFx = (tab = null) => {
       playTick();
       fxDrawer.classList.remove('hidden');
-      if (tabName) {
-        document.querySelectorAll('.fx-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
-        document.querySelectorAll('.fx-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
+      if (tab) {
+        document.querySelectorAll('.fx-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+        document.querySelectorAll('.fx-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
       }
     };
     document.getElementById('btn-open-fx').addEventListener('click', () => openFx());
     document.getElementById('btn-preset-pill').addEventListener('click', () => openFx('presets'));
-    document.getElementById('btn-close-fx').addEventListener('click', () => {
-      playTick();
-      fxDrawer.classList.add('hidden');
-    });
+    document.getElementById('btn-close-fx').addEventListener('click', () => { playTick(); fxDrawer.classList.add('hidden'); });
     document.getElementById('btn-reset-fx').addEventListener('click', () => {
-      applyPreset(FACTORY_PRESETS[0]);
+      state.params = { ...FACTORY_PRESETS[0].settings };
+      state.activePresetId = 'cybershot03';
+      state.activePresetName = "Cyber-Shot '03";
+      setTargetZoom(1.0, false);
+      playTick();
+      renderPresetsGrid();
+      syncUI();
+      showToast('Reset to Default');
     });
 
     document.querySelectorAll('.fx-tab').forEach(tab => {
@@ -2017,136 +2293,110 @@
       });
     });
 
-    // Bind Sliders
-    const sliderKeys = [
-      'flashPower', 'flashFalloff', 'flashHarshness',
+    [
+      'flashPower', 'flashFalloff', 'flashHarshness', 'aiStrength',
       'lumaGrain', 'chromaNoise', 'ccdSmear', 'jpegQuality',
       'profileStrength', 'lensSoftness', 'cornerSmear',
       'chromaticAberration', 'haloBloom', 'vignette',
       'shutterLag', 'motionBlur', 'stampGlow'
-    ];
-    sliderKeys.forEach(key => {
-      const el = document.getElementById('ctrl-' + key);
+    ].forEach(k => {
+      const el = document.getElementById('ctrl-' + k);
       if (!el) return;
       el.addEventListener('input', () => {
-        state.params[key] = parseFloat(el.value);
-        state.activePresetName = 'Custom Setup';
+        state.params[k] = parseFloat(el.value);
         state.activePresetId = 'custom';
-        syncHudLabels();
+        state.activePresetName = 'Custom';
+        syncUI();
       });
     });
 
-    // Bind Switches
-    document.getElementById('ctrl-redEye').addEventListener('change', e => {
-      state.params.redEye = e.target.checked;
-      playTick();
-    });
-    document.getElementById('ctrl-stampEnabled').addEventListener('change', e => {
-      state.params.stampEnabled = e.target.checked;
-      playTick();
-      syncHudLabels();
-    });
-    document.getElementById('ctrl-tftGrid').addEventListener('change', e => {
-      state.tftGrid = e.target.checked;
-      playTick();
-      syncHudLabels();
-    });
+    document.getElementById('ctrl-redEye').addEventListener('change', e => { state.params.redEye = e.target.checked; playTick(); });
+    document.getElementById('ctrl-aiSuperRes').addEventListener('change', e => { state.params.aiSuperRes = e.target.checked; playTick(); syncUI(); });
+    document.getElementById('ctrl-stampEnabled').addEventListener('change', e => { state.params.stampEnabled = e.target.checked; playTick(); syncUI(); });
+    document.getElementById('ctrl-tftGrid').addEventListener('change', e => { state.tftGrid = e.target.checked; playTick(); syncUI(); });
 
-    // Bind Chip Selectors
-    const bindChipRow = (id, paramKey, isStateRoot = false) => {
-      document.querySelectorAll(`#${id} .m3-chip`).forEach(chip => {
-        chip.addEventListener('click', () => {
+    const bindChips = (id, key, root = false) => {
+      document.querySelectorAll(`#${id} .m3-chip`).forEach(ch => {
+        ch.addEventListener('click', () => {
           playTick();
-          if (isStateRoot) {
-            state[paramKey] = chip.dataset.val;
-          } else {
-            state.params[paramKey] = chip.dataset.val;
-            state.activePresetName = 'Custom Setup';
-            state.activePresetId = 'custom';
-          }
-          syncHudLabels();
+          if (root) state[key] = ch.dataset.val;
+          else { state.params[key] = ch.dataset.val; state.activePresetId = 'custom'; state.activePresetName = 'Custom'; }
+          syncUI();
         });
       });
     };
-    bindChipRow('chips-flash-mode', 'flashMode');
-    bindChipRow('chips-sensor-type', 'sensorType');
-    bindChipRow('chips-color-profile', 'colorProfile');
-    bindChipRow('chips-m3-seed', 'm3Seed', true);
-    bindChipRow('chips-stamp-font', 'stampFont');
-    bindChipRow('chips-stamp-format', 'stampFormat');
-    bindChipRow('chips-stamp-color', 'stampColor');
-    bindChipRow('chips-stamp-pos', 'stampPos');
+    bindChips('chips-flash-mode', 'flashMode');
+    bindChips('chips-sensor-type', 'sensorType');
+    bindChips('chips-color-profile', 'colorProfile');
+    bindChips('chips-m3-seed', 'm3Seed', true);
+    bindChips('chips-stamp-font', 'stampFont');
+    bindChips('chips-stamp-format', 'stampFormat');
+    bindChips('chips-stamp-color', 'stampColor');
+    bindChips('chips-stamp-pos', 'stampPos');
 
-    // Save Custom Preset
     document.getElementById('btn-save-preset').addEventListener('click', () => {
       const inp = document.getElementById('input-preset-name');
-      const name = (inp.value || '').trim() || `My Cam #${userPresets.length + 1}`;
-      const newPr = {
-        id: 'user_' + Date.now(),
-        name,
-        desc: 'Custom User Preset',
-        settings: { ...state.params }
-      };
-      userPresets.unshift(newPr);
-      try { localStorage.setItem('cam2000_user_presets_v1', JSON.stringify(userPresets)); } catch (_) {}
+      const name = (inp.value || '').trim() || `Custom #${userPresets.length + 1}`;
+      const pr = { id: 'u_' + Date.now(), name, desc: 'Custom M3 Preset', settings: { ...state.params } };
+      userPresets.unshift(pr);
+      try { localStorage.setItem('cam2000_m3_presets_v2', JSON.stringify(userPresets)); } catch (_) {}
       inp.value = '';
-      applyPreset(newPr);
+      state.activePresetId = pr.id;
+      state.activePresetName = pr.name;
+      playTick();
+      renderPresetsGrid();
+      syncUI();
+      showToast(`Saved Preset: ${name}`);
     });
 
-    // 7. Gallery Modal Controls
-    document.getElementById('btn-open-gallery').addEventListener('click', () => {
-      playTick();
-      openGallery(0);
-    });
+    // Gallery Controls & Hold-to-Compare Raw vs AI
+    document.getElementById('btn-open-gallery').addEventListener('click', () => { playTick(); openGallery(0); });
     document.getElementById('btn-close-gallery').addEventListener('click', () => {
       playTick();
+      document.getElementById('gallery-main-video').pause();
       document.getElementById('gallery-modal').classList.add('hidden');
     });
     document.getElementById('btn-prev-photo').addEventListener('click', () => {
-      if (state.photos.length === 0) return;
-      state.galleryIndex = (state.galleryIndex - 1 + state.photos.length) % state.photos.length;
+      if (!state.mediaItems.length) return;
+      state.galleryIndex = (state.galleryIndex - 1 + state.mediaItems.length) % state.mediaItems.length;
       playTick();
       renderGalleryView();
     });
     document.getElementById('btn-next-photo').addEventListener('click', () => {
-      if (state.photos.length === 0) return;
-      state.galleryIndex = (state.galleryIndex + 1) % state.photos.length;
+      if (!state.mediaItems.length) return;
+      state.galleryIndex = (state.galleryIndex + 1) % state.mediaItems.length;
       playTick();
       renderGalleryView();
     });
     document.getElementById('btn-save-device').addEventListener('click', () => {
       playTick();
-      savePhotoToDevice(state.photos[state.galleryIndex]);
+      saveMediaItemToDevice(state.mediaItems[state.galleryIndex]);
     });
     document.getElementById('btn-delete-photo').addEventListener('click', () => {
-      if (state.photos.length === 0) return;
-      state.photos.splice(state.galleryIndex, 1);
-      state.galleryIndex = Math.max(0, Math.min(state.photos.length - 1, state.galleryIndex));
-      try { localStorage.setItem('cam2000_photos_v1', JSON.stringify(state.photos.slice(0, 8))); } catch (_) {}
+      if (!state.mediaItems.length) return;
+      state.mediaItems.splice(state.galleryIndex, 1);
+      state.galleryIndex = Math.max(0, Math.min(state.mediaItems.length - 1, state.galleryIndex));
+      persistPhotos();
       playTick();
       updateGalleryBadge();
       renderGalleryView();
     });
 
-    // 8. Apple Liquid Glass Dynamic Specular Highlight Tracking (Pointer + Gyroscope)
-    window.addEventListener('pointermove', e => {
-      const nx = (e.clientX / window.innerWidth) - 0.5;
-      const ny = (e.clientY / window.innerHeight) - 0.5;
-      const angle = Math.round((Math.atan2(ny, nx) * 180) / Math.PI + 135);
-      document.documentElement.style.setProperty('--glass-angle', angle + 'deg');
-    }, { passive: true });
+    const cmpBtn = document.getElementById('btn-compare-ai');
+    const showRaw = on => {
+      const cur = state.mediaItems[state.galleryIndex];
+      if (!cur || !cur.rawCompareUrl) return;
+      document.getElementById('gallery-main-img').src = on ? cur.rawCompareUrl : cur.dataUrl;
+      document.getElementById('gallery-ai-tag').textContent = on ? 'RAW UNENHANCED CROP' : '✨ AI SUPER-RES';
+    };
+    cmpBtn.addEventListener('pointerdown', () => showRaw(true));
+    cmpBtn.addEventListener('pointerup', () => showRaw(false));
+    cmpBtn.addEventListener('pointerleave', () => showRaw(false));
 
-    window.addEventListener('deviceorientation', e => {
-      if (e.gamma !== null && e.beta !== null) {
-        const angle = Math.round(135 + e.gamma * 1.4 + (e.beta - 45) * 0.8);
-        document.documentElement.style.setProperty('--glass-angle', angle + 'deg');
-      }
-    }, { passive: true });
-
-    // 9. Native Android Back Button Hook
     window.__handleAndroidBack = () => {
       const gal = document.getElementById('gallery-modal');
       if (!gal.classList.contains('hidden')) {
+        document.getElementById('gallery-main-video').pause();
         gal.classList.add('hidden');
         return true;
       }
@@ -2162,20 +2412,48 @@
     };
   }
 
-  /* =========================================================================
-     10. MAIN RENDER LOOP
-     ========================================================================= */
+  let prevFrameMs = performance.now();
   function loop(nowMs) {
-    if (!state.isCapturing) {
-      renderFrameISP(nowMs / 1000, false);
-      updateHistogramAndM3(nowMs);
+    const dt = Math.min(0.05, Math.max(0.001, (nowMs - prevFrameMs) / 1000));
+    prevFrameMs = nowMs;
+
+    // 1. Motorized Camcorder Slow-Zoom Inertia Engine
+    const desiredVel = state.slowZoomDir * state.slowZoomSpeed;
+    state.slowZoomVel += (desiredVel - state.slowZoomVel) * Math.min(1, dt * 7.5);
+    if (Math.abs(state.slowZoomVel) > 0.004) {
+      setTargetZoom(state.targetZoom * Math.pow(2.0, state.slowZoomVel * dt), true);
     }
+
+    // 2. Smooth 60fps Logarithmic Zoom Interpolation
+    const curLog = Math.log(state.displayZoom);
+    const tgtLog = Math.log(state.targetZoom);
+    const easeRate = state.isScrubbingZoom ? 22.0 : 14.0;
+    const nextLog = curLog + (tgtLog - curLog) * Math.min(1, dt * easeRate);
+    state.displayZoom = clampZoom(Math.exp(nextLog));
+
+    if (state.useLiveCamera) {
+      applyHardwareZoomIfSupported(state.displayZoom);
+    }
+
+    if (!state.isCapturing) {
+      renderFrameISP(nowMs / 1000, { isCapture: false });
+      updateHistogramAndM3(nowMs);
+
+      // Feed 1:1 composite video stream when recording!
+      if (state.isRecording) {
+        videoCompCtx.drawImage(vfCanvas, 0, 0, 720, 720);
+        burnQuartzStamp(videoCompCtx, 720);
+      }
+    }
+
     requestAnimationFrame(loop);
   }
 
   renderPresetsGrid();
   updateGalleryBadge();
-  syncHudLabels();
+  setupZoomInteractions();
   setupEvents();
+  syncUI();
+  startLiveCamera(state.facingMode); // Automatically connect live camera on mobile/Android, seamless fallback to 2000s scene!
   requestAnimationFrame(loop);
 })();

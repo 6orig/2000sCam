@@ -1,6 +1,6 @@
-# 2000sCam ("CyberGlass") — Product & UI/UX Design Specification
+# 2000sCam — Material You 1:1 Retro Pro Camera Specification
 
-**Product Vision:** **2000sCam** is a precision retro-digital camera application that captures the raw, unvarnished nostalgia of early-2000s consumer point-and-shoot digicams (2000–2007) while elevating the shooting experience through a modern, zero-clutter **Pro-Camera Workflow** built on **Apple Liquid Glass** optical surfaces and **Material You (M3 Expressive)** dynamic color intelligence.
+**Product Vision:** **2000sCam** is a precision **1:1 square** retro-digital photo and video camera application that captures the raw nostalgia of early-2000s consumer point-and-shoot digicams (2000–2007) while elevating usability through a pure, smooth **Google Material You (Material 3 Expressive) Pro-Camera Workflow**, **0.5x–100x Hold-to-Slide Zoom**, **>30x AI Super-Resolution**, and **1:1 Video Mode with Motorized Slow Zoom**.
 
 ---
 
@@ -88,60 +88,31 @@ Every hallmark of the early-2000s aesthetic emerged directly from physical optic
 
 ---
 
-## 3. Apple Liquid Glass + Material You + Pro Camera UI
+## 3. Pure Material You (M3 Expressive) + 1:1 Pro Camera & Video UI
 
-### 3.1 Apple Liquid Glass Optical Material System
-**Liquid Glass** treats UI chrome not as flat opaque cards, but as physically simulated, optically refractive translucent volumes floating just millimeters above the live camera image:
-* **Real-Time Refraction & Lensing:** Control capsules apply multi-pass optical backdrop filtering (`backdrop-filter: blur(22px) saturate(185%) contrast(108%)`) augmented by subtle SVG/shader edge displacement lensing so colors and light from the live viewfinder visibly bend and glow through buttons, dials, and sheets.
-* **Dynamic Specular Rim Highlights:** Every glass pill features a directional 1px inner-bevel specular highlight (`linear-gradient(var(--glass-angle), rgba(255,255,255,0.58), rgba(255,255,255,0.04) 48%, rgba(255,255,255,0.26))`) whose angle shifts fluidly in real time with **device gyroscope tilt (`deviceorientation`) and finger touch coordinates**, mimicking curved optical glass catching studio light.
-* **Fluid, Liquid-Like Motion:** Controls expand, coalesce, and collapse using critically damped **spring physics** (`stiffness: 380, damping: 28`). Tapping an exposure pill causes neighboring pills to part like mercury droplets while the active pill stretches seamlessly into a precision scrubbing track.
+### 3.1 Pure Material You Tonal Surface & Dynamic Color System
+The interface uses **100% Google Material You (Material 3 Expressive)** tonal elevation and dynamic color extraction—eschewing heavy translucent glass blur in favor of crisp, ultra-smooth solid tonal surfaces and custom rounded Material Symbols vector iconography:
+* **Live Viewfinder Dynamic Color Extraction:**
+  * A fast chromaticity sampler analyzes a `40×40` downsample of the live `1:1` viewfinder every `140 ms`, extracts the dominant vibrant hue, and smoothly interpolates dark-camera M3 tonal roles:
+    * `--md-surface`, `--md-surface-low`, `--md-surface-container`, `--md-surface-high`, `--md-surface-highest` (velvety dark tonal elevation hierarchy with zero GPU blur lag)
+    * `--md-primary` & `--md-on-primary` (active zoom stops, shutter ring, slider thumbs, focus lock)
+    * `--md-primary-container` & `--md-on-primary-container` (active squircle icon buttons, selected presets, active mode pills)
+    * `--md-tertiary-container` & `--md-on-tertiary-container` (`>30x` AI Super-Resolution badges & computational processing pills)
+* **Expressive Shape Morphing & Crisp Vector Iconography:**
+  * Inactive controls rest as stadium pills (`999px`); active controls morph smoothly via M3 spring physics (`cubic-bezier(0.22, 1.18, 0.36, 1)`) into **expressive squircles (`10px–14px`)**.
+  * Every UI icon is a crisp `24×24` Google Material Symbols Rounded `<svg>` vector, paired with Android 8–15 Adaptive & Android 13–15 Monochrome themed launcher icons.
 
-### 3.2 Material You (M3 Expressive) Dynamic Color & Shape System
-While Liquid Glass governs *optical translucency, light reflection, and fluid motion*, **Material You** governs *chromatics, expressive geometry, tactile state hierarchy, and accessibility*:
-* **Live Viewfinder & Wallpaper Dynamic Color Extraction:**
-  * A lightweight background color-quantizer samples a `16×12` grid of the live viewfinder (or system theme seed) every `400 ms`, extracts the dominant high-chroma hue in perceptual HCT/HSL space, and smoothly interpolates (`lerp`) a full dark-camera tonal palette:
-    * `--m3-primary` (Tone 80 vibrant accent for active dial needles, shutter focus lock, and slider thumbs)
-    * `--m3-on-primary` (Tone 20 high-contrast glyph ink on active pills)
-    * `--m3-primary-container` (Tone 30 translucent tint infused at `22%` opacity inside active Liquid Glass pills)
-    * `--m3-secondary-container` & `--m3-outline-variant` (subtle structural separation)
-  * Users can toggle between **Live Viewfinder Adaptive**, **2000s Cyber-Silver**, **Amber Quartz**, **Y2K Cobalt**, or **Emerald Matrix** Material You seeds.
-* **Expressive Rounded Geometry & Clear Hierarchy:**
-  * Inactive controls rest as stadium pills (`border-radius: 999px`); when toggled active, they morph smoothly into **expressive squircles (`border-radius: 14px`)** tinted with `--m3-primary-container`, providing unmistakable glanceable state feedback in dark shooting environments without cluttering the screen.
-  * Typography pairs crisp geometric humanist labels (**Inter / System Sans**) for hierarchy with **tabular monospaced telemetry** (`JetBrains Mono / SF Mono`) so shutter speeds, ISO values, EV offsets, and histograms never jitter horizontally as numbers update.
-
-### 3.3 Precision Pro-Camera Workflow Architecture
-The fused **Liquid Glass + Material You** interface is organized into four non-intrusive spatial zones around an **unobstructed 4:3 native CCD viewfinder**:
-
-```
-┌──────────────────────────────────────────────────────────┐
-│ [SD 128M • 048]  [⚡ PARTY]  [PEAK] [ZEBRA]  [📊 RGB HIST]│  ← Zone 1: Top Floating Liquid Glass Telemetry Bar
-├──────────────────────────────────────────────────────────┤
-│                                                          │
-│       ┌────────┐      ┌────────┐      ┌────────┐         │
-│       └────────┘      │  [AF]  │      └────────┘         │  ← Zone 2: Clean 4:3 Unobstructed Viewfinder
-│                       └────────┘                         │     • 9-Zone / Tap-to-Focus Reticle + EV Sun Scrubber
-│                                                          │     • Live Sobel Focus Peaking & Highlight Zebras
-│                                                          │     • Optional 2000s Retro TFT OSD & Live Date Preview
-│                                           '04 12 01      │
-├──────────────────────────────────────────────────────────┤
-│  [MODE: P]   [EV +0.3]   [ISO 400]   [1/30s]   [WB ⚡]   │  ← Zone 3: Pro Micro-Dial Strip (Expandable Tick Wheel)
-│  ───────────┼───────┼───────▲───────┼───────┼─────────── │
-├──────────────────────────────────────────────────────────┤
-│   [🖼️ Gallery]     (  ● SHUTTER  )     [🎛️ Deep FX Lab]  │  ← Zone 4: Ergonomic Thumb Deck + W/T Zoom + Lens Cover
-│                     [1x] [2x] [3x]                       │
-└──────────────────────────────────────────────────────────┘
-```
-
-1. **Unobstructed Viewfinder:** Zero opaque black bars cover the 4:3 sensor frame. Half-pressing or holding the shutter fades auxiliary chrome down to `25%` opacity for pure framing focus.
-2. **Live RGB + Luminance Histogram & Zebras:** A compact, tappable Liquid Glass histogram badge renders real-time 64-bin R, G, B, and Luminance curves at 30 fps alongside a highlight-clipping percentage indicator and toggleable **98% IRE Zebra stripes**—allowing photographers to dial in *intentional* 2000s xenon forehead blowout without accidentally clipping the entire frame.
-3. **Focus Peaking & Multi-Zone AF:** Real-time GPU Sobel edge-gradient detection highlights razor-sharp focal planes in high-contrast emerald, cyan, amber, or dynamic Material You primary color, paired with classic 2000s 9-zone AF brackets and tap-to-focus lock (`AE/AF LOCK`).
-4. **Precision Exposure / ISO / Shutter / WB Dials:** Tapping `EV`, `ISO`, `SHUTTER`, `WB`, or `MODE` smoothly morphs the Liquid Glass strip into a logarithmic tick-mark wheel with 1/3-stop detents and crisp 5 ms haptic clicks.
+### 3.2 1:1 Pro Camera, 0.5x–100x Hold-to-Slide Zoom, >30x AI & Slow-Zoom Video
+* **True 1:1 Square Viewfinder (`960×960` 60fps WebGL / `1080×1080` Capture):** Center-crops rectangular rear/front sensors cleanly with zero aspect distortion, leaving generous room for controls.
+* **Hold-to-Slide `0.5x – 100x` Continuous Zoom:** Tap quick stops (`0.5x`, `1x`, `2x`, `5x`, `10x`, `30x`, `100x`) or **press, hold, and slide** horizontally to expand a full-width logarithmic tick-ruler (`0.5x` ultra-wide to `100x` super-telephoto) with haptic detents, 2-finger pinch-to-zoom, and a `>12x` 1:1 Picture-in-Picture framing guide.
+* **>30x AI Super-Resolution Engine:** Automatically engages above `30.0x` (`30.1x–100x`), combining real-time GPU directional edge-guided reconstruction with a multi-stage photo capture pipeline (bilateral de-blocking + Sobel structure-gradient edge sharpening + local micro-contrast clarity) and a **Hold-to-Compare Raw vs AI** toggle in the Gallery.
+* **1:1 Video Mode with Motorized Slow Zoom:** Dedicated `Photo | Video` switcher with `30 fps` `1:1` video recording, live Quartz date-stamp burn-in, and a camcorder-style **Servo Slow-Zoom Rocker (`W −` / `+ T`)** with selectable `0.5×`, `1×`, and `2×` cushioned inertia speeds.
 
 ---
 
 ## 4. Deep Photo Customization Controls
 
-Accessible via the **Deep FX Lab** Liquid Glass bottom sheet (which overlays only the lower deck so the upper viewfinder remains 100% visible for live previewing), every parameter is individually toggleable, fine-tunable, double-tap resettable, and saveable into custom camera presets.
+Accessible via the **Digicam & AI Studio** Material You tonal bottom sheet (which overlays only the lower deck so the `1:1` viewfinder remains visible for live previewing), every parameter is individually toggleable, fine-tunable, resettable, and saveable into custom camera presets.
 
 ### 4.1 Flash Power, Harshness & Red-Eye Engine
 | Control | Type & Range | Hardware / Visual Effect |
