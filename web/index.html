@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2000sCam — CyberGlass Pro Digicam</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hidden SVG Optical Filter for Apple Liquid Glass Refraction -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="liquid-glass-lens" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015 0.02" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Main Camera App Shell -->
+  <div id="app" class="app-shell">
+
+    <!-- 2000s Brushed Metal Sliding Lens Cover Overlay -->
+    <div id="lens-cover" class="lens-cover closed" role="button" tabindex="0" aria-label="Slide brushed metal cover to power on camera">
+      <div class="cover-metal-plate">
+        <div class="cover-screw tl"></div>
+        <div class="cover-screw tr"></div>
+        <div class="cover-screw bl"></div>
+        <div class="cover-screw br"></div>
+
+        <div class="cover-top-badges">
+          <span class="engraved-tag">DIGITAL STILL CAMERA</span>
+          <span class="ccd-pill">SUPER HAD CCD</span>
+        </div>
+
+        <div class="cover-center-medallion">
+          <div class="chrome-ring">
+            <div class="medallion-inner">
+              <div class="brand-title">2000s<span>CAM</span></div>
+              <div class="brand-sub">CYBER•GLASS PRO OPTICS</div>
+              <div class="lens-spec">CARL ZEISS / VARIO-ELPH • f=7.9mm 1:2.8</div>
+            </div>
+          </div>
+          <div class="grip-ridges" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="cover-bottom-specs">
+          <div class="mp-badge">
+            <strong>4.0</strong>
+            <small>MEGA PIXELS</small>
+          </div>
+          <div class="slide-cta" id="slide-open-btn">
+            <span class="slide-arrows">««</span>
+            <span>SLIDE COVER TO POWER ON</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Xenon Flash Strobe Screen Burst Overlay -->
+    <div id="xenon-flash-burst" class="xenon-burst" aria-hidden="true"></div>
+
+    <!-- Top Floating Liquid Glass Pro Telemetry Bar -->
+    <header class="top-hud">
+      <div class="hud-row">
+        <!-- Retro SD Card + AA Battery Pill -->
+        <button id="btn-osd-toggle" class="liquid-pill telemetry-pill" title="Toggle 2000s TFT LCD Overlay">
+          <span class="sd-icon">SD</span>
+          <span id="sd-counter" class="mono">048</span>
+          <span class="divider-dot">•</span>
+          <span class="aa-battery" title="2x AA NiMH Battery">
+            <span class="bat-bars"><i></i><i></i><i></i></span>
+          </span>
+        </button>
+
+        <!-- Flash Mode Quick Cycle -->
+        <button id="btn-flash-cycle" class="liquid-pill active-tint" title="Cycle Xenon Flash Mode">
+          <span class="icon-bolt">⚡</span>
+          <span id="flash-label" class="mono">PARTY</span>
+        </button>
+
+        <!-- Focus Peaking Toggle -->
+        <button id="btn-peaking" class="liquid-pill" title="Toggle Focus Peaking">
+          <span class="mono">PEAK</span>
+        </button>
+
+        <!-- Highlight Clipping Zebra Toggle -->
+        <button id="btn-zebra" class="liquid-pill" title="Toggle 98% Highlight Zebras">
+          <span class="mono">ZEBRA</span>
+        </button>
+
+        <!-- Audio Sound FX Toggle -->
+        <button id="btn-sound" class="liquid-pill icon-only" title="Toggle Camera Mechanical Sounds">
+          <span id="sound-icon">🔊</span>
+        </button>
+
+        <!-- Close Sliding Lens Cover Button -->
+        <button id="btn-close-cover" class="liquid-pill icon-only" title="Close Sliding Lens Cover">
+          <span>🔒</span>
+        </button>
+      </div>
+
+      <!-- Second Floating Row: Source / Scene Switcher + Live RGB Histogram -->
+      <div class="hud-subrow">
+        <div class="source-group liquid-capsule">
+          <button id="btn-cam-source" class="capsule-seg active" title="Switch Live Camera / Simulated 2000s Scene">
+            <span id="source-label">📷 CAM / SCENE</span>
+          </button>
+          <button id="btn-flip-cam" class="capsule-seg" title="Flip Rear/Front Camera or Next Demo Scene">
+            <span>🔄</span>
+          </button>
+        </div>
+
+        <!-- Active Preset Quick Badge -->
+        <button id="btn-preset-pill" class="liquid-pill preset-badge" title="Open Camera Presets">
+          <span class="m3-dot"></span>
+          <span id="active-preset-name">Cyber-Shot '03</span>
+        </button>
+
+        <!-- Live RGB + Luma Histogram -->
+        <div id="histogram-card" class="liquid-pill histogram-widget" title="Tap to cycle RGB / Luma Histogram">
+          <canvas id="histogram-canvas" width="96" height="34"></canvas>
+          <div class="hist-meta mono">
+            <span id="hist-mode-label">RGB</span>
+            <span id="clip-warn" class="clip-ok">0%</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center Clean Unobstructed 4:3 CCD Viewfinder Area -->
+    <main class="viewfinder-stage" id="viewfinder-stage">
+      <div class="viewfinder-frame" id="viewfinder-frame">
+        <!-- Hidden Raw Camera Video Feed -->
+        <video id="camera-video" playsinline autoplay muted class="hidden-media"></video>
+
+        <!-- Live WebGL / Canvas2D 2000s ISP Viewfinder -->
+        <canvas id="viewfinder-canvas" width="960" height="720"></canvas>
+
+        <!-- Optional 2000s TFT LCD Subpixel Scanline Overlay -->
+        <div id="tft-lcd-grid" class="tft-lcd-grid"></div>
+
+        <!-- Pro Rule-of-Thirds & 9-Zone Digicam AF Overlay -->
+        <div id="vf-guides" class="vf-guides">
+          <div class="thirds-line v1"></div>
+          <div class="thirds-line v2"></div>
+          <div class="thirds-line h1"></div>
+          <div class="thirds-line h2"></div>
+        </div>
+
+        <!-- Tap-to-Focus 2000s Digicam AF Reticle -->
+        <div id="af-reticle" class="af-reticle" style="left: 50%; top: 50%;">
+          <span class="af-corner tl"></span>
+          <span class="af-corner tr"></span>
+          <span class="af-corner bl"></span>
+          <span class="af-corner br"></span>
+          <span class="af-center-cross"></span>
+          <span id="af-status-tag" class="af-tag mono">AF</span>
+        </div>
+
+        <!-- Authentic 2000s Digicam OSD Overlay (Toggleable via SD/OSD button) -->
+        <div id="retro-osd" class="retro-osd">
+          <div class="osd-top-left mono">
+            <span class="osd-rec-mode" id="osd-mode-badge">P</span>
+            <span id="osd-sensor-badge">4.0M FINE</span>
+            <span id="osd-macro-icon">🌷</span>
+          </div>
+          <div class="osd-top-right mono">
+            <span id="osd-iso-readout">ISO400</span>
+            <span id="osd-shutter-readout">1/30</span>
+            <span id="osd-fstop-readout">F2.8</span>
+          </div>
+          <div class="osd-bottom-left mono">
+            <span class="af-led" id="af-led"></span>
+            <span id="osd-scene-tag">LIVE VIEW</span>
+          </div>
+          <!-- Live Quartz Date Stamp Preview -->
+          <div id="vf-date-preview" class="vf-date-stamp pos-br style-led color-amber">'04 12 01</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Pro Camera Exposure / ISO / Shutter / WB / Mode Micro-Dial Deck -->
+    <section class="pro-dials-deck">
+      <!-- Expandable Precision Tick Scrubber (Liquid Glass Morphing Capsule) -->
+      <div id="dial-scrubber-panel" class="dial-scrubber liquid-sheet hidden">
+        <div class="scrubber-header">
+          <span id="scrubber-title" class="mono">EXPOSURE COMPENSATION</span>
+          <span id="scrubber-value" class="mono accent-text">+0.0 EV</span>
+        </div>
+        <div id="scrubber-options" class="scrubber-options" role="listbox"></div>
+      </div>
+
+      <!-- Primary Pro Parameter Pills -->
+      <div class="pro-pills-bar liquid-capsule">
+        <button class="pro-param-btn" data-dial="mode">
+          <small>MODE</small>
+          <strong id="val-mode" class="mono">P</strong>
+        </button>
+        <button class="pro-param-btn" data-dial="ev">
+          <small>EV</small>
+          <strong id="val-ev" class="mono">+0.0</strong>
+        </button>
+        <button class="pro-param-btn" data-dial="iso">
+          <small>ISO</small>
+          <strong id="val-iso" class="mono">400</strong>
+        </button>
+        <button class="pro-param-btn" data-dial="shutter">
+          <small>SEC</small>
+          <strong id="val-shutter" class="mono">1/30</strong>
+        </button>
+        <button class="pro-param-btn" data-dial="wb">
+          <small>WB</small>
+          <strong id="val-wb" class="mono">AWB</strong>
+        </button>
+      </div>
+
+      <!-- W <-> T Compact Zoom Rocker + Material You Dynamic Accent Indicator -->
+      <div class="zoom-rocker-row">
+        <div class="zoom-pills liquid-capsule">
+          <button class="zoom-btn active" data-zoom="1">1x <small>28mm</small></button>
+          <button class="zoom-btn" data-zoom="1.5">1.5x <small>42mm</small></button>
+          <button class="zoom-btn" data-zoom="2">2x <small>56mm</small></button>
+          <button class="zoom-btn" data-zoom="3">3x <small>85mm</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Ergonomic Shutter & Deep Customization Controls Deck -->
+    <footer class="shutter-deck">
+      <!-- SD Card Photo Gallery Thumbnail Button -->
+      <button id="btn-open-gallery" class="liquid-circle gallery-thumb-btn" title="Open SD Card Photo Gallery">
+        <img id="last-photo-thumb" alt="" class="hidden" />
+        <span id="gallery-empty-icon" class="gallery-placeholder">🖼️</span>
+        <span id="gallery-count-badge" class="count-badge mono">0</span>
+      </button>
+
+      <!-- Two-Stage Chrome & Liquid Glass Physical Shutter Release -->
+      <div class="shutter-assembly">
+        <button id="btn-shutter" class="shutter-btn" aria-label="Take 2000s Photo">
+          <span class="shutter-chrome-ring">
+            <span class="shutter-inner-cap"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Deep Photo Customization Lab Drawer Trigger -->
+      <button id="btn-open-fx" class="liquid-circle fx-drawer-btn" title="Deep 2000s Photo Customization Controls">
+        <span class="fx-icon">🎛️</span>
+        <small class="fx-sub mono">FX LAB</small>
+      </button>
+    </footer>
+
+    <!-- Deep Photo Customization Drawer (Liquid Glass + Material You Sheet) -->
+    <aside id="fx-drawer" class="fx-drawer liquid-modal hidden" aria-label="Deep Photo Customization Controls">
+      <div class="drawer-handle-bar" id="fx-drawer-drag">
+        <span class="drawer-pill-grabber"></span>
+      </div>
+      <div class="drawer-top-bar">
+        <div>
+          <h2>Deep Digicam Studio</h2>
+          <p class="sub-caption">Real-time CCD/CMOS optics, Xenon flash &amp; M3 Liquid Glass</p>
+        </div>
+        <div class="drawer-actions">
+          <button id="btn-reset-fx" class="liquid-pill small-btn" title="Reset current controls to Cyber-Shot default">Reset</button>
+          <button id="btn-close-fx" class="liquid-pill small-btn active-tint">Done</button>
+        </div>
+      </div>
+
+      <!-- Category Tabs (Material You Expressive Squircle Chips) -->
+      <nav class="fx-tabs" role="tablist">
+        <button class="fx-tab active" data-tab="presets">Presets</button>
+        <button class="fx-tab" data-tab="flash">⚡ Flash</button>
+        <button class="fx-tab" data-tab="sensor">🎞️ Sensor</button>
+        <button class="fx-tab" data-tab="color">🎨 Color</button>
+        <button class="fx-tab" data-tab="optics">🔍 Optics</button>
+        <button class="fx-tab" data-tab="motion">💨 Motion</button>
+        <button class="fx-tab" data-tab="stamp">📅 Stamp</button>
+      </nav>
+
+      <!-- Scrollable Control Panels -->
+      <div class="fx-panels">
+
+        <!-- TAB 1: PRESETS -->
+        <div class="fx-panel active" id="panel-presets">
+          <div class="preset-grid" id="factory-preset-grid"></div>
+          <div class="custom-preset-box">
+            <label class="control-label">Save Custom Camera Preset</label>
+            <div class="save-preset-row">
+              <input type="text" id="input-preset-name" placeholder="e.g. Baghdad Night '04" maxlength="26" />
+              <button id="btn-save-preset" class="liquid-pill active-tint">Save</button>
+            </div>
+            <div id="user-preset-list" class="user-preset-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: XENON FLASH & RED-EYE -->
+        <div class="fx-panel" id="panel-flash">
+          <div class="chip-group-block">
+            <label class="control-label">Xenon Strobe Mode</label>
+            <div class="chip-row" id="chips-flash-mode">
+              <button class="m3-chip" data-val="off">Off</button>
+              <button class="m3-chip" data-val="fill">Fill</button>
+              <button class="m3-chip active" data-val="party">Party Xenon</button>
+              <button class="m3-chip" data-val="slow">Slow-Sync</button>
+            </div>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head"><span>Flash Power (6200K Burst)</span><output id="out-flashPower" class="mono">75%</output></div>
+            <input type="range" id="ctrl-flashPower" min="0" max="100" value="75" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>Dark Moody Background Falloff (1/d²)</span><output id="out-flashFalloff" class="mono">65%</output></div>
+            <input type="range" id="ctrl-flashFalloff" min="0" max="100" value="65" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>Specular Highlight Blowout / Harshness</span><output id="out-flashHarshness" class="mono">55%</output></div>
+            <input type="range" id="ctrl-flashHarshness" min="0" max="100" value="55" />
+          </div>
+          <div class="toggle-row">
+            <div>
+              <strong>2000s On-Axis Red-Eye Effect</strong>
+              <small>Simulates retinal Xenon retro-reflection in portraits</small>
+            </div>
+            <input type="checkbox" id="ctrl-redEye" class="m3-switch" />
+          </div>
+        </div>
+
+        <!-- TAB 3: SENSOR SIZE & GRAIN -->
+        <div class="fx-panel" id="panel-sensor">
+          <div class="chip-group-block">
+            <label class="control-label">Vintage Sensor Architecture</label>
+            <div class="chip-row" id="chips-sensor-type">
+              <button class="m3-chip" data-val="vga">0.3MP VGA CMOS ('02)</button>
+              <button class="m3-chip" data-val="ccd2">1/2.7" 2.1MP CCD</button>
+              <button class="m3-chip active" data-val="ccd4">1/2.5" 4.0MP CCD</button>
+              <button class="m3-chip" data-val="ccd7">1/1.8" 7.1MP Pro CCD</button>
+            </div>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head"><span>Shadow Luminance Grain</span><output id="out-lumaGrain" class="mono">35%</output></div>
+            <input type="range" id="ctrl-lumaGrain" min="0" max="100" value="35" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>Early Digital Chroma Blotch Noise</span><output id="out-chromaNoise" class="mono">30%</output></div>
+            <input type="range" id="ctrl-chromaNoise" min="0" max="100" value="30" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>CCD Vertical Highlight Smear</span><output id="out-ccdSmear" class="mono">20%</output></div>
+            <input type="range" id="ctrl-ccdSmear" min="0" max="100" value="20" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>JPEG Compression Quality (DCT Crunch)</span><output id="out-jpegQuality" class="mono">78%</output></div>
+            <input type="range" id="ctrl-jpegQuality" min="25" max="96" value="78" />
+          </div>
+        </div>
+
+        <!-- TAB 4: COLOR PROFILES & MATERIAL YOU -->
+        <div class="fx-panel" id="panel-color">
+          <div class="chip-group-block">
+            <label class="control-label">2000s Digicam Color Profile</label>
+            <div class="chip-row" id="chips-color-profile">
+              <button class="m3-chip active" data-val="vivid">Vivid Early Digital</button>
+              <button class="m3-chip" data-val="cyan">Cool Cyan Shadows</button>
+              <button class="m3-chip" data-val="tungsten">Warm Tungsten</button>
+              <button class="m3-chip" data-val="lofi">Lo-Fi Y2K</button>
+              <button class="m3-chip" data-val="sepia">2000s Sepia</button>
+              <button class="m3-chip" data-val="bw">Digicam B&amp;W</button>
+            </div>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head"><span>Color Profile Intensity</span><output id="out-profileStrength" class="mono">80%</output></div>
+            <input type="range" id="ctrl-profileStrength" min="0" max="100" value="80" />
+          </div>
+
+          <div class="chip-group-block">
+            <label class="control-label">Material You UI Dynamic Palette</label>
+            <div class="chip-row" id="chips-m3-seed">
+              <button class="m3-chip active" data-val="auto">Auto Viewfinder</button>
+              <button class="m3-chip" data-val="205">Cyber Silver-Blue</button>
+              <button class="m3-chip" data-val="32">Amber Quartz</button>
+              <button class="m3-chip" data-val="155">Matrix Mint</button>
+              <button class="m3-chip" data-val="325">Y2K Berry</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: OPTICS, LENS SOFTNESS & CA -->
+        <div class="fx-panel" id="panel-optics">
+          <div class="slider-control">
+            <div class="slider-head"><span>Lens Softness &amp; 3×3 Ringing</span><output id="out-lensSoftness" class="mono">25%</output></div>
+            <input type="range" id="ctrl-lensSoftness" min="0" max="100" value="25" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>Corner Astigmatic Smear</span><output id="out-cornerSmear" class="mono">35%</output></div>
+            <input type="range" id="ctrl-cornerSmear" min="0" max="100" value="35" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>Lateral Chromatic Aberration (R/B)</span><output id="out-chromaticAberration" class="mono">40%</output></div>
+            <input type="range" id="ctrl-chromaticAberration" min="0" max="100" value="40" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>Purple Fringing &amp; Highlight Haloing</span><output id="out-haloBloom" class="mono">35%</output></div>
+            <input type="range" id="ctrl-haloBloom" min="0" max="100" value="35" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>Compact Zoom Optical Vignette</span><output id="out-vignette" class="mono">30%</output></div>
+            <input type="range" id="ctrl-vignette" min="0" max="100" value="30" />
+          </div>
+        </div>
+
+        <!-- TAB 6: SHUTTER LAG & MOTION BLUR -->
+        <div class="fx-panel" id="panel-motion">
+          <div class="slider-control">
+            <div class="slider-head"><span>2000s Contrast-AF Hunt &amp; Shutter Lag</span><output id="out-shutterLag" class="mono">180ms</output></div>
+            <input type="range" id="ctrl-shutterLag" min="0" max="450" step="10" value="180" />
+          </div>
+          <div class="slider-control">
+            <div class="slider-head"><span>Slow-Sync Motion Blur / Light Trail</span><output id="out-motionBlur" class="mono">20%</output></div>
+            <input type="range" id="ctrl-motionBlur" min="0" max="92" value="20" />
+          </div>
+        </div>
+
+        <!-- TAB 7: QUARTZ DATE / TIME STAMP -->
+        <div class="fx-panel" id="panel-stamp">
+          <div class="toggle-row">
+            <div>
+              <strong>Burn-In Quartz Date Stamp</strong>
+              <small>Baked into image buffer prior to JPEG DCT compression</small>
+            </div>
+            <input type="checkbox" id="ctrl-stampEnabled" class="m3-switch" checked />
+          </div>
+
+          <div class="chip-group-block">
+            <label class="control-label">Typography &amp; Era</label>
+            <div class="chip-row" id="chips-stamp-font">
+              <button class="m3-chip active" data-val="led">7-Segment Quartz LED</button>
+              <button class="m3-chip" data-val="dot">5×7 OSD Dot-Matrix</button>
+            </div>
+          </div>
+
+          <div class="chip-group-block">
+            <label class="control-label">Date Format</label>
+            <div class="chip-row" id="chips-stamp-format">
+              <button class="m3-chip active" data-val="classic">'04 12 01</button>
+              <button class="m3-chip" data-val="dots">2004.12.01</button>
+              <button class="m3-chip" data-val="datetime">12/01/04 23:48</button>
+              <button class="m3-chip" data-val="live">Today (Live)</button>
+            </div>
+          </div>
+
+          <div class="chip-group-block">
+            <label class="control-label">LED Color Cast</label>
+            <div class="chip-row" id="chips-stamp-color">
+              <button class="m3-chip active" data-val="amber">Amber Orange</button>
+              <button class="m3-chip" data-val="yellow">2002 Yellow</button>
+              <button class="m3-chip" data-val="red">Ruby LED</button>
+              <button class="m3-chip" data-val="cream">Soft Cream</button>
+            </div>
+          </div>
+
+          <div class="chip-group-block">
+            <label class="control-label">Corner Placement</label>
+            <div class="chip-row" id="chips-stamp-pos">
+              <button class="m3-chip active" data-val="br">Bottom Right</button>
+              <button class="m3-chip" data-val="bl">Bottom Left</button>
+              <button class="m3-chip" data-val="tr">Top Right</button>
+              <button class="m3-chip" data-val="tl">Top Left</button>
+            </div>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head"><span>LED Halation / Glow</span><output id="out-stampGlow" class="mono">65%</output></div>
+            <input type="range" id="ctrl-stampGlow" min="0" max="100" value="65" />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong>2000s 115k-Dot TFT LCD Grid</strong>
+              <small>Show vintage RGB pixel scanline texture on viewfinder</small>
+            </div>
+            <input type="checkbox" id="ctrl-tftGrid" class="m3-switch" checked />
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- SD Card Photo Playback & Gallery Modal -->
+    <section id="gallery-modal" class="gallery-modal liquid-modal hidden" aria-label="SD Card Photo Playback">
+      <div class="gallery-header">
+        <div class="sd-header-badge mono">
+          <span class="sd-chip-tag">MEMORY STICK / SD</span>
+          <span id="gallery-file-title">NO PHOTOS YET</span>
+        </div>
+        <button id="btn-close-gallery" class="liquid-pill small-btn active-tint">Back to Cam</button>
+      </div>
+
+      <div id="gallery-empty-state" class="gallery-empty-state">
+        <div class="empty-digicam-icon">📷</div>
+        <h3>SD Card Empty</h3>
+        <p>Snap a photo to inspect 2000s CCD grain, Xenon flash falloff, and JPEG artifacts.</p>
+      </div>
+
+      <div id="gallery-viewer" class="gallery-viewer hidden">
+        <div class="gallery-image-wrap">
+          <img id="gallery-main-img" alt="Captured 2000s photo" />
+        </div>
+        <div id="gallery-exif-bar" class="gallery-exif mono"></div>
+        <div class="gallery-controls">
+          <button id="btn-prev-photo" class="liquid-pill">◀ Prev</button>
+          <button id="btn-save-device" class="liquid-pill active-tint">⬇ Save JPEG</button>
+          <button id="btn-delete-photo" class="liquid-pill danger-pill">🗑 Delete</button>
+          <button id="btn-next-photo" class="liquid-pill">Next ▶</button>
+        </div>
+        <div id="gallery-filmstrip" class="gallery-filmstrip"></div>
+      </div>
+    </section>
+
+    <!-- Floating Toast Notification -->
+    <div id="app-toast" class="app-toast mono hidden" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

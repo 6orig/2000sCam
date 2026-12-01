@@ -1,0 +1,13 @@
+# Scratch & local caches
+node_modules/
+__pycache__/
+*.pyc
+build/
+dist/
+*.keystore
+*.idsig
+.DS_Store
+
+# Explicitly track release APKs
+!2000sCam.apk
+!releases/*.apk
