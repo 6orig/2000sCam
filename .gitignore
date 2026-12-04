@@ -1,0 +1,10 @@
+# Build scratch & caches
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+dist/
+build/
+android/build/
+android/dist/
+Unselected files/

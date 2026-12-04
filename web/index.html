@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1416" />
+  <title>HLcam — 360° Horizon Lock Camera</title>
+  <link rel="icon" type="image/png" href="icons/hlcam-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="appRoot" class="m3-app">
+    <!-- Hidden raw WebRTC camera feed (rendered through WebGL2 360° Horizon Lock + Optical Shader) -->
+    <video id="rawCameraVideo" playsinline muted autoplay class="hidden-source"></video>
+
+    <!-- ==================== DESTINATION 1 & 2: CAMERA WORKSPACE (PHOTO & VIDEO) ==================== -->
+    <main id="cameraWorkspace" class="workspace active">
+      <!-- Top Material You App Bar -->
+      <header class="m3-top-bar">
+        <div class="brand-cluster">
+          <div class="brand-logo-dot" id="lockStatusDot"></div>
+          <div>
+            <div class="brand-title">HLcam</div>
+            <div class="lens-hw-badge" id="activeLensBadge">MAIN WIDE 24mm</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btnToggleSim" class="m3-icon-btn tonal" title="360° Gimbal Test & IMU Rig" aria-label="360 Gimbal Test Rig">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93V18h-2v1.93C7.06 19.48 4.52 16.94 4.07 13H6v-2H4.07C4.52 7.06 7.06 4.52 11 4.07V6h2V4.07c3.94.45 6.48 2.99 6.93 6.93H18v2h1.93c-.45 3.94-2.99 6.48-6.93 6.93zM12 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          </button>
+          <button id="btnOpenAiStudio" class="m3-chip-btn primary-tonal" title="Open Real AI Photo Enhancer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>
+            <span>AI Enhance</span>
+          </button>
+          <button id="btnOpenSettings" class="m3-icon-btn tonal" title="Material You Theme & Calibration" aria-label="Settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- S26 Ultra 360° Horizon-Locked Viewfinder Stage -->
+      <section class="viewfinder-shell" id="viewfinderShell">
+        <div class="viewfinder-frame" id="viewfinderFrame">
+          <canvas id="viewfinderCanvas" width="1080" height="1440"></canvas>
+          <div id="shutterFlash" class="shutter-flash"></div>
+
+          <!-- Top Viewfinder Telemetry Pills -->
+          <div class="vf-hud-top">
+            <div class="horizon-scanner-pill" id="horizonScannerPill">
+              <span class="pulse-indicator"></span>
+              <span id="horizonScannerText">360° AUTO • SLOW · 0°/s</span>
+            </div>
+
+            <div class="rec-timer-pill hidden" id="recTimerPill">
+              <span class="rec-dot"></span>
+              <span id="recTimerText">00:00</span>
+            </div>
+          </div>
+
+          <!-- S26 Ultra Precision Artificial Horizon Reticle Overlay -->
+          <div class="horizon-reticle" id="horizonReticle" aria-hidden="true">
+            <div class="reticle-wing left"></div>
+            <div class="reticle-center-ring">
+              <div class="reticle-phone-needle" id="reticlePhoneNeedle"></div>
+              <div class="reticle-center-dot"></div>
+            </div>
+            <div class="reticle-wing right"></div>
+          </div>
+
+          <!-- Bottom-Inside Viewfinder Live Roll & Preset Telemetry -->
+          <div class="vf-hud-bottom">
+            <div class="vf-stat-chip" id="rollReadoutChip">Phone 0.0° → Locked 0.0°</div>
+            <div class="vf-stat-chip preset-chip" id="activePresetBadge">Standard</div>
+          </div>
+
+          <!-- Collapsible 360° Gimbal Test Simulator Overlay (for verifying Slow/Normal/Fast spins anywhere!) -->
+          <div id="simRigPanel" class="sim-rig-panel hidden">
+            <div class="sim-rig-header">
+              <span>360° Horizon Lock Test Gimbal</span>
+              <button id="btnDisableSim" class="m3-text-btn small">Use Live IMU</button>
+            </div>
+            <div class="sim-sweep-row">
+              <button class="sim-chip" data-sweep="slow">Slow (±20°)</button>
+              <button class="sim-chip" data-sweep="normal">Normal 360°</button>
+              <button class="sim-chip" data-sweep="fast">Fast Whip 360°</button>
+              <button class="sim-chip" data-sweep="zero">Reset 0°</button>
+            </div>
+            <div class="sim-slider-row">
+              <span class="sim-lbl">-360°</span>
+              <input type="range" id="simRollSlider" min="-360" max="360" step="0.5" value="0" class="m3-range" />
+              <span class="sim-lbl" id="simAngleVal">0°</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls Deck -->
+      <section class="camera-controls-deck">
+        <!-- 1. 360° Horizon Lock Mode Segmented Selector (AUTO | FAST | SMOOTH | OFF) -->
+        <div class="hl-mode-bar" role="radiogroup" aria-label="360 Horizon Lock Mode">
+          <span class="hl-bar-label">360° Lock</span>
+          <div class="m3-segmented-group" id="hlModeGroup">
+            <button class="seg-btn active" data-hlmode="auto">Auto</button>
+            <button class="seg-btn" data-hlmode="fast">Fast</button>
+            <button class="seg-btn" data-hlmode="smooth">Smooth</button>
+            <button class="seg-btn" data-hlmode="off">Off</button>
+          </div>
+        </div>
+
+        <!-- 2A. PHOTO MODE: Wetzlar (Leica-inspired) & Nordic (Hasselblad-inspired) Color Science Presets -->
+        <div id="photoPresetsStrip" class="presets-carousel" aria-label="Optical Color Presets">
+          <!-- Populated dynamically from HLColorScience.getPresets() -->
+        </div>
+
+        <!-- 2B. VIDEO MODE: Servo Zoom Speed & Zoom Smoothness Controls -->
+        <div id="videoServoPanel" class="video-servo-card hidden">
+          <div class="servo-row">
+            <div class="servo-col">
+              <div class="servo-label-row">
+                <span>Zoom Speed</span>
+                <strong id="lblVideoZoomSpeed">1.4x/s</strong>
+              </div>
+              <input type="range" id="sliderVideoZoomSpeed" min="0.25" max="5.0" step="0.05" value="1.4" class="m3-range compact" />
+            </div>
+            <div class="servo-col">
+              <div class="servo-label-row">
+                <span>Smoothness</span>
+                <strong id="lblVideoZoomSmooth">72%</strong>
+              </div>
+              <input type="range" id="sliderVideoZoomSmooth" min="0" max="100" step="1" value="72" class="m3-range compact" />
+            </div>
+            <div class="servo-rocker">
+              <button id="btnServoWide" class="rocker-btn" title="Hold for Smooth Wide Zoom">W−</button>
+              <button id="btnServoTele" class="rocker-btn" title="Hold for Smooth Tele Zoom">+T</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 0.6x Ultrawide -> 1x Wide -> >5.0x Telephoto Zoom Stops + M3 Continuous Slider -->
+        <div class="zoom-control-block">
+          <div class="zoom-stops-row" id="zoomStopsRow">
+            <button class="zoom-pill" data-zoom="0.6">0.6x <small>UW</small></button>
+            <button class="zoom-pill active" data-zoom="1.0">1x</button>
+            <button class="zoom-pill" data-zoom="2.0">2x</button>
+            <button class="zoom-pill" data-zoom="5.05">5x <small>TELE</small></button>
+            <button class="zoom-pill" data-zoom="10.0">10x</button>
+          </div>
+
+          <div class="m3-zoom-slider-wrap">
+            <span class="zoom-bound-lbl">0.6x</span>
+            <div class="m3-slider-track-container">
+              <div class="m3-slider-fill" id="zoomSliderFill"></div>
+              <!-- Optical threshold tick marks on track (0.6x, 1x, 2x, 5x, 10x) -->
+              <span class="zoom-tick" style="left: 0%"></span>
+              <span class="zoom-tick" style="left: 18.1%"></span>
+              <span class="zoom-tick" style="left: 42.8%"></span>
+              <span class="zoom-tick tele-threshold" style="left: 75.4%" title="5.0x Telephoto Lens Switch"></span>
+              <span class="zoom-tick" style="left: 100%"></span>
+              <input type="range" id="zoomSlider" min="0" max="1000" step="1" value="181" aria-label="Zoom 0.6x to 10x" />
+            </div>
+            <span class="zoom-live-readout" id="zoomLiveReadout">1.0x</span>
+          </div>
+        </div>
+
+        <!-- 4. Shutter & Gallery Row -->
+        <div class="shutter-row">
+          <button id="btnGalleryThumb" class="gallery-thumb-btn" title="Captured Media & Real AI Enhancer">
+            <img id="galleryThumbImg" alt="Latest capture" class="hidden" />
+            <div id="galleryEmptyIcon" class="gallery-empty-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+            </div>
+            <span class="thumb-ai-badge">AI</span>
+          </button>
+
+          <button id="btnShutter" class="m3-shutter-btn" aria-label="Capture">
+            <span class="shutter-inner" id="shutterInner"></span>
+          </button>
+
+          <button id="btnFlipCam" class="m3-round-tonal-btn" title="Switch Rear / Front Camera" aria-label="Switch Camera">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 4h-3.17L15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11.5V13H9v2.5L5.5 12 9 8.5V11h6V8.5l3.5 3.5-3.5 3.5z"/></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== DESTINATION 3: FREE KEYLESS AI CHATBOT (AFTER PHOTO & VIDEO!) ==================== -->
+    <section id="chatWorkspace" class="workspace">
+      <header class="m3-top-bar chat-header">
+        <div class="brand-cluster">
+          <div class="ai-spark-avatar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">HLcam AI Chat</div>
+            <div class="lens-hw-badge">Free Keyless Multimodal LLM</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <select id="chatModelSelect" class="m3-select-pill" aria-label="AI Model">
+            <option value="openai">GPT Vision</option>
+            <option value="mistral">Mistral</option>
+            <option value="llama">Llama</option>
+          </select>
+          <button id="btnClearChat" class="m3-icon-btn tonal" title="Clear conversation" aria-label="Clear Chat">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="chatMessages" class="chat-messages">
+        <div class="chat-welcome-card">
+          <div class="welcome-badge">REAL KEYLESS AI • VISION + CHAT</div>
+          <h2>Talk with HLcam AI</h2>
+          <p>Ask anything — photography tips, scene critiques on your captured HLcam photos, horizon-lock techniques, or everyday questions in any language.</p>
+          <div class="quick-prompts">
+            <button class="prompt-suggestion" data-prompt="How do I shoot cinematic dolly-zoom shots using HLcam's Video Zoom Speed & Smoothness?">🎬 Video Zoom tips</button>
+            <button class="prompt-suggestion" data-prompt="When should I use Wetzlar M-Authentic vs Nordic HNCS Natural preset in Photo mode?">🎞️ Wetzlar vs Nordic presets</button>
+            <button class="prompt-suggestion" data-prompt="Attach my latest captured photo and critique the lighting and composition!" data-attach-latest="1">🖼️ Critique my last photo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional attached photo preview bar -->
+      <div id="chatAttachmentBar" class="chat-attachment-bar hidden">
+        <img id="chatAttachmentThumb" alt="Attached photo" />
+        <span id="chatAttachmentLabel">Photo attached for Vision AI</span>
+        <button id="btnRemoveChatAttachment" class="m3-icon-btn small" aria-label="Remove attachment">✕</button>
+      </div>
+
+      <footer class="chat-composer">
+        <input type="file" id="chatFileInput" accept="image/*" class="hidden" />
+        <button id="btnAttachPhotoChat" class="m3-icon-btn tonal" title="Attach last capture or gallery image" aria-label="Attach photo">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        </button>
+        <input type="text" id="chatInput" dir="auto" placeholder="Message HLcam AI…" autocomplete="off" />
+        <button id="btnSendChat" class="m3-fab-send" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== GOOGLE MATERIAL YOU 3-DESTINATION BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="m3-nav-bar" aria-label="Primary Modes">
+      <button class="m3-nav-item active" data-tab="photo">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 15.2c1.77 0 3.2-1.43 3.2-3.2S13.77 8.8 12 8.8 8.8 10.23 8.8 12s1.43 3.2 3.2 3.2zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+        </span>
+        <span class="nav-label">Photo</span>
+      </button>
+
+      <button class="m3-nav-item" data-tab="video">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+        </span>
+        <span class="nav-label">Video</span>
+      </button>
+
+      <button class="m3-nav-item" data-tab="chat">
+        <span class="nav-pill">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3.5 9.5L14 13l-1.5 2.5L11 13l-2.5-1.5L11 10l1.5-2.5L14 10l2.5 1.5z"/></svg>
+        </span>
+        <span class="nav-label">AI Chat</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAL SHEET 1: REAL AI PHOTO ENHANCER & GALLERY STUDIO ==================== -->
+    <div id="aiStudioModal" class="m3-modal hidden" role="dialog" aria-modal="true" aria-label="Real AI Photo Enhancer">
+      <div class="m3-sheet full-sheet">
+        <div class="sheet-top-bar">
+          <div>
+            <h3>Real AI Photo Studio</h3>
+            <p id="studioSubLabel">DIV2K RDN-ESRGAN WebGL Neural Net + Keyless Vision AI</p>
+          </div>
+          <div class="top-actions">
+            <input type="file" id="studioImportInput" accept="image/*" class="hidden" />
+            <button id="btnStudioImport" class="m3-chip-btn tonal">Import Photo</button>
+            <button id="btnCloseStudio" class="m3-icon-btn tonal" aria-label="Close Studio">✕</button>
+          </div>
+        </div>
+
+        <!-- Interactive Before / After Comparison Stage -->
+        <div class="compare-stage" id="compareStage">
+          <div id="studioEmptyPlaceholder" class="studio-empty">
+            <p>Capture a Horizon-Locked photo first, shoot a test frame, or tap <strong>Import Photo</strong> to run genuine DIV2K RDN-ESRGAN Neural Super-Resolution &amp; Vision AI Mastering.</p>
+            <button id="btnShootSampleNow" class="m3-filled-btn">Capture Current Viewfinder Frame</button>
+          </div>
+
+          <div id="compareViewport" class="compare-viewport hidden">
+            <img id="imgCompareAfter" alt="AI Enhanced" class="compare-img after-img" />
+            <div id="compareBeforeClip" class="compare-before-clip">
+              <img id="imgCompareBefore" alt="Original" class="compare-img before-img" />
+            </div>
+            <div id="compareDivider" class="compare-divider">
+              <div class="compare-handle">⇄</div>
+            </div>
+            <span class="compare-tag left">ORIGINAL</span>
+            <span class="compare-tag right" id="tagEnhancedRight">AI NEURAL 2×</span>
+          </div>
+
+          <video id="studioVideoPlayer" controls playsinline class="studio-video-player hidden"></video>
+        </div>
+
+        <!-- Neural Progress & Vision AI Diagnosis Card -->
+        <div id="aiProgressBox" class="ai-progress-box hidden">
+          <div class="progress-head">
+            <span id="aiProgressText">Running WebGL GPU Neural Inference…</span>
+            <strong id="aiProgressPct">0%</strong>
+          </div>
+          <div class="m3-linear-progress">
+            <div id="aiProgressBar" class="m3-linear-progress-bar"></div>
+          </div>
+        </div>
+
+        <div id="aiDiagnosisCard" class="ai-diagnosis-card hidden">
+          <div class="diag-title">✨ AI Vision &amp; Neural ISP Report</div>
+          <p id="aiDiagnosisText"></p>
+        </div>
+
+        <!-- Studio Controls -->
+        <div class="studio-controls" id="studioPhotoControls">
+          <div class="tier-selector-row">
+            <span>Neural Model:</span>
+            <div class="m3-segmented-group" id="aiTierGroup">
+              <button class="seg-btn active" data-tier="fast">Fast RDN (Real-Time)</button>
+              <button class="seg-btn" data-tier="pro">Pro RDN-64 (10-Block)</button>
+            </div>
+          </div>
+
+          <div class="studio-btn-row">
+            <button id="btnRunRealAi" class="m3-filled-btn primary-glow">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z"/></svg>
+              <span>Enhance with Real AI</span>
+            </button>
+            <button id="btnSaveMedia" class="m3-tonal-btn">Save to Gallery</button>
+            <button id="btnSendStudioToChat" class="m3-tonal-btn">Ask AI Chat</button>
+          </div>
+        </div>
+
+        <!-- Recent Captures Filmstrip -->
+        <div id="studioFilmstrip" class="studio-filmstrip"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL SHEET 2: MATERIAL YOU DYNAMIC COLOR & CALIBRATION ==================== -->
+    <div id="settingsModal" class="m3-modal hidden" role="dialog" aria-modal="true" aria-label="Material You Settings">
+      <div class="m3-sheet bottom-sheet">
+        <div class="sheet-drag-handle"></div>
+        <div class="sheet-top-bar">
+          <div>
+            <h3>Material You &amp; Sensor Calibration</h3>
+            <p id="deviceHardwareSummary">Android Dynamic Color (Monet) &amp; 6-DOF IMU</p>
+          </div>
+          <button id="btnCloseSettings" class="m3-icon-btn tonal" aria-label="Close">✕</button>
+        </div>
+
+        <div class="settings-section">
+          <label class="settings-lbl">Material You Dynamic Palette</label>
+          <div id="m3SeedSwatches" class="swatch-row"></div>
+        </div>
+
+        <div class="settings-section">
+          <label class="settings-lbl">Theme Appearance</label>
+          <div class="m3-segmented-group" id="themeModeGroup">
+            <button class="seg-btn active" data-tmode="dark">Dark</button>
+            <button class="seg-btn" data-tmode="light">Light</button>
+            <button class="seg-btn" data-tmode="auto">System Auto</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <label class="settings-lbl">Frame Aspect Ratio</label>
+          <div class="m3-segmented-group" id="aspectRatioGroup">
+            <button class="seg-btn active" data-aspect="3:4">3:4 Full</button>
+            <button class="seg-btn" data-aspect="9:16">9:16 Cinema</button>
+            <button class="seg-btn" data-aspect="1:1">1:1 Medium</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <label class="settings-lbl">Auto-Open AI Studio After Photo Capture</label>
+          <label class="m3-switch-row">
+            <span>Prompt Real AI Enhancement after shooting</span>
+            <input type="checkbox" id="chkAutoAiPrompt" />
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <label class="settings-lbl">Horizon Lock Zero-Point Calibration</label>
+          <div class="cal-row">
+            <button id="btnCalibrateLevel" class="m3-tonal-btn">Calibrate Current Pose as 0.0°</button>
+            <button id="btnResetCal" class="m3-text-btn">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M3 Snackbar Toast -->
+    <div id="m3Toast" class="m3-toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Bundled Real TensorFlow.js + Pre-Trained DIV2K RDN-ESRGAN Weights + HLcam Engines -->
+  <script src="ai/tf.min.js"></script>
+  <script src="ai/neural_weights.js"></script>
+  <script src="engine/material_you.js"></script>
+  <script src="engine/horizon_lock.js"></script>
+  <script src="engine/color_science.js"></script>
+  <script src="engine/camera_manager.js"></script>
+  <script src="ai/photo_enhancer.js"></script>
+  <script src="ai/chatbot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
