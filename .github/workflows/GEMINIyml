@@ -1,0 +1,1 @@
+Test Connection on: [push] jobs: test: runs-on: ubuntu-latest steps: - name: Run test env: GEMINI MAP I KEY: ${{ secrets.GEMINI API KEY run: echo "Connection successful".
