@@ -50,7 +50,17 @@ jobs:
 
       - name: Assemble debug and release
         run: |
-          gradle :app:assembleDebug :app:assembleRelease --no-daemon --stacktrace
+          set -o pipefail
+          gradle :app:assembleDebug :app:assembleRelease --no-daemon --stacktrace --console=plain 2>&1 | tee gradle-build.log
+
+      - name: Publish build log on failure
+        if: failure()
+        run: |
+          git config user.name "horizon-ci"
+          git config user.email "ci@horizonlock.local"
+          git add -f gradle-build.log || true
+          git commit -m "ci: gradle build log [skip ci]" || true
+          git push origin "HEAD:${{ github.ref_name }}" || true
 
       - name: Collect APKs
         run: |
