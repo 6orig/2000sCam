@@ -99,6 +99,43 @@
     }
   ];
 
+
+  const BASE = PRESETS[0].params;
+  const CATS = { natural: 'Core', m_authentic: 'Leica', m_vibrant: 'Leica', m_monochrom: 'Leica', h_natural: 'Hasselblad', h_xpan: 'Hasselblad' };
+  PRESETS.forEach(p => { p.cat = CATS[p.id] || 'Core'; p.fx = p.fx || {}; });
+  function mk(id, name, cat, badge, accent, subtitle, params, fx) {
+    PRESETS.push({ id, name, cat, badge, accent, subtitle, params: Object.assign({}, BASE, params), fx: fx || {} });
+  }
+  // ---- 2000s
+  mk('y2k_digicam', 'Y2K Digicam', '2000s', '2000s', '#7DD3FC', 'Early compact digicam: crunchy, flashy, a bit blown', { contrast: 1.22, saturation: 1.25, warmth: 0.01, clarity: 0.5, vignette: 0.12, grain: 0.02 }, { ca: 0.25, poster: 0.25, flash: 0.35, bloom: 0.15 });
+  mk('flash_compact', 'Flash Compact', '2000s', '2003', '#FDE047', 'Direct flash party shot', { exposure: 0.08, contrast: 1.3, saturation: 1.1, warmth: -0.01, vignette: 0.35, clarity: 0.3 }, { flash: 0.9, bloom: 0.2 });
+  mk('vhs_camcorder', 'VHS Camcorder', '2000s', 'VHS', '#F472B6', 'Tape scanlines, wobble and color bleed', { saturation: 0.85, contrast: 1.05, warmth: 0.02, grain: 0.05, clarity: 0.1 }, { vhs: 0.85, ca: 0.35, fade: 0.3, soft: 0.25 });
+  mk('disposable', 'Disposable', '2000s', '35mm', '#FB923C', 'Cheap film camera with light leaks', { saturation: 1.15, contrast: 1.2, warmth: 0.05, vignette: 0.45, grain: 0.05, shadowToe: 0.1 }, { leak: 0.7, fade: 0.2, flash: 0.3, soft: 0.15 });
+  mk('phone_2002', 'Phone 2002', '2000s', 'LO-FI', '#A3E635', 'Tiny sensor camera phone', { saturation: 0.9, contrast: 1.1, clarity: 0.0 }, { pixel: 0.65, poster: 0.55, soft: 0.3 });
+  mk('cyber_silver', 'Cyber Silver', '2000s', 'Y2K', '#CBD5E1', 'Cold chrome futurism', { saturation: 0.55, contrast: 1.2, warmth: -0.04 }, { bloom: 0.35, ca: 0.3, cross: 0.2 });
+  mk('frutiger_aero', 'Frutiger Aero', '2000s', 'AERO', '#22D3EE', 'Glossy bright aqua and fresh green', { saturation: 1.4, exposure: 0.06, warmth: -0.02, skyShift: 0.2, contrast: 1.05 }, { bloom: 0.45, soft: 0.2 });
+  // ---- Film
+  mk('gold_200', 'Gold 200', 'Film', 'FILM', '#FBBF24', 'Warm consumer negative film', { warmth: 0.07, saturation: 1.15, contrast: 1.1, vignette: 0.2, grain: 0.03 }, { fade: 0.18, halation: 0.25 });
+  mk('superia', 'Green Superia', 'Film', 'FILM', '#4ADE80', 'Punchy greens, cool shadows', { saturation: 1.2, warmth: -0.01, tint: -0.02, contrast: 1.12, grain: 0.035 }, { fade: 0.12, cross: 0.15 });
+  mk('cine_800t', 'Cine 800T Night', 'Film', 'CINE', '#38BDF8', 'Tungsten night film with red halation', { warmth: -0.03, splitShadowTeal: 0.2, contrast: 1.15, vignette: 0.3, grain: 0.04 }, { halation: 0.8, bloom: 0.3 });
+  mk('portra_soft', 'Portra Soft', 'Film', 'FILM', '#FDBA74', 'Gentle portrait film, creamy skin', { saturation: 0.95, warmth: 0.035, skinGold: 0.2, contrast: 0.98, highlightRolloff: 0.3 }, { fade: 0.1, soft: 0.1 });
+  mk('velvia_pop', 'Velvia Pop', 'Film', 'SLIDE', '#F43F5E', 'Saturated slide film', { saturation: 1.5, contrast: 1.2, skyShift: 0.1, redBoost: 0.2 }, {});
+  mk('cross_process', 'Cross Process', 'Film', 'XPRO', '#A78BFA', 'Wrong-chemistry color shift', { contrast: 1.15, saturation: 1.2 }, { cross: 1.0 });
+  mk('teal_orange', 'Teal & Orange', 'Film', 'CINEMA', '#FB7185', 'Blockbuster split tone', { splitShadowTeal: 0.35, warmth: 0.04, skinGold: 0.25, contrast: 1.12, saturation: 1.1 }, {});
+  // ---- B&W
+  mk('tri_x_bw', 'Tri-X Grain', 'B&W', 'B&W', '#E5E7EB', 'Gritty high-contrast black and white', { mono: 1, saturation: 0.0, contrast: 1.35, grain: 0.06, vignette: 0.3, clarity: 0.4, shadowToe: 0.2, highlightRolloff: 0.2 }, {});
+  mk('sepia_tone', 'Sepia', 'B&W', 'ANTIQUE', '#D6A36B', 'Old print brown tone', { mono: 1, saturation: 0.0, contrast: 1.1, grain: 0.03, vignette: 0.3 }, { sepia: 0.95 });
+  // ---- Leica-style
+  mk('leica_warm', 'Summilux Warm', 'Leica', 'LEICA-STYLE', '#F87171', 'Warm rangefinder rendering, deep toe', { warmth: 0.05, contrast: 1.15, shadowToe: 0.2, redBoost: 0.2, vignette: 0.25, grain: 0.02, clarity: 0.38 }, {});
+  mk('leica_glow', 'Noctilux Glow', 'Leica', 'LEICA-STYLE', '#FCA5A5', 'Wide-open dreamy glow and vignette', { exposure: 0.05, contrast: 1.1, vignette: 0.4, shadowToe: 0.15 }, { soft: 0.35, bloom: 0.35, halation: 0.3 });
+  mk('leica_chrome', 'M Chrome', 'Leica', 'LEICA-STYLE', '#EF4444', 'Rich chrome reds and deep blue skies', { saturation: 1.25, contrast: 1.22, redBoost: 0.3, skyShift: -0.12, vignette: 0.2 }, {});
+  mk('leica_sepia', 'Vintage Print', 'Leica', 'LEICA-STYLE', '#C08457', 'Warm toned monochrome print', { mono: 1, saturation: 0.0, contrast: 1.2, grain: 0.03, vignette: 0.3 }, { sepia: 0.9 });
+  // ---- Hasselblad-style
+  mk('hb_natural', 'Natural Colour', 'Hasselblad', 'HASSELBLAD-STYLE', '#FDBA74', 'Accurate color, smooth gradation', { saturation: 1.0, contrast: 1.04, skinGold: 0.18, skyShift: 0.1, highlightRolloff: 0.3 }, {});
+  mk('hb_portrait', 'Portrait Pastel', 'Hasselblad', 'HASSELBLAD-STYLE', '#FBCFE8', 'Soft pastel skin and open highlights', { exposure: 0.05, saturation: 0.92, warmth: 0.03, skinGold: 0.26, highlightRolloff: 0.4, contrast: 0.98 }, { soft: 0.15 });
+  mk('hb_landscape', 'Landscape Depth', 'Hasselblad', 'HASSELBLAD-STYLE', '#86EFAC', 'Deep skies, layered greens', { saturation: 1.18, contrast: 1.14, skyShift: 0.2, vignette: 0.15, clarity: 0.35 }, {});
+  mk('hb_500c', '500C Square Film', 'Hasselblad', 'HASSELBLAD-STYLE', '#FCD34D', 'Medium-format film feel', { warmth: 0.02, contrast: 1.1, grain: 0.025, vignette: 0.25, shadowToe: 0.12 }, { fade: 0.12 });
+
   const VERT_SRC = `
     attribute vec2 a_pos;
     void main() {
@@ -137,6 +174,12 @@
     uniform float u_mono;
     uniform float u_splitTeal;
     uniform float u_seed;
+    uniform float u_fxBloom, u_fxHalation, u_fxCA, u_fxFish, u_fxLeak, u_fxVHS, u_fxSoft, u_fxPixel;
+    uniform float u_fxFlash, u_fxPoster, u_fxFade, u_fxCross, u_fxSepia, u_fxDeblur, u_fxDenoise;
+    uniform vec2 u_motion;
+    uniform float u_time;
+    uniform float u_stampOn;
+    uniform sampler2D u_stampTex;
 
     float hash12(vec2 p) {
       vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -235,7 +278,54 @@
       vec2 fragTopLeft = vec2(gl_FragCoord.x, u_outSize.y - gl_FragCoord.y);
       vec2 uv = computeSourceUV(fragTopLeft);
 
-      vec3 col = texture2D(u_tex, uv).rgb;
+      if (u_fxFish > 0.001) { vec2 fc = uv - 0.5; uv = 0.5 + fc * (1.0 + u_fxFish * dot(fc, fc) * 3.2); }
+      if (u_fxVHS > 0.001) {
+        float band = step(0.985, hash12(vec2(floor(fragTopLeft.y / 4.0), floor(u_time * 9.0))));
+        uv.x += sin(fragTopLeft.y * 0.06 + u_time * 7.0) * 0.0012 * u_fxVHS + band * 0.025 * u_fxVHS;
+      }
+      if (u_fxPixel > 0.001) { vec2 pg = u_outSize / mix(1.0, 6.0, u_fxPixel); uv = (floor(uv * pg) + 0.5) / pg; }
+      uv = clamp(uv, vec2(0.001), vec2(0.999));
+
+      vec2 caOff = (uv - 0.5) * 0.014 * u_fxCA + vec2(0.0018 * u_fxVHS, 0.0);
+      vec3 col = vec3(texture2D(u_tex, uv + caOff).r, texture2D(u_tex, uv).g, texture2D(u_tex, uv - caOff).b);
+
+      // AI enhance: edge-preserving denoise, then motion-aware deblur
+      if (u_fxDenoise > 0.01) {
+        vec3 acc = col; float wsum = 1.0;
+        vec2 o1 = u_texelStep * 1.5;
+        vec3 s0 = texture2D(u_tex, uv + vec2( o1.x,  o1.y)).rgb; vec3 d0 = s0 - col; float w0 = exp(-dot(d0, d0) * 90.0); acc += s0 * w0; wsum += w0;
+        vec3 s1 = texture2D(u_tex, uv + vec2(-o1.x,  o1.y)).rgb; vec3 d1 = s1 - col; float w1 = exp(-dot(d1, d1) * 90.0); acc += s1 * w1; wsum += w1;
+        vec3 s2 = texture2D(u_tex, uv + vec2( o1.x, -o1.y)).rgb; vec3 d2 = s2 - col; float w2 = exp(-dot(d2, d2) * 90.0); acc += s2 * w2; wsum += w2;
+        vec3 s3 = texture2D(u_tex, uv + vec2(-o1.x, -o1.y)).rgb; vec3 d3 = s3 - col; float w3 = exp(-dot(d3, d3) * 90.0); acc += s3 * w3; wsum += w3;
+        col = mix(col, acc / wsum, clamp(u_fxDenoise, 0.0, 1.0));
+      }
+      if (u_fxDeblur > 0.01) {
+        vec2 mv = u_motion * u_texelStep;
+        float ml = length(u_motion);
+        vec3 iso = (texture2D(u_tex, uv + vec2(u_texelStep.x, 0.0)).rgb + texture2D(u_tex, uv - vec2(u_texelStep.x, 0.0)).rgb
+                  + texture2D(u_tex, uv + vec2(0.0, u_texelStep.y)).rgb + texture2D(u_tex, uv - vec2(0.0, u_texelStep.y)).rgb) * 0.25;
+        vec3 bl = iso;
+        if (ml > 0.4) {
+          vec3 dir = (texture2D(u_tex, uv + mv * 0.5).rgb + texture2D(u_tex, uv - mv * 0.5).rgb
+                    + texture2D(u_tex, uv + mv).rgb + texture2D(u_tex, uv - mv).rgb) * 0.25;
+          bl = mix(iso, dir, 0.7);
+        }
+        col = clamp(col + (col - bl) * u_fxDeblur * (1.0 + min(ml, 6.0) * 0.5), 0.0, 1.5);
+      }
+
+      // bloom / halation / soft focus from an 8-tap ring
+      if (u_fxBloom + u_fxHalation + u_fxSoft > 0.001) {
+        vec3 racc = vec3(0.0); vec3 glow = vec3(0.0);
+        for (int i = 0; i < 8; i++) {
+          float a = float(i) * 0.785398;
+          vec3 sm = texture2D(u_tex, uv + vec2(cos(a), sin(a)) * u_texelStep * 7.0).rgb;
+          racc += sm;
+          glow += max(sm - 0.62, 0.0);
+        }
+        racc /= 8.0; glow /= 8.0;
+        col = mix(col, racc, u_fxSoft * 0.55);
+        col += glow * (vec3(u_fxBloom * 1.6) + vec3(1.0, 0.3, 0.12) * u_fxHalation * 1.9);
+      }
 
       // 5-tap GPU luminance micro-acuity (optical clarity)
       if (u_clarity > 0.01) {
@@ -250,6 +340,42 @@
 
       vec2 normScreen = fragTopLeft / u_outSize;
       col = applyOpticalColorScience(col, normScreen, gl_FragCoord.xy);
+
+      if (u_fxCross > 0.001) {
+        vec3 cp = vec3(pow(col.r, 0.82) * 1.06, col.g * 0.98, pow(col.b, 1.18) * 0.9 + 0.07);
+        col = mix(col, clamp(cp, 0.0, 1.0), u_fxCross);
+      }
+      if (u_fxSepia > 0.001) {
+        float sl = dot(col, vec3(0.299, 0.587, 0.114));
+        vec3 sp = vec3(sl * 1.07, sl * 0.88, sl * 0.62);
+        col = mix(col, sp, u_fxSepia);
+      }
+      if (u_fxFade > 0.001) { col = col * (1.0 - 0.16 * u_fxFade) + 0.075 * u_fxFade; }
+      if (u_fxFlash > 0.001) {
+        vec2 fc2 = normScreen - 0.5;
+        float fl = 1.0 - smoothstep(0.0, 0.75, length(fc2) * 1.2);
+        col = col * (1.0 + u_fxFlash * 0.55 * fl);
+        col = mix(col, col * vec3(0.92, 0.97, 1.08), u_fxFlash * (1.0 - fl) * 0.5);
+        col = clamp((col - 0.5) * (1.0 + 0.25 * u_fxFlash) + 0.5, 0.0, 1.0);
+      }
+      if (u_fxLeak > 0.001) {
+        float lk = 1.0 - smoothstep(0.0, 0.55, normScreen.x + sin(u_time * 0.3) * 0.05);
+        float lk2 = 1.0 - smoothstep(0.0, 0.5, (1.0 - normScreen.x) + (normScreen.y) * 0.4);
+        col += vec3(1.0, 0.45, 0.15) * lk * lk * 0.55 * u_fxLeak + vec3(1.0, 0.2, 0.45) * lk2 * lk2 * 0.3 * u_fxLeak;
+      }
+      if (u_fxPoster > 0.001) { float lv = mix(255.0, 14.0, u_fxPoster); col = floor(clamp(col, 0.0, 1.0) * lv + 0.5) / lv; }
+      if (u_fxVHS > 0.001) {
+        col *= 1.0 - 0.2 * u_fxVHS * (0.5 + 0.5 * sin(fragTopLeft.y * 3.14159));
+        col += (hash12(fragTopLeft + vec2(u_time * 60.0)) - 0.5) * 0.08 * u_fxVHS;
+      }
+      col = clamp(col, 0.0, 1.0);
+      if (u_stampOn > 0.5) {
+        vec2 sp2 = (normScreen - vec2(0.60, 0.90)) / vec2(0.36, 0.065);
+        if (sp2.x >= 0.0 && sp2.x <= 1.0 && sp2.y >= 0.0 && sp2.y <= 1.0) {
+          vec4 st = texture2D(u_stampTex, sp2);
+          col = mix(col, st.rgb, st.a);
+        }
+      }
 
       if (u_crossfade > 0.005) {
         // u_prevTex holds an already-rendered output canvas snapshot (top-left UV)
@@ -292,6 +418,26 @@
         localStorage.setItem('hlcam_preset', id);
       }
       return this.getActivePreset();
+    }
+
+    _updateStamp(gl) {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const txt = `${pad(d.getMonth() + 1)} ${pad(d.getDate())} '${pad(d.getFullYear() % 100)}`;
+      if (txt === this._stampTxt) return;
+      this._stampTxt = txt;
+      const c = this.stampCanvas.getContext('2d');
+      c.clearRect(0, 0, 256, 48);
+      c.font = 'bold 34px "Courier New", monospace';
+      c.textAlign = 'right';
+      c.shadowColor = '#ff5a00';
+      c.shadowBlur = 8;
+      c.fillStyle = '#ff8c1a';
+      c.fillText(txt, 248, 36);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, this.texStamp);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.stampCanvas);
     }
 
     captureLensCrossfadeSnapshot() {
@@ -368,7 +514,9 @@
           'u_eisOffset', 'u_phi', 'u_mirror',
           'u_exposure', 'u_contrast', 'u_saturation', 'u_shadowToe', 'u_highlightRolloff',
           'u_warmth', 'u_tint', 'u_redBoost', 'u_skyShift', 'u_skinGold',
-          'u_vignette', 'u_clarity', 'u_grain', 'u_mono', 'u_splitTeal', 'u_seed'
+          'u_vignette', 'u_clarity', 'u_grain', 'u_mono', 'u_splitTeal', 'u_seed',
+          'u_fxBloom', 'u_fxHalation', 'u_fxCA', 'u_fxFish', 'u_fxLeak', 'u_fxVHS', 'u_fxSoft', 'u_fxPixel', 'u_fxFlash',
+          'u_fxPoster', 'u_fxFade', 'u_fxCross', 'u_fxSepia', 'u_fxDeblur', 'u_fxDenoise', 'u_motion', 'u_time', 'u_stampOn', 'u_stampTex'
         ];
         for (const name of uNames) {
           this.uniforms[name] = gl.getUniformLocation(prog, name);
@@ -376,6 +524,10 @@
 
         this.texCurrent = this._createTexture(gl);
         this.texPrev = this._createTexture(gl);
+        this.texStamp = this._createTexture(gl);
+        this.stampCanvas = document.createElement('canvas');
+        this.stampCanvas.width = 256; this.stampCanvas.height = 48;
+        this._stampTxt = '';
         this.program = prog;
         this.gl = gl;
       } catch (err) {
@@ -404,7 +556,19 @@
       const drawH = srcH * totalScale;
 
       const preset = opts.forceNeutral ? PRESETS[0] : this.getActivePreset();
-      const p = preset.params;
+      const fxs = (global.HLFx && global.HLFx.d) || {};
+      const inten = fxs.intensity == null ? 1 : fxs.intensity;
+      const pp = {};
+      for (const key in preset.params) {
+        const v = preset.params[key];
+        pp[key] = (typeof v === 'number' && key !== 'mono') ? BASE[key] + (v - BASE[key]) * inten : v;
+      }
+      pp.exposure += fxs.expComp || 0;
+      pp.grain += 0.06 * (fxs.grainAdd || 0);
+      pp.vignette += 0.5 * (fxs.vigAdd || 0);
+      const p = pp;
+      const pfx = preset.fx || {};
+      const ef = (k) => Math.max(0, Math.min(1, (pfx[k] || 0) * inten + (fxs[k] || 0)));
 
       if (this.crossfadeAlpha > 0.005) {
         this.crossfadeAlpha = Math.max(0, this.crossfadeAlpha - 0.11);
@@ -453,7 +617,25 @@
         this.frameCounter = (this.frameCounter + 1) % 10000;
         gl.uniform1f(this.uniforms.u_seed, this.frameCounter * 0.017);
 
+        const enh = fxs.enhance ? (fxs.enhanceStrength == null ? 0.6 : fxs.enhanceStrength) : 0;
+        const U = this.uniforms;
+        gl.uniform1f(U.u_fxBloom, ef('bloom')); gl.uniform1f(U.u_fxHalation, ef('halation')); gl.uniform1f(U.u_fxCA, ef('ca'));
+        gl.uniform1f(U.u_fxFish, ef('fish')); gl.uniform1f(U.u_fxLeak, ef('leak')); gl.uniform1f(U.u_fxVHS, ef('vhs'));
+        gl.uniform1f(U.u_fxSoft, ef('soft')); gl.uniform1f(U.u_fxPixel, ef('pixel')); gl.uniform1f(U.u_fxFlash, ef('flash'));
+        gl.uniform1f(U.u_fxPoster, ef('poster')); gl.uniform1f(U.u_fxFade, ef('fade')); gl.uniform1f(U.u_fxCross, ef('cross'));
+        gl.uniform1f(U.u_fxSepia, ef('sepia'));
+        gl.uniform1f(U.u_fxDeblur, enh > 0 ? 0.35 + 0.9 * enh : 0);
+        gl.uniform1f(U.u_fxDenoise, enh > 0 ? 0.3 + 0.6 * enh : 0);
+        gl.uniform2f(U.u_motion, (opts.motionX || 0) / totalScale, (opts.motionY || 0) / totalScale);
+        gl.uniform1f(U.u_time, (performance.now() / 1000) % 1000);
+        gl.uniform1f(U.u_stampOn, fxs.stamp ? 1.0 : 0.0);
+        if (fxs.stamp) this._updateStamp(gl);
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, this.texStamp);
+        gl.uniform1i(U.u_stampTex, 2);
+
         gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.activeTexture(gl.TEXTURE0);
         return;
       }
 

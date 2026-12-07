@@ -68,13 +68,31 @@
   });
 
   // ==================== BUILD DYNAMIC UI CONTROLS ====================
+  let presetCat = localStorage.getItem('hlcam_cat') || 'All';
   function renderPhotoPresetsCarousel() {
     const strip = $('photoPresetsStrip');
     strip.innerHTML = '';
     const presets = colorRenderer.getPresets();
     const activeId = colorRenderer.getActivePreset().id;
 
+    let catRow = $('presetCatRow');
+    if (!catRow) {
+      catRow = document.createElement('div');
+      catRow.id = 'presetCatRow';
+      catRow.className = 'preset-cat-row';
+      strip.parentNode.insertBefore(catRow, strip);
+    }
+    catRow.innerHTML = '';
+    for (const c of ['All', 'Core', '2000s', 'Film', 'B&W', 'Leica', 'Hasselblad']) {
+      const cb = document.createElement('button');
+      cb.textContent = c;
+      if (c === presetCat) cb.classList.add('active');
+      cb.addEventListener('click', () => { presetCat = c; localStorage.setItem('hlcam_cat', c); renderPhotoPresetsCarousel(); });
+      catRow.appendChild(cb);
+    }
+
     for (const p of presets) {
+      if (presetCat !== 'All' && p.cat !== presetCat) continue;
       const btn = document.createElement('button');
       btn.className = 'preset-pill-card' + (p.id === activeId ? ' active' : '');
       btn.innerHTML = `
@@ -147,7 +165,8 @@
 
     if (isCamera) {
       camManager.setCaptureMode(tab);
-      $('photoPresetsStrip').classList.toggle('hidden', tab !== 'photo');
+      $('photoPresetsStrip').classList.remove('hidden');
+      if ($('presetCatRow')) $('presetCatRow').classList.remove('hidden');
       $('videoServoPanel').classList.toggle('hidden', tab !== 'video');
       $('btnShutter').classList.toggle('video-mode', tab === 'video');
       if (tab === 'video') {
@@ -953,6 +972,7 @@
     const dims = getOutputDimensions(960);
 
     const safeScale360 = horizonEngine.compute360SafeScale(cam.srcW, cam.srcH, dims.w, dims.h);
+    const stab = window.HLStabilizer.update(nowMs, horizonEngine, dims.w, dims.h, cam.currentZoom);
 
     latestFrameParams = {
       sourceElem: cam.sourceElem,
@@ -969,12 +989,14 @@
       outW: dims.w,
       outH: dims.h,
       safeScale360,
-      digitalZoomFactor: cam.digitalZoomFactor,
+      digitalZoomFactor: cam.digitalZoomFactor * stab.crop,
       counterRotateRad: hl.counterRotateRad,
-      eisX: hl.eisX,
-      eisY: hl.eisY,
+      eisX: hl.eisX + stab.x,
+      eisY: hl.eisY + stab.y,
+      motionX: stab.mx,
+      motionY: stab.my,
       mirrorFront: cam.mirrorFront,
-      forceNeutral: state.activeTab === 'video'
+      forceNeutral: false
     });
 
     // Update live HUD telemetry
