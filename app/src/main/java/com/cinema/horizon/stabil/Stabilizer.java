@@ -331,10 +331,12 @@ public class Stabilizer implements SensorEventListener {
             smoothed = 0;
         }
 
-        // Recovery slew: only limits large excursions, never fine tracking.
+        // Recovery slew: only limits large excursions, never fine tracking and never
+        // an aggressive roll. Fast motion bypasses the slew so barrel rolls stay locked.
         float err = (float) (smoothed - compOut);
         float maxStep = recoveryDegPerSec * Math.max(dt, 0.001f);
-        if (Math.abs(err) > 1.5f) {
+        boolean aggressive = Math.abs(velF) > 30f || Math.abs(err) > 150f;
+        if (!aggressive && Math.abs(err) > 1.5f) {
             compOut += clamp(err, -maxStep, maxStep);
         } else {
             compOut = smoothed;

@@ -361,7 +361,7 @@ public class MainActivity extends Activity implements GlEngine.Callback, CameraE
                 Stabilizer.Mode.STABILIZE_AND_LOCK};
         for (int i = 0; i < labels.length; i++) {
             Stabilizer.Mode m = values[i];
-            TextView pill = UiKit.label(this, labels[i], 9f, 0xD9FFFFFF);
+            TextView pill = UiKit.label(this, labels[i], 8.5f, 0xD9FFFFFF);
             pill.setGravity(Gravity.CENTER);
             pill.setLetterSpacing(0.1f);
             pill.setPadding(UiKit.dp(this, 6), UiKit.dp(this, 7), UiKit.dp(this, 6), UiKit.dp(this, 7));
@@ -765,7 +765,9 @@ public class MainActivity extends Activity implements GlEngine.Callback, CameraE
         recorder = new VideoRecorder(this);
         try {
             int rotation = currentDisplayRotationDeg();
-            Surface encSurface = recorder.prepare(openGate, true, 30, rotation, message ->
+            boolean canAudio = checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                    == PackageManager.PERMISSION_GRANTED;
+            Surface encSurface = recorder.prepare(openGate, canAudio, 30, rotation, message ->
                     ui.post(() -> Toast.makeText(this, message, Toast.LENGTH_LONG).show()));
             Size size = recorder.size();
             // Record in the sensor's natural orientation and tag the clip with the
