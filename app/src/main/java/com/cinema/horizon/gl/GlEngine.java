@@ -120,6 +120,7 @@ public final class GlEngine {
     private int fboTexture;
     private int fboWidth;
     private int fboHeight;
+    private ByteBuffer readBuffer;
 
     // surface state (written from UI thread, read on DSP thread)
     private volatile Surface pendingPreview;
@@ -131,6 +132,7 @@ public final class GlEngine {
     private volatile int camW = 1920;
     private volatile int camH = 1440;
     private volatile int rotationDeg = 0;
+    private volatile int encoderRotationDeg = -1;
 
     private volatile FrameSolve solve = FrameSolve.neutral();
     private volatile float margin = 0.02f;
@@ -211,6 +213,11 @@ public final class GlEngine {
 
     public void setDisplayRotation(int degrees) {
         rotationDeg = ((degrees % 360) + 360) % 360;
+    }
+
+    /** Base rotation for the recording surface; -1 keeps the preview rotation. */
+    public void setEncoderRotation(int degrees) {
+        encoderRotationDeg = degrees < 0 ? -1 : ((degrees % 360) + 360) % 360;
     }
 
     public void setMargin(float m) {
@@ -295,8 +302,10 @@ public final class GlEngine {
                     if (EGL14.eglMakeCurrent(eglDisplay, encoderSurface, encoderSurface, eglContext)) {
                         int w = Math.max(1, encoderW);
                         int h = Math.max(1, encoderH);
+                        float encBase = encoderRotationDeg < 0 ? rotationDeg : encoderRotationDeg;
+                        float encRad = (float) Math.toRadians(encBase) + angleRad;
                         GLES20.glViewport(0, 0, w, h);
-                        drawFrame(w, h, totalRad, s, lastThermal);
+                        drawFrame(w, h, encRad, s, lastThermal);
                         try {
                             android.opengl.EGLExt.eglPresentationTimeANDROID(
                                     eglDisplay, encoderSurface, cameraTexture.getTimestamp());
@@ -554,18 +563,19 @@ public final class GlEngine {
 
     private void maybeCaptureBackdrop(float totalAngleRad, FrameSolve s) {
         if (!backdropEnabled) return;
-        if (frameCounter % 5 != 0) return;
+        if (frameCounter % 6 != 0) return;
         if (fbo == 0) return;
 
         // Keep the read-back aspect identical to the preview so the glass bar's
         // normalized crop maps 1:1 onto what is on screen.
-        int wantW = 192;
+        int wantW = 144;
         int pw = Math.max(1, previewW);
         int ph = Math.max(1, previewH);
         int wantH = Math.max(48, Math.round(wantW * ph / (float) pw));
         if (Math.abs(wantH - fboHeight) > 2) {
             fboWidth = wantW;
             fboHeight = wantH;
+            readBuffer = null;
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, fboTexture);
             GLES20.glTexImage2D(GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGBA, fboWidth, fboHeight, 0,
                     GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, null);
@@ -576,8 +586,13 @@ public final class GlEngine {
         GLES20.glViewport(0, 0, fboWidth, fboHeight);
         drawFrame(fboWidth, fboHeight, totalAngleRad, s, lastThermal);
 
-        ByteBuffer buffer = ByteBuffer.allocateDirect(fboWidth * fboHeight * 4);
-        buffer.order(ByteOrder.nativeOrder());
+        int needed = fboWidth * fboHeight * 4;
+        if (readBuffer == null || readBuffer.capacity() < needed) {
+            readBuffer = ByteBuffer.allocateDirect(needed);
+            readBuffer.order(ByteOrder.nativeOrder());
+        }
+        ByteBuffer buffer = readBuffer;
+        buffer.clear();
         GLES20.glReadPixels(0, 0, fboWidth, fboHeight, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, buffer);
         GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0);
 

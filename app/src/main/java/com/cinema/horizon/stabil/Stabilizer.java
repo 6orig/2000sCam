@@ -182,32 +182,53 @@ public class Stabilizer implements SensorEventListener {
     private void updateFromRotationVector(SensorEvent event) {
         SensorManager.getRotationMatrixFromVector(rotMat, event.values);
 
-        int axisX = SensorManager.AXIS_X;
-        int axisY = SensorManager.AXIS_Y;
+        // World-up expressed in the raw device frame. Using the gravity plane
+        // instead of Euler angles keeps the measure free of the gimbal-lock
+        // singularity that Euler roll hits when the screen is vertical (i.e. in
+        // every normal shooting posture).
+        float wx = rotMat[6];
+        float wy = rotMat[7];
+        float wz = rotMat[8];
+
+        // Display up / right axes expressed in device coordinates.
+        float ux;
+        float uy;
+        float rx;
+        float ry;
         switch (displayRotation) {
             case Surface.ROTATION_90:
-                axisX = SensorManager.AXIS_Y;
-                axisY = SensorManager.AXIS_MINUS_X;
+                ux = 1f;
+                uy = 0f;
+                rx = 0f;
+                ry = -1f;
                 break;
             case Surface.ROTATION_180:
-                axisX = SensorManager.AXIS_MINUS_X;
-                axisY = SensorManager.AXIS_MINUS_Y;
+                ux = 0f;
+                uy = -1f;
+                rx = -1f;
+                ry = 0f;
                 break;
             case Surface.ROTATION_270:
-                axisX = SensorManager.AXIS_MINUS_Y;
-                axisY = SensorManager.AXIS_X;
+                ux = -1f;
+                uy = 0f;
+                rx = 0f;
+                ry = 1f;
                 break;
             default:
+                ux = 0f;
+                uy = 1f;
+                rx = 1f;
+                ry = 0f;
                 break;
         }
-        SensorManager.remapCoordinateSystem(rotMat, axisX, axisY, rotMatRemapped);
-        SensorManager.getOrientation(rotMatRemapped, orientation);
 
-        float rawRoll = (float) (orientation[2] * DEG) - rollOffsetDeg - trimRollDeg;
-        float rawPitch = (float) (orientation[1] * DEG) - pitchOffsetDeg;
-
-        rawRoll = wrap180(rawRoll);
+        // Level angle: how far the world horizon is rotated against the display.
+        float levelAngle = (float) Math.toDegrees(Math.atan2(
+                wx * rx + wy * ry, wx * ux + wy * uy));
+        float rawRoll = wrap180(levelAngle - rollOffsetDeg - trimRollDeg);
+        float rawPitch = (float) Math.toDegrees(Math.asin(clamp(-wz, -1f, 1f))) - pitchOffsetDeg;
         rawPitch = wrap180(rawPitch);
+
         measuredRoll = rawRoll;
         measuredPitch = rawPitch;
 
@@ -291,10 +312,10 @@ public class Stabilizer implements SensorEventListener {
                 target = -(predicted - (float) slowRoll);
                 break;
             case HORIZON_LOCK:
-                target = -predicted;
-                break;
             case STABILIZE_AND_LOCK:
             default:
+                // Sampling rotation of -levelAngle cancels the tilt exactly. The image
+                // on screen rotates by +theta, so theta = -levelAngle keeps it level.
                 target = -predicted;
                 break;
         }

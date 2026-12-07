@@ -128,6 +128,7 @@ public class MainActivity extends Activity implements GlEngine.Callback, CameraE
     private boolean paused = false;
     private long lastSampleMs = 0;
     private long lastUiMs = 0;
+    private long lastLightMs = 0;
     private float lastGain = 1f;
     private final List<Presets.Preset> presets = new ArrayList<>();
 
@@ -516,14 +517,16 @@ public class MainActivity extends Activity implements GlEngine.Callback, CameraE
         }
     };
 
-    private void updateSensorRotation() {
-        int rotationDeg;
+    private int currentDisplayRotationDeg() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             DisplayManager dm = getSystemService(DisplayManager.class);
-            rotationDeg = dm.getDisplay(android.view.Display.DEFAULT_DISPLAY).getRotation() * 90;
-        } else {
-            rotationDeg = getWindowManager().getDefaultDisplay().getRotation() * 90;
+            return dm.getDisplay(android.view.Display.DEFAULT_DISPLAY).getRotation() * 90;
         }
+        return getWindowManager().getDefaultDisplay().getRotation() * 90;
+    }
+
+    private void updateSensorRotation() {
+        int rotationDeg = currentDisplayRotationDeg();
         if (camera != null) {
             int sensor = camera.getSensorOrientation();
             int base = ((sensor - rotationDeg) % 360 + 360) % 360;
@@ -598,7 +601,10 @@ public class MainActivity extends Activity implements GlEngine.Callback, CameraE
         sphere.update(s.rollDeg, s.pitchDeg, s.driftDeg, s.rollVel, s.engaged, thermalLevel,
                 modeShort(), lensLabel());
 
-        glassBar.setLight(clamp(-s.rollDeg / 26f), clamp(-s.pitchDeg / 40f));
+        if (now - lastLightMs >= 80) {
+            lastLightMs = now;
+            glassBar.setLight(clamp(-s.rollDeg / 26f), clamp(-s.pitchDeg / 40f));
+        }
 
         if (now - lastUiMs >= 220) {
             lastUiMs = now;
@@ -758,9 +764,13 @@ public class MainActivity extends Activity implements GlEngine.Callback, CameraE
         if (recorder != null) return;
         recorder = new VideoRecorder(this);
         try {
-            Surface encSurface = recorder.prepare(openGate, true, 30, message ->
+            int rotation = currentDisplayRotationDeg();
+            Surface encSurface = recorder.prepare(openGate, true, 30, rotation, message ->
                     ui.post(() -> Toast.makeText(this, message, Toast.LENGTH_LONG).show()));
             Size size = recorder.size();
+            // Record in the sensor's natural orientation and tag the clip with the
+            // device rotation so playback stays upright in any player.
+            gl.setEncoderRotation(camera != null ? camera.getSensorOrientation() : 90);
             gl.setEncoderSurface(encSurface, size.getWidth(), size.getHeight());
             recorder.start();
             recording = true;
@@ -778,7 +788,10 @@ public class MainActivity extends Activity implements GlEngine.Callback, CameraE
     private void stopRecording() {
         if (!recording && recorder == null) return;
         recording = false;
-        if (gl != null) gl.setEncoderSurface(null, 0, 0);
+        if (gl != null) {
+            gl.setEncoderSurface(null, 0, 0);
+            gl.setEncoderRotation(-1);
+        }
         Uri out = recorder != null ? recorder.stop() : null;
         recorder = null;
         if (recordView != null) recordView.setBackground(recordDrawable(false));

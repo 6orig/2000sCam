@@ -94,7 +94,7 @@ public class LevelSphereView extends View {
         canvas.clipPath(circle);
 
         int saved = canvas.save();
-        canvas.rotate(-roll, cx, cy);
+        canvas.rotate(drift, cx, cy);
         float pitchShift = Math.max(-1f, Math.min(1f, pitch / 55f)) * r * 0.55f;
         canvas.translate(0, pitchShift);
 

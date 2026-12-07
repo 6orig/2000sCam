@@ -53,7 +53,8 @@ public final class VideoRecorder {
         return openGate ? new Size(1920, 1440) : new Size(1920, 1080);
     }
 
-    public Surface prepare(boolean openGate, boolean withAudio, int fps, Callback cb) throws IOException {
+    public Surface prepare(boolean openGate, boolean withAudio, int fps, int orientationHint,
+                           Callback cb) throws IOException {
         size = chooseSize(openGate);
         String name = "HL_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + ".mp4";
         ContentValues cv = new ContentValues();
@@ -77,6 +78,7 @@ public final class VideoRecorder {
             recorder.setVideoEncoder(MediaRecorder.VideoEncoder.HEVC);
             recorder.setVideoSize(size.getWidth(), size.getHeight());
             recorder.setVideoFrameRate(fps);
+            recorder.setOrientationHint(((orientationHint % 360) + 360) % 360);
             recorder.setVideoEncodingBitRate(bitrateFor(size));
             if (withAudio) {
                 recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
@@ -90,6 +92,13 @@ public final class VideoRecorder {
         } catch (Exception e) {
             Log.e(TAG, "prepare failed", e);
             cleanup();
+            if (uri != null) {
+                try {
+                    context.getContentResolver().delete(uri, null, null);
+                } catch (Exception ignored) {
+                }
+                uri = null;
+            }
             if (cb != null) cb.onError("Recorder prepare failed: " + e.getMessage());
             throw new IOException(e.getMessage() == null ? "prepare failed" : e.getMessage(), e);
         }
