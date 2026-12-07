@@ -256,6 +256,10 @@ public final class GlEngine {
 
     private void loop() {
         Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_DISPLAY);
+        // A fresh EGL lifetime must rebuild both window surfaces, even if the
+        // Surface objects themselves survived a pause/resume cycle.
+        windowSurfaceTarget = null;
+        encoderSurfaceTarget = null;
         try {
             initEgl();
             initGl();
