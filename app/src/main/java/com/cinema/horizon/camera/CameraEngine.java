@@ -9,6 +9,8 @@ import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraDevice;
 import android.hardware.camera2.CameraManager;
 import android.hardware.camera2.CaptureRequest;
+import android.hardware.camera2.CaptureResult;
+import android.hardware.camera2.TotalCaptureResult;
 import android.hardware.camera2.params.StreamConfigurationMap;
 import android.media.Image;
 import android.media.ImageReader;
@@ -290,6 +292,38 @@ public final class CameraEngine {
 
                 final boolean wantRaw = rawReader != null;
                 final int[] pending = {wantRaw ? 2 : 1};
+                final Image[] rawImage = new Image[1];
+                final CaptureResult[] rawResult = new CaptureResult[1];
+                final boolean[] rawWritten = {false};
+
+                final Runnable flushRaw = new Runnable() {
+                    private int attempts = 0;
+
+                    @Override
+                    public void run() {
+                        if (rawWritten[0]) return;
+                        Image img;
+                        CaptureResult res;
+                        synchronized (rawImage) {
+                            img = rawImage[0];
+                            res = rawResult[0];
+                        }
+                        if (img != null && res != null) {
+                            rawWritten[0] = true;
+                            StillWriter.saveDng(context, img, chars, res,
+                                    new Size(img.getWidth(), img.getHeight()), sensorOrientation, cb);
+                            pending[0]--;
+                            if (pending[0] == 0) restartPreview(jpegReader, rawReader);
+                        } else if (attempts++ < 60) {
+                            handler.postDelayed(this, 40);
+                        } else {
+                            if (img != null) img.close();
+                            rawWritten[0] = true;
+                            pending[0]--;
+                            if (pending[0] == 0) restartPreview(jpegReader, rawReader);
+                        }
+                    }
+                };
 
                 jpegReader.setOnImageAvailableListener(reader -> {
                     Image img = null;
@@ -312,11 +346,10 @@ public final class CameraEngine {
                         } catch (Exception ignored) {
                         }
                         if (img != null) {
-                            StillWriter.saveDng(context, img, chars,
-                                    new Size(img.getWidth(), img.getHeight()),
-                                    sensorOrientation, cb);
-                            pending[0]--;
-                            if (pending[0] == 0) restartPreview(jpegReader, rawReader);
+                            synchronized (rawImage) {
+                                rawImage[0] = img;
+                            }
+                            handler.post(flushRaw);
                         }
                     }, handler);
                 }
@@ -336,7 +369,16 @@ public final class CameraEngine {
                             applyCommonSettings(b);
                             b.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
                             b.set(CaptureRequest.JPEG_QUALITY, (byte) 97);
-                            stillSession.capture(b.build(), null, handler);
+                            stillSession.capture(b.build(), new CameraCaptureSession.CaptureCallback() {
+                                @Override
+                                public void onCaptureCompleted(CameraCaptureSession s2, CaptureRequest r2,
+                                                               TotalCaptureResult result) {
+                                    synchronized (rawResult) {
+                                        rawResult[0] = result;
+                                    }
+                                    if (rawReader != null) handler.post(flushRaw);
+                                }
+                            }, handler);
                         } catch (Exception e) {
                             restartPreview(jpegReader, rawReader);
                             if (cb != null) cb.onFailed("Still capture failed: " + e.getMessage());

@@ -3,6 +3,7 @@ package com.cinema.horizon.camera;
 import android.content.ContentValues;
 import android.content.Context;
 import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CaptureResult;
 import android.hardware.camera2.DngCreator;
 import android.media.Image;
 import android.net.Uri;
@@ -67,7 +68,7 @@ public final class StillWriter {
     }
 
     public static void saveDng(Context context, Image image, CameraCharacteristics chars,
-                               Size size, int orientation, Callback cb) {
+                               CaptureResult result, Size size, int orientation, Callback cb) {
         String name = "HL_" + stamp() + ".dng";
         ContentValues cv = new ContentValues();
         cv.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
@@ -80,7 +81,7 @@ public final class StillWriter {
             if (uri == null) throw new IOException("MediaStore rejected the raw entry.");
             try (OutputStream os = context.getContentResolver().openOutputStream(uri)) {
                 if (os == null) throw new IOException("No output stream for the raw file.");
-                DngCreator creator = new DngCreator(chars, image);
+                DngCreator creator = new DngCreator(chars, result);
                 creator.setOrientation(orientation);
                 creator.setDescription("Horizon Lock Open Gate RAW");
                 creator.writeImage(os, image);
