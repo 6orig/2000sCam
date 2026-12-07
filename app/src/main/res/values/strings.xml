@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Horizon Lock</string>
+    <string name="tagline">Open Gate · Gimbal Horizon</string>
+    <string name="perm_rationale">Camera and microphone access are required for the imaging pipeline.</string>
+    <string name="calibrate">Calibrate</string>
+</resources>

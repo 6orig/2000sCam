@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.cinema.horizon'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.cinema.horizon"
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            def ks = System.getenv("HORIZON_KEYSTORE")
+            if (ks != null) {
+                storeFile file(ks)
+                storePassword System.getenv("HORIZON_STORE_PASS")
+                keyAlias System.getenv("HORIZON_KEY_ALIAS")
+                keyPassword System.getenv("HORIZON_KEY_PASS")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (System.getenv("HORIZON_KEYSTORE") != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+}

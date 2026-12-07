@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="glass_white">#33FFFFFF</color>
+    <color name="glass_stroke">#55FFFFFF</color>
+    <color name="ink">#F2FFFFFF</color>
+    <color name="ink_dim">#99FFFFFF</color>
+    <color name="accent">#FF7BE0C8</color>
+    <color name="warn">#FFFFC25C</color>
+    <color name="danger">#FFFF6B6B</color>
+    <color name="black">#FF000000</color>
+</resources>
